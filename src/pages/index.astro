@@ -1,0 +1,281 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import Pic from "../components/Pic.astro";
+import Bg from "../components/Bg.astro";
+import t from "../data/content.json";
+import site from "../data/site.json";
+
+import bgDawn from "../assets/landing/bg-dawn.jpg";
+import bgSea from "../assets/landing/bg-sea.jpg";
+import bgDusk from "../assets/landing/bg-dusk.jpg";
+import bgMist from "../assets/landing/bg-mist.jpg";
+import sea from "../assets/landing/sea.jpg";
+import hands from "../assets/landing/hands.jpg";
+import gold from "../assets/landing/gold.jpg";
+import ceramics from "../assets/landing/ceramics.jpg";
+import glass from "../assets/landing/glass.jpg";
+import pho from "../assets/landing/pho.jpg";
+import circle from "../assets/landing/circle.jpg";
+import cups from "../assets/landing/cups.jpg";
+import bowls from "../assets/landing/bowls.jpg";
+import perfume from "../assets/landing/perfume.jpg";
+import founder from "../assets/landing/founder.jpg";
+import ripple from "../assets/landing/ripple.jpg";
+import interior from "../assets/landing/interior.jpg";
+
+/** "dòng 1|dòng 2" → các dòng riêng (để hiệu ứng chạy theo từng dòng) */
+const lines = (s: string) => s.split("|");
+const TOTAL = 11;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: site.name,
+  servesCuisine: ["Vietnamese", "Pho", "Banh xeo", "Asian"],
+  address: { "@type": "PostalAddress", addressLocality: "Seoul", addressRegion: "Seongdong-gu", addressCountry: "KR" },
+  sameAs: [site.instagram, site.naverMap],
+};
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="keywords" content="PHO U, 포유, 성수 쌀국수, 쌀국수, 반쎄오, phở, pho, bánh xèo, banh xeo, 성수 맛집, Vietnamese restaurant Seoul" />
+    <meta name="theme-color" content="#8a93a8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PHO U SEONGSU — Our Way of Seeing" />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23736738'/%3E%3Ctext x='32' y='42' font-family='Times New Roman,serif' font-size='30' text-anchor='middle' fill='%23fffbdd'%3EU%3C/text%3E%3C/svg%3E" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <!-- Màn mở đầu ngắn: logo hiện ra rồi kéo lên như một tấm rèm -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro__logo"><span>PHO</span> <span class="u">U</span></div>
+      <div class="intro__line"></div>
+    </div>
+
+    <!-- Bộ đếm trang cố định -->
+    <div class="counter" aria-hidden="true">
+      <span class="counter__now"><span class="counter__roll">{Array.from({ length: TOTAL }, (_, i) => <span>{pad(i + 1)}</span>)}</span></span>
+      <span class="counter__sep"></span>
+      <span class="counter__total">{pad(TOTAL)}</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <main class="page">
+      <!-- 01 — HERO -->
+      <section class="sec s-hero" data-sec="1" aria-label="PHO U SEONGSU">
+        <Bg src={bgDawn} eager />
+        <div class="sec__inner">
+          <h1 class="logo" data-fade><span set:html={t.hero.logo} /></h1>
+          <div class="hero__center">
+            <p class="kicker hero__kicker" data-lines>
+              {lines(t.hero.kicker).map((l) => <span>{l}</span>)}
+            </p>
+            <h2 class="serif hero__title" data-split>
+              {lines(t.hero.title).map((l) => <span class="line">{l}</span>)}
+            </h2>
+          </div>
+          <div class="hero__meta">
+            <div>
+              <span class="script" data-script>{t.hero.dateLabel}</span>
+              <span class="kicker" data-fade>{t.hero.date}</span>
+            </div>
+            <div class="r">
+              <span class="script" data-script>{t.hero.withLabel}</span>
+              <span class="kicker" data-fade>{t.hero.with}</span>
+            </div>
+          </div>
+          <div class="scroll-hint" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- 02 — WELCOME -->
+      <section class="sec s-welcome" data-sec="2">
+        <Bg src={bgSea} />
+        <div class="sec__inner">
+          <div class="welcome__media">
+            <Pic src={sea} alt="The sea at Cửa Lò, Nghệ An" class="welcome__sea" reveal="left" />
+            <Pic src={hands} alt="" class="welcome__hands" widths={[320, 641]} sizes="40vw" reveal="down" />
+            <div class="welcome__heading">
+              <h2 class="script welcome__script" data-script>{t.welcome.script}</h2>
+              <p class="kicker" data-fade>{t.welcome.kicker}</p>
+            </div>
+          </div>
+          <p class="serif welcome__text" data-split set:html={t.welcome.text} />
+        </div>
+      </section>
+
+      <!-- 03 — MORNING LIGHT -->
+      <section class="sec s-morning" data-sec="3">
+        <Bg src={bgSea} position="center 70%" />
+        <div class="sec__inner">
+          <div class="morning__stack">
+            <div class="morning__gold">
+              <Pic src={gold} alt="" reveal="down" />
+              <h2 class="script morning__script" data-script>{t.morning.script}</h2>
+            </div>
+            <Pic src={ceramics} alt="Ceramic bowls on the table at PHO U" class="morning__ceramics" reveal="left" />
+            <div class="morning__glass">
+              <Pic src={glass} alt="" reveal="up" />
+              <div class="morning__text">
+                {t.morning.paragraphs.map((p) => <p data-split>{p}</p>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — A LITTLE MORE -->
+      <section class="sec s-more cream" data-sec="4">
+        <div class="sec__inner">
+          <h2 class="script more__script" data-script>{t.more.script}</h2>
+          <p class="serif more__text" data-split set:html={t.more.text} />
+          <Pic src={pho} alt="Phở with herbs and sauce at PHO U — 쌀국수" class="more__pho" reveal="up" />
+        </div>
+      </section>
+
+      <!-- 05 — A LITTLE LESS -->
+      <section class="sec s-less cream" data-sec="5">
+        <div class="sec__inner">
+          <div class="less__circle">
+            <Pic src={circle} alt="" class="less__circle-img" reveal="none" widths={[480, 900]} />
+            <div class="less__circle-text">
+              <p class="kicker less__kicker" data-fade>{t.less.kicker}</p>
+              <h2 class="serif less__title" data-split>
+                {lines(t.less.title).map((l) => <span class="line">{l}</span>)}
+              </h2>
+            </div>
+          </div>
+          <p class="less__text" data-split>{t.less.text}</p>
+        </div>
+      </section>
+
+      <!-- 06 — ROOTS -->
+      <section class="sec s-roots" data-sec="6">
+        <Bg src={bgDusk} />
+        <div class="sec__inner">
+          <div class="roots__media">
+            <Pic src={cups} alt="Glass cups" class="roots__cups" widths={[400, 700]} sizes="50vw" reveal="down" />
+            <Pic src={bowls} alt="Ceramic bowls" class="roots__bowls" widths={[400, 700]} sizes="50vw" reveal="up" />
+            <h2 class="serif roots__title" data-split>
+              {lines(t.roots.title).map((l) => <span class="line">{l}</span>)}
+            </h2>
+          </div>
+          <div class="roots__list">
+            <p class="kicker" data-fade>{t.roots.listTitle}</p>
+            <ul>
+              {t.roots.list.map((li) => <li data-fade>{li}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 — PHILOSOPHY -->
+      <section class="sec s-philo" data-sec="7">
+        <Bg src={bgDusk} position="center 30%" />
+        <div class="sec__inner">
+          <div class="philo__media">
+            <Pic src={perfume} alt="" class="philo__img" reveal="up" position="62% center" />
+            <div class="philo__text">
+              <p class="kicker" data-fade>{t.philosophy.kicker}</p>
+              <h2 class="serif philo__title" data-split>
+                {lines(t.philosophy.title).map((l) => <span class="line">{l}</span>)}
+              </h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — IN BETWEEN -->
+      <section class="sec s-between" data-sec="8">
+        <Bg src={bgDusk} position="center 60%" />
+        <div class="sec__inner">
+          <h2 class="serif between__title" data-split>{t.between.title}</h2>
+          <ol class="between__list">
+            {t.between.items.map((it) => (
+              <li>
+                <span class="script" data-script>{it.n}</span>
+                <p data-split>{it.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- 09 — FOUNDER -->
+      <section class="sec s-founder" data-sec="9">
+        <Bg src={bgMist} />
+        <div class="sec__inner">
+          <div class="founder__head">
+            <Pic src={founder} alt={`${t.founder.name} ${t.founder.nameKo}`} class="founder__portrait" widths={[403]} sizes="40vw" reveal="right" />
+            <div>
+              <p class="founder__name" data-fade>
+                {t.founder.name}<br /><span lang="ko">{t.founder.nameKo}</span> {t.founder.born}
+              </p>
+              <h2 class="founder__title" data-split>
+                {lines(t.founder.title).map((l) => <span class="line">{l}</span>)}
+              </h2>
+            </div>
+          </div>
+          <div class="founder__bio">
+            <p class="founder__label" data-fade>{t.founder.aboutLabel}</p>
+            {t.founder.bio.map((p) => <p data-split>{p}</p>)}
+          </div>
+          <dl class="founder__rows">
+            {t.founder.rows.map((r) => (
+              <div data-fade>
+                <dt>{r.label}</dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Pic src={ripple} alt="" class="founder__ripple" reveal="up" />
+        </div>
+      </section>
+
+      <!-- 10 — THE END -->
+      <section class="sec s-end" data-sec="10">
+        <Bg src={bgDusk} position="center 40%" />
+        <div class="sec__inner">
+          <p class="kicker" data-fade>{t.end.kicker}</p>
+          <h2 class="serif end__title" data-split>{t.end.title}</h2>
+          <p class="script end__script" data-script>
+            {lines(t.end.script).map((l) => <span>{l}</span>)}
+          </p>
+          <a class="kicker end__ig" href={site.instagram} target="_blank" rel="noopener" data-fade>{site.instagramHandle}</a>
+        </div>
+      </section>
+
+      <!-- 11 — INTERIOR + FOOTER -->
+      <section class="sec s-last" data-sec="11">
+        <Bg src={bgDusk} position="center 80%" />
+        <div class="sec__inner">
+          <Pic src={interior} alt="Inside PHO U Seongsu" class="last__img" reveal="up" />
+          <footer class="foot" data-fade>
+            <p class="logo"><span set:html={t.hero.logo} /></p>
+            <p class="foot__kw">{t.footer.keywords}</p>
+            <nav class="foot__links">
+              <a href={site.instagram} target="_blank" rel="noopener">{t.footer.instagramLabel}</a>
+              <a href={site.naverMap} target="_blank" rel="noopener">{t.footer.mapLabel}</a>
+            </nav>
+            <p class="foot__copy">© {new Date().getFullYear()} PHO U SEONGSU</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>

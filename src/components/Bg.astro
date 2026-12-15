@@ -1,0 +1,27 @@
+---
+/** Nền mờ toàn phần của một phần trang (có hiệu ứng parallax). */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  eager?: boolean;
+  position?: string;
+}
+const { src, eager = false, position = "center" } = Astro.props;
+---
+
+<div class="bg" aria-hidden="true">
+  <Picture
+    src={src}
+    alt=""
+    widths={[480, 900]}
+    sizes="(max-width: 520px) 100vw, 520px"
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    quality={60}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    style={`object-position:${position}`}
+  />
+</div>

@@ -1,0 +1,88 @@
+{
+  "_note": "Toàn bộ chữ trên trang. Sửa chữ ở đây. <u>U</u> = gạch chân chữ U. Dấu | trong tiêu đề = xuống dòng.",
+  "lang": "en",
+  "meta": {
+    "title": "PHO U SEONGSU — 성수 쌀국수 · 반쎄오 | Phở Việt Nam tại Seongsu",
+    "description": "PHO U 성수 — 베트남 끄어로(Cửa Lò) 바닷가 마을에서 서울 성수까지. 정성으로 끓인 쌀국수(phở)와 반쎄오(bánh xèo), 베트남·아시아 요리를 파인다이닝 감성으로."
+  },
+  "hero": {
+    "logo": "Pho <u>u</u> seongsu",
+    "kicker": "A glimpse|into",
+    "title": "Our Way|of Seeing",
+    "dateLabel": "date",
+    "date": "Jan. 2024 — Present",
+    "withLabel": "with",
+    "with": "Taste & Taste"
+  },
+  "welcome": {
+    "script": "Welcome",
+    "kicker": "Everything begins somewhere",
+    "text": "Ours begins in Cua Lo Beach, Nghe An, Viet Nam. From a small coastal town to the streets of Seoul, we carry with us the flavours of home and the curiosity to see them in a new light. PHO <u>U</u> is our small way of honouring where we come from, while exploring where we might go"
+  },
+  "morning": {
+    "script": "a little more, a little less",
+    "paragraphs": [
+      "I remember the morning light on my way to school in Cửa Lò beach. Phở was rarely my choice for breakfast — it cost a little more and filled me a little less.",
+      "Somehow, life has brought me to Seoul, where the broth is already simmering before the first light of day.",
+      "Who would have thought that the bowl I so often walked past as a child would one day become the reason I wake up in the morning?"
+    ]
+  },
+  "more": {
+    "script": "a little more",
+    "text": "I remember pho for the childhood memories it holds. But I wondered what would make you remember it, too. Perhaps a little more thought, a little more imagination, and a little less convention. A bowl of pho, a plate of herbs, and a small dish of sauce — three familiar pieces, brought together in a new form. The taste remains familiar, but there is now a little more to remember. Something from my childhood, a little something <b>for <u>u</u></b>"
+  },
+  "less": {
+    "kicker": "A little less",
+    "title": "A little less change,|in a life that has|changed so much",
+    "text": "When I left Vietnam at seventeen, I had to learn more than just a new language. I had to learn a different way of life. Years spent in different kitchens introduced me to new flavours, cooking techniques, and ways of seeing food. Yet, when I finally had a kitchen of my own, I found myself returning to the very flavours I had grown up with. After years of learning how to change things, I was now learning what not to change"
+  },
+  "roots": {
+    "title": "We carry our roots,|not as a limit,|but as a beginning",
+    "listTitle": "What we carry with us:",
+    "list": [
+      "The flavours we grew up with",
+      "The curiosity to see things differently",
+      "The freedom to create",
+      "The care to preserve what matters"
+    ]
+  },
+  "philosophy": {
+    "kicker": "Our philosophy",
+    "title": "Preserving the essence,|Reimagining the expression"
+  },
+  "between": {
+    "title": "In between more and less:",
+    "items": [
+      { "n": "one", "text": "What if we added a little more imagination to the familiar?" },
+      { "n": "two", "text": "What if less could reveal more beauty?" },
+      { "n": "three", "text": "Could a familiar taste find a new expression?" }
+    ]
+  },
+  "founder": {
+    "name": "Park Taejung",
+    "nameKo": "박태중",
+    "born": "1999.07",
+    "title": "Founder &|Cook",
+    "aboutLabel": "A little about me",
+    "bio": [
+      "I grew up by the sea in Cửa Lò, Nghệ An. When I was twelve, my mother remarried. My dad is Korean. Five years later, at seventeen, I moved to Korea with my family.",
+      "I began learning a new language and finding my way in a different way of life. Later, I passed the naturalisation exam and became a Korean citizen.",
+      "So much of my life had changed, yet the flavours of my childhood remained familiar."
+    ],
+    "rows": [
+      { "label": "In the kitchen", "text": "I have worked in restaurants serving Vietnamese, Chinese, Japanese, and Thai food, learning new techniques in each kitchen" },
+      { "label": "January 2024", "text": "I opened PHO U in Seongsu, giving the familiar flavours of my childhood a new form" },
+      { "label": "Still learning", "text": "There is still much I want to learn. Whatever else changes, I want to keep cooking" }
+    ]
+  },
+  "end": {
+    "kicker": "Have a peaceful day",
+    "title": "The End",
+    "script": "Thank u for|coming"
+  },
+  "footer": {
+    "instagramLabel": "Instagram",
+    "mapLabel": "Naver Map",
+    "keywords": "쌀국수 · 반쎄오 · Phở · Bánh xèo — Seongsu, Seoul"
+  }
+}
