@@ -14,6 +14,10 @@ interface Props {
   name: keyof typeof SIZES;
   label: string;
   class?: string;
+  /** Vị trí trong trang Canva (794 × 1123) và cỡ chữ Canva — bỏ trống nếu không đặt tuyệt đối */
+  top?: number;
+  left?: number;
+  fs?: number;
   [key: `data-${string}`]: unknown;
 }
 
@@ -31,15 +35,19 @@ const SIZES = {
   founder: [5.83, 1.86],
 } as const;
 
-const { name, label, class: cls = "", ...rest } = Astro.props;
+const { name, label, class: cls = "", top, left, fs, ...rest } = Astro.props;
+const at =
+  top !== undefined && left !== undefined
+    ? `position:absolute;top:${((top / 1123) * 100).toFixed(4)}%;left:${((left / 794) * 100).toFixed(4)}%;--fs:${fs};`
+    : "";
 const [w, h] = SIZES[name];
 const src = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}type/${name}.webp`;
 ---
 
 <span
-  class:list={["glyph", cls]}
+  class:list={["glyph", { tx: at }, cls]}
   role="img"
   aria-label={label}
-  style={`-webkit-mask-image:url("${src}");mask-image:url("${src}");--w:${w}em;--ar:${w} / ${h}`}
+  style={`${at}-webkit-mask-image:url("${src}");mask-image:url("${src}");--w:${w}em;--ar:${w} / ${h}`}
   {...rest}
 ></span>

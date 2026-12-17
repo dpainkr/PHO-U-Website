@@ -1,9 +1,15 @@
 ---
+/**
+ * Trang chủ PHO U SEONGSU — bản mobile.
+ * Mỗi phần (section) là một trang Canva (794 × 1123), giữ đúng bố cục thiết kế:
+ * mọi toạ độ dưới đây lấy từ Canva, chữ xuống dòng đúng như thiết kế (src/data/content.json).
+ */
 import "../styles/fonts.css";
 import "../styles/global.css";
 import Pic from "../components/Pic.astro";
 import Bg from "../components/Bg.astro";
 import Glyph from "../components/Glyph.astro";
+import T from "../components/T.astro";
 import t from "../data/content.json";
 import site from "../data/site.json";
 
@@ -25,10 +31,13 @@ import founder from "../assets/landing/founder.jpg";
 import ripple from "../assets/landing/ripple.jpg";
 import interior from "../assets/landing/interior.jpg";
 
-/** "dòng 1|dòng 2" → các dòng riêng (để hiệu ứng chạy theo từng dòng) */
-const lines = (s: string) => s.split("|");
 const TOTAL = 11;
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// Màu trong thiết kế
+const CREAM = "#fffbdd";
+const OLIVE = "#736738";
+const WHITE = "#ffffff";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,6 +47,13 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Seoul", addressRegion: "Seongdong-gu", addressCountry: "KR" },
   sameAs: [site.instagram, site.naverMap],
 };
+
+// Trang 3: ba ảnh xếp chồng trong khung 636.9 × 793.3 bắt đầu từ (147.7, 80.9)
+const P3W = 636.9;
+const p3h = (img: { width: number; height: number }) => (img.height / img.width) * P3W;
+const goldH = p3h(gold);
+const ceramicsH = p3h(ceramics);
+const glassH = p3h(glass);
 ---
 
 <!doctype html>
@@ -76,202 +92,141 @@ const jsonLd = {
       <!-- 01 — HERO -->
       <section class="sec s-hero" data-sec="1" aria-label="PHO U SEONGSU">
         <Bg src={bgDawn} eager />
-        <div class="sec__inner">
-          <h1 class="logo" data-fade><span set:html={t.hero.logo} /></h1>
-          <div class="hero__center">
-            <p class="kicker hero__kicker" data-lines>
-              {lines(t.hero.kicker).map((l) => <span>{l}</span>)}
-            </p>
-            <h2 class="serif hero__title" data-split>
-              {lines(t.hero.title).map((l) => <span class="line">{l}</span>)}
-            </h2>
-          </div>
-          <div class="hero__meta">
-            <div>
-              <span class="script"><Glyph name="date" label={t.hero.dateLabel} data-script /></span>
-              <span class="kicker" data-fade>{t.hero.date}</span>
-            </div>
-            <div class="r">
-              <span class="script"><Glyph name="with" label={t.hero.withLabel} data-script /></span>
-              <span class="kicker" data-fade>{t.hero.with}</span>
-            </div>
-          </div>
-          <div class="scroll-hint" aria-hidden="true"><span></span></div>
+        <div class="cv">
+          <T tag="h1" top={375.2} left={306.5} width={180.7} fs={17.638} lh={1.2} ls={0.05} align="center" bold upper color={CREAM} lines={t.p1.logo} />
+          <T top={458.3} left={451.3} width={104.5} fs={17.638} lh={1.2} ls={-0.05} align="end" bold color={CREAM} lines={t.p1.kicker} />
+          <T tag="h2" top={491.1} left={44.6} width={704.4} fs={110.236} lh={0.8} ls={-0.1} align="center" font="serif" color={CREAM} lines={t.p1.title} class="hero__title" />
+          <Glyph name="date" label={t.p1.date} top={679.33} left={112.67} fs={26.457} data-script />
+          <T top={710.8} left={90.1} width={235.5} fs={17.322} lh={1} ls={-0.05} bold color={CREAM} lines={t.p1.dateText} />
+          <Glyph name="with" label={t.p1.with} top={678.67} left={646} fs={26.457} data-script />
+          <T top={710.8} left={468.1} width={235.5} fs={17.322} lh={1} ls={-0.05} align="end" bold color={CREAM} lines={t.p1.withText} />
         </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
       </section>
 
       <!-- 02 — WELCOME -->
       <section class="sec s-welcome" data-sec="2">
         <Bg src={bgSea} />
-        <div class="sec__inner">
-          <div class="welcome__media">
-            <Pic src={sea} alt="The sea at Cửa Lò, Nghệ An" class="welcome__sea" reveal="left" />
-            <Pic src={hands} alt="" class="welcome__hands" widths={[320, 641]} sizes="40vw" reveal="down" />
-            <div class="welcome__heading">
-              <h2 class="script welcome__script"><Glyph name="welcome" label={t.welcome.script} data-script /></h2>
-              <p class="kicker" data-fade>{t.welcome.kicker}</p>
-            </div>
-          </div>
-          <p class="serif welcome__text" data-split set:html={t.welcome.text} />
+        <div class="cv">
+          <Pic src={sea} alt="The sea at Cửa Lò, Nghệ An" box={[317.3, 0, 793.7, 488]} reveal="left" />
+          <Pic src={hands} alt="" box={[342.2, 459.7, 214.9, 199.4]} widths={[320, 641]} sizes="40vw" reveal="down" class="p2-hands" />
+          <Glyph name="welcome" label={t.p2.script} top={332.67} left={163.33} fs={88.189} data-script />
+          <T top={420.8} left={162} width={512.6} fs={17.638} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p2.kicker} />
+          <T top={559.3} left={165.2} width={509.3} fs={25.339} lh={1} ls={-0.04} align="end" font="serif" color={CREAM} lines={t.p2.text} />
         </div>
       </section>
 
       <!-- 03 — MORNING LIGHT -->
       <section class="sec s-morning" data-sec="3">
         <Bg src={bgSea} position="center 70%" />
-        <div class="sec__inner">
-          <div class="morning__stack">
-            <div class="morning__gold">
-              <Pic src={gold} alt="" reveal="down" />
-              <h2 class="script morning__script"><Glyph name="more-less" label={t.morning.script} data-script /></h2>
-            </div>
-            <Pic src={ceramics} alt="Ceramic bowls on the table at PHO U" class="morning__ceramics" reveal="left" />
-            <div class="morning__glass">
-              <Pic src={glass} alt="" reveal="up" />
-              <div class="morning__text">
-                {t.morning.paragraphs.map((p) => <p data-split>{p}</p>)}
-              </div>
-            </div>
-          </div>
+        <div class="cv">
+          <Pic src={gold} alt="" box={[147.7, 80.9, P3W, goldH]} reveal="down" />
+          <Pic src={ceramics} alt="Ceramic bowls on the table at PHO U" box={[147.7 + goldH, 80.9, P3W, ceramicsH]} reveal="left" />
+          <Pic src={glass} alt="" box={[147.7 + goldH + ceramicsH, 80.9, P3W, glassH]} reveal="up" />
+          <Glyph name="more-less" label={t.p3.script} top={308} left={152.67} fs={68.987} data-script />
+          <T top={708.9} left={110.3} width={596.9} fs={22.457} lh={0.9} ls={-0.075} bold color={CREAM} lines={t.p3.text} />
         </div>
       </section>
 
       <!-- 04 — A LITTLE MORE -->
       <section class="sec s-more cream" data-sec="4">
-        <div class="sec__inner">
-          <h2 class="script more__script"><Glyph name="more" label={t.more.script} data-script /></h2>
-          <p class="serif more__text" data-split set:html={t.more.text} />
-          <Pic src={pho} alt="Phở with herbs and sauce at PHO U — 쌀국수" class="more__pho" reveal="up" />
+        <div class="cv">
+          <Glyph name="more" label={t.p4.script} top={256} left={107.33} fs={60.299} data-script />
+          <T top={335.8} left={112.9} width={579.6} fs={26.843} lh={0.8} ls={-0.075} font="serif" color={OLIVE} lines={t.p4.text} class="p4-text" />
+          <Pic src={pho} alt="Phở with herbs and sauce at PHO U — 쌀국수" box={[580.1, 112.9, 567.9, 319.4]} reveal="up" />
         </div>
       </section>
 
       <!-- 05 — A LITTLE LESS -->
       <section class="sec s-less cream" data-sec="5">
-        <div class="sec__inner">
-          <div class="less__circle">
-            <Pic src={circle} alt="" class="less__circle-img" reveal="none" widths={[480, 900]} />
-            <div class="less__circle-text">
-              <p class="kicker less__kicker" data-fade>{t.less.kicker}</p>
-              <h2 class="serif less__title" data-split>
-                {lines(t.less.title).map((l) => <span class="line">{l}</span>)}
-              </h2>
-            </div>
-          </div>
-          <p class="less__text" data-split>{t.less.text}</p>
+        <div class="cv">
+          <Pic src={circle} alt="" box={[260.6, 96.2, 601.4, 601.4]} reveal="none" widths={[480, 900]} class="p5-circle" />
+          <T top={394.1} left={258.8} width={276.1} fs={27.974} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p5.kicker} />
+          <T tag="h2" top={442.9} left={219.3} width={368.4} fs={55.557} lh={0.8} ls={-0.075} align="center" font="serif" color={CREAM} lines={t.p5.title} />
+          <T top={597.2} left={147.2} width={512.5} fs={17.425} lh={1.2} ls={-0.025} align="center" color={CREAM} lines={t.p5.text} />
         </div>
       </section>
 
       <!-- 06 — ROOTS -->
       <section class="sec s-roots" data-sec="6">
         <Bg src={bgDusk} />
-        <div class="sec__inner">
-          <div class="roots__media">
-            <Pic src={cups} alt="Glass cups" class="roots__cups" widths={[400, 700]} sizes="50vw" reveal="down" />
-            <Pic src={bowls} alt="Ceramic bowls" class="roots__bowls" widths={[400, 700]} sizes="50vw" reveal="up" />
-            <h2 class="serif roots__title" data-split>
-              {lines(t.roots.title).map((l) => <span class="line">{l}</span>)}
-            </h2>
-          </div>
-          <div class="roots__list">
-            <p class="kicker" data-fade>{t.roots.listTitle}</p>
-            <ul>
-              {t.roots.list.map((li) => <li data-fade>{li}</li>)}
-            </ul>
-          </div>
+        <div class="cv">
+          <Pic src={cups} alt="Glass cups" box={[349.6, -0.2, 397.7, 426.1]} widths={[400, 700]} sizes="50vw" reveal="down" class="p6-cups" />
+          <Pic src={bowls} alt="Ceramic bowls" box={[351.6, 396.9, 396.2, 423.4]} widths={[400, 700]} sizes="50vw" reveal="up" class="p6-bowls" />
+          <T tag="h2" top={431.9} left={186.7} width={512.6} fs={48.504} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p6.title} />
+          <T top={577.8} left={396.9} width={238.7} fs={17.638} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p6.listTitle} />
+          <T top={610} left={401.5} width={328.9} fs={17.638} lh={1.2} ls={-0.025} color={CREAM} lines={t.p6.list} bullets />
         </div>
       </section>
 
       <!-- 07 — PHILOSOPHY -->
       <section class="sec s-philo" data-sec="7">
         <Bg src={bgDusk} position="center 30%" />
-        <div class="sec__inner">
-          <div class="philo__media">
-            <Pic src={perfume} alt="" class="philo__img" reveal="up" position="62% center" />
-            <div class="philo__text">
-              <p class="kicker" data-fade>{t.philosophy.kicker}</p>
-              <h2 class="serif philo__title" data-split>
-                {lines(t.philosophy.title).map((l) => <span class="line">{l}</span>)}
-              </h2>
-            </div>
-          </div>
+        <div class="cv">
+          <Pic src={perfume} alt="" box={[300.9, -0.6, 794.3, 526.2]} reveal="up" class="p7-img" />
+          <T top={595.2} left={178.6} width={195.5} fs={17.606} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p7.kicker} />
+          <T tag="h2" top={616.3} left={60} width={473.2} fs={48.415} lh={0.8} ls={-0.075} align="center" font="serif" color={CREAM} lines={t.p7.title} />
         </div>
       </section>
 
       <!-- 08 — IN BETWEEN -->
       <section class="sec s-between" data-sec="8">
         <Bg src={bgDusk} position="center 60%" />
-        <div class="sec__inner">
-          <h2 class="serif between__title" data-split>{t.between.title}</h2>
-          <ol class="between__list">
-            {t.between.items.map((it) => (
-              <li>
-                <span class="script"><Glyph name={it.n as "one" | "two" | "three"} label={it.n} data-script /></span>
-                <p data-split>{it.text}</p>
-              </li>
-            ))}
-          </ol>
+        <div class="cv">
+          <T tag="h2" top={449.7} left={93.7} width={973.5} fs={66.651} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p8.title} />
+          <Glyph name="one" label={t.p8.items[0].n} top={568.67} left={84} fs={34.111} data-script />
+          <Glyph name="two" label={t.p8.items[1].n} top={554.67} left={292} fs={33.011} data-script />
+          <Glyph name="three" label={t.p8.items[2].n} top={554} left={507.33} fs={33.011} data-script />
+          <T top={590.1} left={98} width={180.4} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[0].lines} />
+          <T top={590.1} left={312.4} width={180.4} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[1].lines} />
+          <T top={590.1} left={526.8} width={192.8} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[2].lines} />
         </div>
       </section>
 
       <!-- 09 — FOUNDER -->
       <section class="sec s-founder" data-sec="9">
         <Bg src={bgMist} />
-        <div class="sec__inner">
-          <div class="founder__head">
-            <Pic src={founder} alt={`${t.founder.name} ${t.founder.nameKo}`} class="founder__portrait" widths={[403]} sizes="40vw" reveal="right" />
-            <div>
-              <p class="founder__name" data-fade>
-                {t.founder.name}<br /><span lang="ko">{t.founder.nameKo}</span> {t.founder.born}
-              </p>
-              <h2 class="founder__title">
-                <Glyph name="founder" label={lines(t.founder.title).join(" ")} data-script />
-              </h2>
-            </div>
-          </div>
-          <div class="founder__bio">
-            <p class="founder__label" data-fade>{t.founder.aboutLabel}</p>
-            {t.founder.bio.map((p) => <p data-split>{p}</p>)}
-          </div>
-          <dl class="founder__rows">
-            {t.founder.rows.map((r) => (
-              <div data-fade>
-                <dt>{r.label}</dt>
-                <dd>{r.text}</dd>
-              </div>
-            ))}
-          </dl>
-          <Pic src={ripple} alt="" class="founder__ripple" reveal="up" />
+        <div class="cv">
+          <Pic src={founder} alt="Park Taejung 박태중" box={[387.9, 59.8, 135.5, 126.3]} widths={[403]} sizes="40vw" reveal="right" />
+          <Pic src={ripple} alt="" box={[387.9, 447.8, 311.6, 379.4]} reveal="up" />
+          <T top={390.9} left={211.5} width={116.9} fs={14.667} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.name} />
+          <Glyph name="founder" label={t.p9.title} top={438.67} left={212.67} fs={36.933} data-script />
+          <T top={531.1} left={60.5} width={165.7} fs={12} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.aboutLabel} />
+          <T top={547.6} left={60.5} width={353.9} fs={10.776} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.bio} />
+          <T top={647.6} left={59.8} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.kitchenLabel} />
+          <T top={647.6} left={181.2} width={233.3} fs={11.429} lh={1.24} align="justify" font="body" color={WHITE} lines={t.p9.kitchen} />
+          <T top={700.5} left={60.5} width={123.3} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.januaryLabel} />
+          <T top={699.5} left={182.7} width={231.7} fs={11.354} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.january} />
+          <T top={749.5} left={60.5} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.learningLabel} />
+          <T top={749.5} left={180.2} width={235.2} fs={11.425} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.learning} />
         </div>
       </section>
 
       <!-- 10 — THE END -->
       <section class="sec s-end" data-sec="10">
         <Bg src={bgDusk} position="center 40%" />
-        <div class="sec__inner">
-          <p class="kicker" data-fade>{t.end.kicker}</p>
-          <h2 class="serif end__title" data-split>{t.end.title}</h2>
-          <p class="script end__script">
-            <Glyph name="thanks" label={lines(t.end.script).join(" ")} data-script />
-          </p>
-          <a class="kicker end__ig" href={site.instagram} target="_blank" rel="noopener" data-fade>{site.instagramHandle}</a>
+        <div class="cv">
+          <T top={450.9} left={211.8} width={200.5} fs={17.605} lh={1.2} ls={-0.05} bold color={CREAM} lines={t.p10.kicker} />
+          <T tag="h2" top={475.5} left={154.1} width={485.5} fs={116.425} lh={0.8} ls={-0.075} align="center" font="serif" color={CREAM} lines={t.p10.title} />
+          <Glyph name="thanks" label={t.p10.script} top={592} left={400} fs={44} data-script />
+          <T top={717.5} left={275.3} width={243.1} fs={18.667} lh={1.2} ls={0.05} align="center" bold upper color={CREAM} lines={t.p10.instagram} href={site.instagram} />
         </div>
       </section>
 
-      <!-- 11 — INTERIOR + FOOTER -->
+      <!-- 11 — INTERIOR -->
       <section class="sec s-last" data-sec="11">
         <Bg src={bgDusk} position="center 80%" />
-        <div class="sec__inner">
-          <Pic src={interior} alt="Inside PHO U Seongsu" class="last__img" reveal="up" />
-          <footer class="foot" data-fade>
-            <p class="logo"><span set:html={t.hero.logo} /></p>
-            <p class="foot__kw">{t.footer.keywords}</p>
-            <nav class="foot__links">
-              <a href={site.instagram} target="_blank" rel="noopener">{t.footer.instagramLabel}</a>
-              <a href={site.naverMap} target="_blank" rel="noopener">{t.footer.mapLabel}</a>
-            </nav>
-            <p class="foot__copy">© {new Date().getFullYear()} PHO U SEONGSU</p>
-          </footer>
+        <div class="cv">
+          <Pic src={interior} alt="Inside PHO U Seongsu" box={[384.3, 111, 561.4, 374.3]} reveal="up" />
         </div>
+        <!-- Liên kết (không có trong thiết kế): đặt ở mép dưới, ngoài khung trang Canva -->
+        <footer class="foot">
+          <nav class="foot__links">
+            <a href={site.instagram} target="_blank" rel="noopener">{t.footer.instagramLabel}</a>
+            <a href={site.naverMap} target="_blank" rel="noopener">{t.footer.mapLabel}</a>
+          </nav>
+          <p class="foot__kw">{t.footer.keywords}</p>
+        </footer>
       </section>
     </main>
 

@@ -15,6 +15,8 @@ interface Props {
   eager?: boolean;
   reveal?: "up" | "down" | "left" | "right" | "none";
   position?: string;
+  /** Vị trí trong trang Canva (794 × 1123): [top, left, width, height] */
+  box?: [number, number, number, number];
 }
 
 const {
@@ -26,12 +28,17 @@ const {
   eager = false,
   reveal = "up",
   position = "center",
+  box,
 } = Astro.props;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
+const boxStyle = box
+  ? `position:absolute;top:${pct(box[0], 1123)};left:${pct(box[1], 794)};width:${pct(box[2], 794)};height:${pct(box[3], 1123)}`
+  : undefined;
 
 const w = [...new Set(widths.map((x) => Math.min(x, src.width)))];
 ---
 
-<div class:list={["pic", cls]} data-reveal={reveal}>
+<div class:list={["pic", cls]} data-reveal={reveal} style={boxStyle}>
   <Picture
     src={src}
     alt={alt}

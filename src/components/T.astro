@@ -1,0 +1,95 @@
+---
+/**
+ * Một khối chữ đặt đúng vị trí như trong Canva.
+ * - top / left / width: toạ độ trong trang Canva (794 × 1123)
+ * - fs: cỡ chữ trong Canva; lh: khoảng cách dòng; ls: giãn chữ (em)
+ * - lines: mỗi phần tử là MỘT DÒNG, xuống dòng đúng như thiết kế ("" = dòng trống).
+ *   Với chữ căn đều hai bên (justify): truyền mảng các đoạn, mỗi đoạn là mảng dòng.
+ */
+interface Props {
+  top: number;
+  left: number;
+  width: number;
+  fs: number;
+  lh: number;
+  ls?: number;
+  align?: "start" | "center" | "end" | "justify";
+  font?: "serif" | "sans" | "body";
+  bold?: boolean;
+  upper?: boolean;
+  color?: string;
+  lines: string[] | string[][];
+  href?: string;
+  tag?: "p" | "h1" | "h2" | "h3" | "div";
+  class?: string;
+  bullets?: boolean;
+}
+
+const W = 794;
+const H = 1123;
+const {
+  top,
+  left,
+  width,
+  fs,
+  lh,
+  ls = 0,
+  align = "start",
+  font = "sans",
+  bold = false,
+  upper = false,
+  color,
+  lines,
+  href,
+  tag: Tag = "p",
+  class: cls = "",
+  bullets = false,
+} = Astro.props;
+
+// Chiều cao "thân chữ" dòng đầu trong Canva (tính theo cỡ chữ) — để dòng đầu nằm đúng chỗ.
+const CONTENT = { serif: 1.15, sans: 1.2, body: 1.2 }[font];
+// Bù chênh lệch nhỏ giữa font thay thế và font Canva (đo bằng cách chồng ảnh)
+const OFFSET = { serif: -0.085, sans: 0.12, body: 0 }[font];
+const shift = ((CONTENT - lh) / 2 + OFFSET) * fs;
+
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
+const pos: string[] = [`top:${pct(top + shift, H)}`];
+// Neo theo cạnh căn lề, để chữ không bao giờ tự xuống dòng khác thiết kế
+if (align === "start") pos.push(`left:${pct(left, W)}`);
+if (align === "end") pos.push(`right:${pct(W - left - width, W)}`);
+if (align === "center") pos.push(`left:${pct(left + width / 2, W)}`, "transform:translateX(-50%)");
+if (align === "justify") pos.push(`left:${pct(left, W)}`, `width:${pct(width, W)}`);
+
+const style = [
+  ...pos,
+  `--fs:${fs}`,
+  `line-height:${lh}`,
+  `letter-spacing:${ls}em`,
+  `text-align:${align === "justify" ? "justify" : align}`,
+  color ? `color:${color}` : "",
+]
+  .filter(Boolean)
+  .join(";");
+
+const paras: string[][] = Array.isArray(lines[0]) ? (lines as string[][]) : [lines as string[]];
+const Wrap = href ? "a" : Tag;
+---
+
+<Wrap
+  class:list={["tx", `f-${font}`, { b: bold, up: upper, bul: bullets }, cls]}
+  style={style}
+  href={href}
+  target={href ? "_blank" : undefined}
+  rel={href ? "noopener" : undefined}
+  data-lines
+>
+  {
+    paras.map((p) =>
+      p.map((line, i) => (
+        <span class:list={["ln", { j: align === "justify" && i < p.length - 1 }]}>
+          <span set:html={line === "" ? "&nbsp;" : line} />
+        </span>
+      )),
+    )
+  }
+</Wrap>

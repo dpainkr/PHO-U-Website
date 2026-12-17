@@ -53,3 +53,11 @@ Các font này trả phí, nên trang đang dùng font miễn phí thay thế (`
 | TT Interphases | Inter |
 
 Muốn dùng font gốc thì mua license web (webfont), thêm file font vào dự án rồi đổi các biến `--f-*` trong `src/styles/global.css`.
+
+## Bố cục chữ (giống Canva 100%)
+
+- Mỗi trang là bản thu nhỏ đúng tỉ lệ của trang Canva (794 × 1123). Vị trí từng khối nằm trong `src/pages/index.astro`, tính bằng toạ độ Canva.
+- Trong `src/data/content.json`, **mỗi dòng trong mảng = đúng một dòng trên thiết kế**. Web không tự xuống dòng.
+  - Muốn xuống dòng ở chỗ khác: tách dòng trong mảng.
+  - Muốn có dòng trống: dùng `""`.
+- Khi sửa nội dung, giữ độ dài dòng gần với bản gốc để chữ không tràn ra ngoài khung thiết kế.

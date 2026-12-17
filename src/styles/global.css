@@ -17,8 +17,6 @@
 
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
-  --u: calc(var(--col) / 100); /* 1u = 1% chiều rộng cột */
-  --pad: calc(var(--u) * 7);
   --gap: 12px; /* khoảng trắng giữa các trang */
 }
 
@@ -72,56 +70,6 @@ u {
   text-underline-offset: 0.14em;
 }
 
-/* ---------- Kiểu chữ chung ---------- */
-
-.serif {
-  font-family: var(--f-serif);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-
-/* Chữ dạng ảnh xuất từ Canva (xem components/Glyph.astro).
-   Đặt font-size cho phần tử cha như với chữ thường; màu theo `color`. */
-.script {
-  line-height: 1;
-}
-.glyph {
-  display: inline-block;
-  vertical-align: baseline;
-  width: var(--w);
-  aspect-ratio: var(--ar);
-  background-color: currentColor;
-  /* mask-image đặt ngay trên thẻ (Glyph.astro) */
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-.kicker {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: max(11px, calc(var(--u) * 2.9));
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.logo {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: max(12px, calc(var(--u) * 3.1));
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-/* SplitText: mỗi dòng nằm trong một khung che */
-.split-mask {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
 /* ---------- Khung trang ---------- */
 
 .page {
@@ -130,33 +78,117 @@ u {
   background: #fff; /* màu của khoảng đệm giữa các trang */
 }
 
+/* Mỗi phần cao ít nhất một màn hình; trang Canva (.cv) nằm giữa, nền phủ kín phần còn lại */
 .sec {
   position: relative;
   min-height: 100svh;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   color: var(--cream);
   background: #8b93a4;
   isolation: isolate;
 }
-
 .sec + .sec {
   margin-top: var(--gap);
 }
-
 .sec.cream {
   background: var(--paper);
   color: var(--olive);
 }
+.s-founder {
+  color: #fff;
+}
 
-.sec__inner {
+/* Trang Canva: 794 × 1123 đơn vị, co giãn theo bề rộng cột. 1 đơn vị Canva = var(--d) */
+.cv {
   position: relative;
   z-index: 1;
-  min-height: 100svh;
-  padding: calc(var(--u) * 20) var(--pad);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: var(--col);
+  aspect-ratio: 794 / 1123;
+  --d: calc(var(--col) / 794);
 }
+
+/* ---------- Chữ ---------- */
+
+/* Một khối chữ đặt tuyệt đối (components/T.astro). Mỗi dòng là một .ln — không bao giờ tự xuống dòng */
+.tx {
+  position: absolute;
+  margin: 0;
+  font-size: calc(var(--fs) * var(--d));
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.tx .ln {
+  display: block;
+}
+.tx .ln > span {
+  display: block;
+}
+.tx .ln.j {
+  text-align-last: justify;
+}
+.f-serif {
+  font-family: var(--f-serif);
+}
+.f-sans {
+  font-family: var(--f-sans);
+}
+.f-body {
+  font-family: var(--f-body);
+}
+.tx.b {
+  font-weight: 700;
+}
+.tx.up {
+  text-transform: uppercase;
+}
+.tx [lang="ko"] {
+  font-family: "Noto Sans KR", var(--f-body);
+}
+u {
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+/* Danh sách có chấm tròn (trang 6) */
+.tx.bul .ln {
+  position: relative;
+}
+.tx.bul .ln::before {
+  content: "";
+  position: absolute;
+  left: -0.68em;
+  top: 0.6em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+/* "for u" màu đen (trang 4) */
+.p4-text b {
+  font-weight: 400;
+  color: #000;
+}
+
+/* Chữ dạng ảnh xuất từ Canva (components/Glyph.astro): màu theo `color` */
+.glyph {
+  display: inline-block;
+  width: var(--w);
+  aspect-ratio: var(--ar);
+  background-color: currentColor;
+  /* mask-image đặt ngay trên thẻ */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.glyph.tx {
+  white-space: normal;
+}
+
+/* ---------- Nền và ảnh ---------- */
 
 /* Nền mờ (parallax) */
 .bg {
@@ -172,14 +204,13 @@ u {
   object-fit: cover;
 }
 
-/* Ảnh */
 .pic {
   position: relative;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.06);
 }
 .pic picture,
 .pic img {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -187,9 +218,67 @@ u {
   object-fit: cover;
   will-change: transform;
 }
+.p5-circle {
+  border-radius: 50%;
+}
 
-.bleed {
-  margin-inline: calc(var(--pad) * -1);
+/* Gợi ý cuộn (trang 1) */
+.scroll-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 22px;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: rgba(255, 251, 221, 0.25);
+}
+.scroll-hint span {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  animation: hint 2.2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes hint {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* Liên kết cuối trang (ngoài khung thiết kế) */
+.foot {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-family: var(--f-sans);
+}
+.foot__links {
+  display: flex;
+  gap: 10px;
+}
+.foot__links a {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 251, 221, 0.6);
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+}
+.foot__links a:hover,
+.foot__links a:focus-visible {
+  background: var(--cream);
+  color: #4b4a3a;
+}
+.foot__kw {
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 /* ---------- Màn mở đầu ---------- */
@@ -275,498 +364,6 @@ u {
   mix-blend-mode: difference;
   transform-origin: left;
   transform: scaleX(0);
-}
-
-/* =========================================================
-   01 — HERO
-   ========================================================= */
-
-.s-hero .sec__inner {
-  justify-content: space-between;
-  padding-top: calc(var(--u) * 22);
-  padding-bottom: calc(var(--u) * 12);
-}
-.hero__center {
-  display: flex;
-  flex-direction: column;
-}
-.hero__kicker {
-  align-self: flex-end;
-  text-align: right;
-  margin-right: calc(var(--u) * 6);
-  margin-bottom: calc(var(--u) * 2);
-}
-.hero__kicker span {
-  display: block;
-}
-.hero__title {
-  font-size: calc(var(--u) * 21);
-  line-height: 0.82;
-  letter-spacing: -0.06em;
-}
-.hero__title .line {
-  display: block;
-}
-.hero__title .line:last-child {
-  text-align: right;
-}
-.hero__meta {
-  display: flex;
-  justify-content: space-between;
-}
-.hero__meta > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.hero__meta .r {
-  align-items: flex-end;
-}
-.hero__meta .script {
-  font-size: calc(var(--u) * 5.6);
-  margin: 0 0.3em 0.15em;
-}
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--u) * 5);
-  width: 1px;
-  height: 36px;
-  overflow: hidden;
-  background: rgba(255, 251, 221, 0.25);
-}
-.scroll-hint span {
-  position: absolute;
-  inset: 0;
-  background: var(--cream);
-  animation: hint 2.2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-}
-@keyframes hint {
-  0% { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(100%); }
-}
-
-/* =========================================================
-   02 — WELCOME
-   ========================================================= */
-
-.welcome__media {
-  position: relative;
-  margin-inline: calc(var(--pad) * -1);
-  aspect-ratio: 1 / 1.05;
-}
-.welcome__sea {
-  position: absolute;
-  inset: 0;
-}
-.welcome__hands {
-  position: absolute;
-  right: 7%;
-  top: 7%;
-  width: 36%;
-  aspect-ratio: 641 / 594;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-}
-.welcome__heading {
-  position: absolute;
-  left: var(--pad);
-  top: 10%;
-}
-.welcome__script {
-  font-size: calc(var(--u) * 16.5);
-  margin-bottom: calc(var(--u) * 1);
-}
-.welcome__text {
-  margin-top: calc(var(--u) * 9);
-  font-size: max(17px, calc(var(--u) * 5.2));
-  line-height: 1.05;
-  text-align: right;
-}
-
-/* =========================================================
-   03 — MORNING LIGHT
-   ========================================================= */
-
-.morning__stack {
-  display: flex;
-  flex-direction: column;
-}
-.morning__gold {
-  position: relative;
-  aspect-ratio: 1.7;
-  display: grid;
-  place-items: center;
-}
-.morning__gold .pic {
-  position: absolute;
-  inset: 0;
-}
-.morning__script {
-  position: relative;
-  font-size: calc(var(--u) * 10.4);
-  text-align: center;
-  padding-top: 6%;
-}
-.morning__ceramics {
-  aspect-ratio: 1906 / 790;
-}
-.morning__glass {
-  position: relative;
-}
-.morning__glass .pic {
-  position: absolute;
-  inset: 0;
-}
-.morning__text {
-  position: relative;
-  padding: calc(var(--u) * 6) calc(var(--u) * 5.5) calc(var(--u) * 8);
-  font-weight: 700;
-  font-size: max(15px, calc(var(--u) * 4.3));
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-.morning__text p + p {
-  margin-top: 0.9em;
-}
-
-/* =========================================================
-   04 — A LITTLE MORE
-   ========================================================= */
-
-.more__script {
-  font-size: calc(var(--u) * 11.5);
-  margin-bottom: calc(var(--u) * 5);
-}
-.more__text {
-  font-size: max(18px, calc(var(--u) * 5.6));
-  line-height: 0.98;
-  letter-spacing: -0.05em;
-}
-.more__text b {
-  font-weight: 400;
-  color: var(--ink);
-}
-.more__pho {
-  margin-top: calc(var(--u) * 11);
-  aspect-ratio: 568 / 319;
-}
-
-/* =========================================================
-   05 — A LITTLE LESS
-   ========================================================= */
-
-.s-less .sec__inner {
-  align-items: center;
-}
-.less__circle {
-  position: relative;
-  width: calc(var(--u) * 88);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  color: var(--cream);
-}
-.less__circle-img {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: none;
-}
-.less__circle-text {
-  position: relative;
-  padding: 0 calc(var(--u) * 9);
-}
-.less__kicker {
-  font-size: calc(var(--u) * 4.4);
-  margin-bottom: calc(var(--u) * 3);
-}
-.less__title {
-  font-size: calc(var(--u) * 9);
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-}
-.less__title .line {
-  display: block;
-}
-.less__text {
-  margin-top: calc(var(--u) * 10);
-  max-width: 34em;
-  font-size: max(15px, calc(var(--u) * 3.9));
-  line-height: 1.28;
-  text-align: center;
-}
-
-/* =========================================================
-   06 — ROOTS
-   ========================================================= */
-
-.roots__media {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  margin-inline: calc(var(--pad) * -1);
-}
-.roots__media .pic {
-  aspect-ratio: 398 / 520;
-}
-.roots__title {
-  position: absolute;
-  left: calc(var(--u) * 10);
-  right: var(--pad);
-  top: 14%;
-  font-size: calc(var(--u) * 9.6);
-  line-height: 0.8;
-  letter-spacing: -0.065em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
-}
-.roots__title .line {
-  display: block;
-}
-.roots__list {
-  margin-top: calc(var(--u) * 9);
-  margin-left: calc(var(--u) * 24);
-}
-.roots__list .kicker {
-  text-transform: none;
-  font-size: max(15px, calc(var(--u) * 4));
-  margin-bottom: 0.7em;
-}
-.roots__list ul {
-  list-style: none;
-  font-size: max(15px, calc(var(--u) * 4));
-  line-height: 1.25;
-}
-.roots__list li {
-  position: relative;
-  padding-left: 1em;
-}
-.roots__list li::before {
-  content: "";
-  position: absolute;
-  left: 0.15em;
-  top: 0.55em;
-  width: 0.26em;
-  height: 0.26em;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-/* =========================================================
-   07 — PHILOSOPHY
-   ========================================================= */
-
-.philo__media {
-  position: relative;
-  margin-inline: calc(var(--pad) * -1);
-}
-.philo__img {
-  aspect-ratio: 3 / 4;
-}
-.philo__text {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 13%;
-  text-align: center;
-  padding: 0 calc(var(--u) * 4);
-}
-.philo__text .kicker {
-  margin-bottom: calc(var(--u) * 1.5);
-}
-.philo__title {
-  font-size: calc(var(--u) * 9.4);
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
-}
-.philo__title .line {
-  display: block;
-}
-
-/* =========================================================
-   08 — IN BETWEEN
-   ========================================================= */
-
-.between__title {
-  font-size: calc(var(--u) * 15);
-  line-height: 0.84;
-  letter-spacing: -0.065em;
-  margin-bottom: calc(var(--u) * 14);
-}
-.between__list {
-  list-style: none;
-  display: grid;
-  gap: calc(var(--u) * 9);
-}
-.between__list li {
-  display: grid;
-  grid-template-columns: calc(var(--u) * 24) 1fr;
-  align-items: baseline;
-}
-.between__list .script {
-  font-size: calc(var(--u) * 9);
-}
-.between__list p {
-  font-size: max(16px, calc(var(--u) * 4.6));
-  line-height: 1.15;
-  max-width: 14em;
-}
-
-/* =========================================================
-   09 — FOUNDER
-   ========================================================= */
-
-.s-founder {
-  color: #fff;
-}
-.s-founder .sec__inner {
-  font-family: var(--f-body);
-}
-.founder__head {
-  display: grid;
-  grid-template-columns: calc(var(--u) * 36) 1fr;
-  gap: calc(var(--u) * 5);
-  align-items: end;
-}
-.founder__portrait {
-  aspect-ratio: 135 / 126;
-}
-.founder__name {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: max(12px, calc(var(--u) * 3.2));
-  line-height: 1.15;
-  text-transform: uppercase;
-  margin-bottom: calc(var(--u) * 2.5);
-}
-.founder__name [lang="ko"] {
-  font-family: "Noto Sans KR", var(--f-sans);
-  font-weight: 500;
-}
-.founder__title {
-  font-size: calc(var(--u) * 7.2);
-  line-height: 0;
-}
-.founder__label,
-.founder__rows dt {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.founder__bio {
-  margin-top: calc(var(--u) * 9);
-  font-size: 14.5px;
-  line-height: 1.45;
-}
-.founder__label {
-  margin-bottom: 0.8em;
-}
-.founder__bio p + p {
-  margin-top: 0.7em;
-}
-.founder__rows {
-  margin-top: calc(var(--u) * 8);
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-}
-.founder__rows > div {
-  display: grid;
-  grid-template-columns: 9.5em 1fr;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-}
-.founder__rows dt {
-  padding-top: 0.15em;
-}
-.founder__rows dd {
-  font-size: 14px;
-  line-height: 1.4;
-}
-.founder__ripple {
-  margin-top: calc(var(--u) * 10);
-  margin-left: calc(var(--u) * 22);
-  aspect-ratio: 931 / 1134;
-}
-
-/* =========================================================
-   10 — THE END
-   ========================================================= */
-
-.s-end .sec__inner {
-  align-items: center;
-  text-align: left;
-}
-.s-end .sec__inner > * {
-  width: calc(var(--u) * 76);
-}
-.end__title {
-  font-size: calc(var(--u) * 22);
-  white-space: nowrap;
-  line-height: 0.85;
-  letter-spacing: -0.07em;
-  margin-top: calc(var(--u) * 1.5);
-}
-.end__script {
-  font-size: calc(var(--u) * 8.6);
-  text-align: right;
-  padding-right: calc(var(--u) * 2);
-  margin-top: calc(var(--u) * 4);
-}
-.end__ig {
-  margin-top: calc(var(--u) * 16);
-  font-size: max(13px, calc(var(--u) * 3.4));
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  text-align: center;
-}
-
-/* =========================================================
-   11 — INTERIOR + FOOTER
-   ========================================================= */
-
-.last__img {
-  margin-inline: calc(var(--u) * -1);
-  aspect-ratio: 561 / 374;
-}
-.foot {
-  margin-top: calc(var(--u) * 16);
-  text-align: center;
-  display: grid;
-  gap: 14px;
-}
-.foot__kw {
-  font-size: 13px;
-  opacity: 0.85;
-}
-.foot__links {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-.foot__links a {
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  padding: 12px 18px;
-  border: 1px solid rgba(255, 251, 221, 0.6);
-  border-radius: 999px;
-  transition: background 0.3s, color 0.3s;
-}
-.foot__links a:hover,
-.foot__links a:focus-visible {
-  background: var(--cream);
-  color: #4b4a3a;
-}
-.foot__copy {
-  font-size: 11px;
-  opacity: 0.6;
-  letter-spacing: 0.04em;
 }
 
 /* ---------- Máy tính: hiện bản mobile ở giữa ---------- */
