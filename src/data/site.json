@@ -3,5 +3,19 @@
   "instagram": "https://www.instagram.com/pho_u_seongsu/",
   "instagramHandle": "@pho_u_seongsu",
   "naverMap": "https://map.naver.com/p/search/PHO%20U%20%EC%84%B1%EC%88%98",
-  "city": "Seongsu-dong, Seongdong-gu, Seoul"
+  "city": "Seongsu-dong, Seongdong-gu, Seoul",
+  "menu": [
+    {
+      "label": "Menu",
+      "href": ""
+    },
+    {
+      "label": "About us",
+      "href": ""
+    },
+    {
+      "label": "Contact",
+      "href": ""
+    }
+  ]
 }

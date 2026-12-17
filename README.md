@@ -65,3 +65,10 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
   - Thuộc tính `z` của `<T>` là hệ số phóng to.
   - Thuộc tính `m` là vị trí riêng cho điện thoại.
   - Ở trang Founder trên điện thoại, ảnh giọt nước được dời lên trên để khối chữ có chỗ to gấp 1,8 lần.
+
+## Menu (nút burger góc trái)
+
+- Danh sách mục menu nằm ở `src/data/site.json`, trong mục `"menu"`.
+- Mục nào chưa có trang thì để `"href": ""`. Khi bấm vào, menu hiện chữ "Coming soon".
+- Khi đã có trang, điền đường dẫn vào `href`, ví dụ `"/menu"`.
+- Ảnh nền của menu là `src/assets/landing/sea.jpg`, cũng là ảnh biển ở trang 2.

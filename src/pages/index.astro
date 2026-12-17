@@ -9,6 +9,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Pic from "../components/Pic.astro";
 import Bg from "../components/Bg.astro";
+import Menu from "../components/Menu.astro";
 import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import t from "../data/content.json";
@@ -89,6 +90,8 @@ const glassH = p3h(glass);
       <span class="counter__total">{pad(TOTAL)}</span>
     </div>
     <div class="progress" aria-hidden="true"><span></span></div>
+
+    <Menu />
 
     <!-- Ảnh nền cố định: lộ ra ở khoảng đệm trong suốt giữa các trang khi cuộn -->
     <div class="fixed-bg" aria-hidden="true">
