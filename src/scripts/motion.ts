@@ -171,6 +171,15 @@ function run() {
   // 02: đôi tay lơ lửng trên mặt biển
   drift(".p2-hands", { yPercent: 10, rotate: -1.5 }, { yPercent: -10, rotate: 1.5 }, ".s-welcome");
 
+  // 06: ly thuỷ tinh và bát gốm trượt ngược chiều nhau khi cuộn (gặp nhau ở đúng vị trí thiết kế)
+  const roots = document.querySelector<HTMLElement>(".s-roots");
+  if (roots) {
+    const shift = () => roots.offsetHeight * 0.12;
+    const opts = { ease: "none", scrollTrigger: { trigger: roots, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } };
+    gsap.fromTo(".p6-cups", { y: () => shift() }, { y: () => -shift(), ...opts });
+    gsap.fromTo(".p6-bowls", { y: () => -shift() }, { y: () => shift(), ...opts });
+  }
+
   // 05: vòng tròn nở ra từ tâm
   gsap.fromTo(
     ".p5-circle",
