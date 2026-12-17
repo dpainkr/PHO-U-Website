@@ -6,7 +6,6 @@
   /* Font: đổi ở đây khi có font bản quyền (xem fonts.css) */
   --f-serif: "Times New Roman", Times, Tinos, "Noto Sans KR", serif;
   --f-sans: "Helvetica Now Text", "Helvetica Neue", Helvetica, "Inter Tight", Arial, "Noto Sans KR", sans-serif;
-  --f-script: "Holiday", Allison, cursive;
   --f-display: "TT Firs Neue", Outfit, "Noto Sans KR", sans-serif;
   --f-body: "TT Interphases", Inter, "Noto Sans KR", sans-serif;
 
@@ -81,14 +80,22 @@ u {
   letter-spacing: -0.035em;
 }
 
+/* Chữ dạng ảnh xuất từ Canva (xem components/Glyph.astro).
+   Đặt font-size cho phần tử cha như với chữ thường; màu theo `color`. */
 .script {
-  font-family: var(--f-script);
-  font-weight: 400;
-  letter-spacing: 0;
   line-height: 1;
-  /* Allison mảnh hơn Holiday: tô viền nhẹ cho nét đậm lên */
-  -webkit-text-stroke: 0.025em currentColor;
-  paint-order: stroke fill;
+}
+.glyph {
+  display: inline-block;
+  vertical-align: baseline;
+  width: var(--w);
+  aspect-ratio: var(--ar);
+  background-color: currentColor;
+  /* mask-image đặt ngay trên thẻ (Glyph.astro) */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .kicker {
@@ -316,8 +323,8 @@ u {
   align-items: flex-end;
 }
 .hero__meta .script {
-  font-size: calc(var(--u) * 8);
-  margin-left: 0.3em;
+  font-size: calc(var(--u) * 5.6);
+  margin: 0 0.3em 0.15em;
 }
 .scroll-hint {
   position: absolute;
@@ -366,7 +373,7 @@ u {
   top: 10%;
 }
 .welcome__script {
-  font-size: calc(var(--u) * 21);
+  font-size: calc(var(--u) * 16.5);
   margin-bottom: calc(var(--u) * 1);
 }
 .welcome__text {
@@ -396,9 +403,9 @@ u {
 }
 .morning__script {
   position: relative;
-  font-size: calc(var(--u) * 10.6);
+  font-size: calc(var(--u) * 10.4);
   text-align: center;
-  padding-top: 8%;
+  padding-top: 6%;
 }
 .morning__ceramics {
   aspect-ratio: 1906 / 790;
@@ -427,7 +434,7 @@ u {
    ========================================================= */
 
 .more__script {
-  font-size: calc(var(--u) * 15);
+  font-size: calc(var(--u) * 11.5);
   margin-bottom: calc(var(--u) * 5);
 }
 .more__text {
@@ -599,7 +606,7 @@ u {
   align-items: baseline;
 }
 .between__list .script {
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 9);
 }
 .between__list p {
   font-size: max(16px, calc(var(--u) * 4.6));
@@ -639,15 +646,8 @@ u {
   font-weight: 500;
 }
 .founder__title {
-  font-family: var(--f-display);
-  font-size: calc(var(--u) * 8);
-  line-height: 0.92;
-  text-transform: uppercase;
-  white-space: nowrap;
-  letter-spacing: -0.01em;
-}
-.founder__title .line {
-  display: block;
+  font-size: calc(var(--u) * 7.2);
+  line-height: 0;
 }
 .founder__label,
 .founder__rows dt {
@@ -711,18 +711,10 @@ u {
   margin-top: calc(var(--u) * 1.5);
 }
 .end__script {
-  font-size: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 8.6);
   text-align: right;
   padding-right: calc(var(--u) * 2);
-  margin-top: calc(var(--u) * 3);
-  line-height: 0.85;
-}
-.end__script span {
-  display: block;
-}
-.end__script span:last-child {
-  padding-left: 1.2em;
-  text-align: center;
+  margin-top: calc(var(--u) * 4);
 }
 .end__ig {
   margin-top: calc(var(--u) * 16);

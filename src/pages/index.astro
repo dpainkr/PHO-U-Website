@@ -3,6 +3,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Pic from "../components/Pic.astro";
 import Bg from "../components/Bg.astro";
+import Glyph from "../components/Glyph.astro";
 import t from "../data/content.json";
 import site from "../data/site.json";
 
@@ -87,11 +88,11 @@ const jsonLd = {
           </div>
           <div class="hero__meta">
             <div>
-              <span class="script" data-script>{t.hero.dateLabel}</span>
+              <span class="script"><Glyph name="date" label={t.hero.dateLabel} data-script /></span>
               <span class="kicker" data-fade>{t.hero.date}</span>
             </div>
             <div class="r">
-              <span class="script" data-script>{t.hero.withLabel}</span>
+              <span class="script"><Glyph name="with" label={t.hero.withLabel} data-script /></span>
               <span class="kicker" data-fade>{t.hero.with}</span>
             </div>
           </div>
@@ -107,7 +108,7 @@ const jsonLd = {
             <Pic src={sea} alt="The sea at Cửa Lò, Nghệ An" class="welcome__sea" reveal="left" />
             <Pic src={hands} alt="" class="welcome__hands" widths={[320, 641]} sizes="40vw" reveal="down" />
             <div class="welcome__heading">
-              <h2 class="script welcome__script" data-script>{t.welcome.script}</h2>
+              <h2 class="script welcome__script"><Glyph name="welcome" label={t.welcome.script} data-script /></h2>
               <p class="kicker" data-fade>{t.welcome.kicker}</p>
             </div>
           </div>
@@ -122,7 +123,7 @@ const jsonLd = {
           <div class="morning__stack">
             <div class="morning__gold">
               <Pic src={gold} alt="" reveal="down" />
-              <h2 class="script morning__script" data-script>{t.morning.script}</h2>
+              <h2 class="script morning__script"><Glyph name="more-less" label={t.morning.script} data-script /></h2>
             </div>
             <Pic src={ceramics} alt="Ceramic bowls on the table at PHO U" class="morning__ceramics" reveal="left" />
             <div class="morning__glass">
@@ -138,7 +139,7 @@ const jsonLd = {
       <!-- 04 — A LITTLE MORE -->
       <section class="sec s-more cream" data-sec="4">
         <div class="sec__inner">
-          <h2 class="script more__script" data-script>{t.more.script}</h2>
+          <h2 class="script more__script"><Glyph name="more" label={t.more.script} data-script /></h2>
           <p class="serif more__text" data-split set:html={t.more.text} />
           <Pic src={pho} alt="Phở with herbs and sauce at PHO U — 쌀국수" class="more__pho" reveal="up" />
         </div>
@@ -204,7 +205,7 @@ const jsonLd = {
           <ol class="between__list">
             {t.between.items.map((it) => (
               <li>
-                <span class="script" data-script>{it.n}</span>
+                <span class="script"><Glyph name={it.n as "one" | "two" | "three"} label={it.n} data-script /></span>
                 <p data-split>{it.text}</p>
               </li>
             ))}
@@ -222,8 +223,8 @@ const jsonLd = {
               <p class="founder__name" data-fade>
                 {t.founder.name}<br /><span lang="ko">{t.founder.nameKo}</span> {t.founder.born}
               </p>
-              <h2 class="founder__title" data-split>
-                {lines(t.founder.title).map((l) => <span class="line">{l}</span>)}
+              <h2 class="founder__title">
+                <Glyph name="founder" label={lines(t.founder.title).join(" ")} data-script />
               </h2>
             </div>
           </div>
@@ -249,8 +250,8 @@ const jsonLd = {
         <div class="sec__inner">
           <p class="kicker" data-fade>{t.end.kicker}</p>
           <h2 class="serif end__title" data-split>{t.end.title}</h2>
-          <p class="script end__script" data-script>
-            {lines(t.end.script).map((l) => <span>{l}</span>)}
+          <p class="script end__script">
+            <Glyph name="thanks" label={lines(t.end.script).join(" ")} data-script />
           </p>
           <a class="kicker end__ig" href={site.instagram} target="_blank" rel="noopener" data-fade>{site.instagramHandle}</a>
         </div>

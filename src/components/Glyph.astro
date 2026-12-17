@@ -1,0 +1,45 @@
+---
+/**
+ * Chữ dạng ảnh, xuất từ Canva nên giống 100% font trong thiết kế
+ * (Holiday cho chữ viết tay, TT Firs Neue cho "FOUNDER & COOK").
+ *
+ * Ảnh nằm trong public/type/ (chữ trắng trên nền trong suốt) và được dùng làm
+ * "mặt nạ" (CSS mask), nên màu chữ vẫn đổi được bằng CSS `color`.
+ * Kích thước tính theo cỡ chữ (em) của phần tử cha: đặt font-size như chữ thường.
+ *
+ * Muốn đổi chữ: sửa trong Canva, xuất PNG nền đen chữ trắng, cắt sát chữ,
+ * lưu vào public/type/ rồi cập nhật kích thước trong bảng SIZES dưới đây.
+ */
+interface Props {
+  name: keyof typeof SIZES;
+  label: string;
+  class?: string;
+  [key: `data-${string}`]: unknown;
+}
+
+// Rộng × cao của ảnh, tính bằng em (1em = cỡ chữ lúc xuất trong Canva)
+const SIZES = {
+  date: [1.3275, 0.8425],
+  with: [1.305, 0.8625],
+  one: [0.9675, 0.27],
+  two: [0.9025, 0.8425],
+  three: [1.685, 0.8625],
+  welcome: [2.61, 0.86],
+  "more-less": [7.4625, 0.935],
+  more: [3.735, 0.935],
+  thanks: [3.7275, 2.06],
+  founder: [5.83, 1.86],
+} as const;
+
+const { name, label, class: cls = "", ...rest } = Astro.props;
+const [w, h] = SIZES[name];
+const src = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}type/${name}.webp`;
+---
+
+<span
+  class:list={["glyph", cls]}
+  role="img"
+  aria-label={label}
+  style={`-webkit-mask-image:url("${src}");mask-image:url("${src}");--w:${w}em;--ar:${w} / ${h}`}
+  {...rest}
+></span>

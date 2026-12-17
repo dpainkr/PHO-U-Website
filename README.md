@@ -22,14 +22,34 @@ npm run build    # tạo bản hoàn chỉnh trong thư mục dist/
 
 ## Font
 
-Font trong thiết kế Canva là font trả phí, nên trang đang dùng font miễn phí thay thế (`src/styles/fonts.css`):
+### Chữ dạng ảnh (giống 100% thiết kế)
+Chữ viết tay (font Holiday) và dòng "FOUNDER & COOK" (TT Firs Neue) được xuất từ Canva thành ảnh, nằm trong `public/type/`:
+
+| File | Chữ |
+|---|---|
+| `date.webp`, `with.webp` | date, with (trang 1) |
+| `welcome.webp` | Welcome |
+| `more-less.webp` | a little more, a little less |
+| `more.webp` | a little more |
+| `one.webp`, `two.webp`, `three.webp` | one, two, three |
+| `thanks.webp` | Thank u for coming |
+| `founder.webp` | FOUNDER & COOK |
+
+Ảnh là chữ trắng trên nền trong suốt, được dùng làm mặt nạ (CSS mask), nên màu chữ vẫn đổi được bằng CSS. Chữ gốc vẫn được ghi trong `aria-label` để Google và trình đọc màn hình đọc được.
+
+Muốn đổi các chữ này:
+1. Trong Canva, gõ chữ màu trắng trên nền đen, cỡ chữ 200.
+2. Xuất PNG.
+3. Cắt sát chữ và lưu đè vào `public/type/`.
+4. Cập nhật kích thước trong bảng `SIZES` của `src/components/Glyph.astro`, tính theo công thức: chiều rộng (px) ÷ cỡ chữ lúc xuất (px).
+
+### Font chữ thường
+Các font này trả phí, nên trang đang dùng font miễn phí thay thế (`src/styles/fonts.css`):
 
 | Trong thiết kế | Đang dùng |
 |---|---|
-| Holiday | Allison |
 | Times New Roman | font của máy, hoặc Tinos |
 | Helvetica Now | Helvetica Neue, hoặc Inter Tight |
-| TT Firs Neue | Outfit |
 | TT Interphases | Inter |
 
-Muốn dùng lại font gốc thì thêm file font có giấy phép rồi đổi các biến `--f-*` trong file CSS.
+Muốn dùng font gốc thì mua license web (webfont), thêm file font vào dự án rồi đổi các biến `--f-*` trong `src/styles/global.css`.

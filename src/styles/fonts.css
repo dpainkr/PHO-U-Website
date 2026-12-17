@@ -1,19 +1,16 @@
 /*
  * Font tự host (miễn phí, giấy phép OFL), dùng thay cho font trong thiết kế Canva:
- *   Holiday (chữ viết tay)  → Allison
+ *   Holiday (chữ viết tay) và TT Firs Neue ("FOUNDER & COOK") → ảnh xuất từ Canva (public/type/)
  *   Times New Roman         → Times New Roman của máy; nếu máy không có (Android) → Tinos
  *   Helvetica Now           → Helvetica Neue của máy; nếu không có → Inter Tight
- *   TT Firs Neue            → Outfit
  *   TT Interphases          → Inter
  *   Tiếng Hàn               → Noto Sans KR
  * Khi đã có font bản quyền, chỉ cần đổi biến --f-* trong global.css.
  */
 /* Mỗi file chia theo bảng chữ (unicode-range): trình duyệt chỉ tải phần cần dùng. */
-@import "@fontsource/allison/400.css";
 @import "@fontsource/tinos/400.css";
 @import "@fontsource/inter-tight/400.css";
 @import "@fontsource/inter-tight/700.css";
-@import "@fontsource/outfit/400.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/noto-sans-kr/500.css";
