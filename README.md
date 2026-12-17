@@ -72,3 +72,10 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 - Mục nào chưa có trang thì để `"href": ""`. Khi bấm vào, menu hiện chữ "Coming soon".
 - Khi đã có trang, điền đường dẫn vào `href`, ví dụ `"/menu"`.
 - Ảnh nền của menu là `src/assets/landing/sea.jpg`, cũng là ảnh biển ở trang 2.
+
+## Trang demo (GitHub Pages, miễn phí)
+
+- Địa chỉ: https://dpainkr.github.io/PHO-U-Website/
+- Mỗi lần có code mới trên nhánh `main`, GitHub tự build và cập nhật trang demo sau khoảng 1–2 phút.
+  - Quy trình này nằm trong `.github/workflows/deploy.yml`.
+  - Có thể xem tiến độ ở tab **Actions** của repo.
