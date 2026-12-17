@@ -61,3 +61,7 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
   - Muốn xuống dòng ở chỗ khác: tách dòng trong mảng.
   - Muốn có dòng trống: dùng `""`.
 - Khi sửa nội dung, giữ độ dài dòng gần với bản gốc để chữ không tràn ra ngoài khung thiết kế.
+- Trên điện thoại (màn hình hẹp hơn 520px), chữ nhỏ được phóng to để dễ đọc. Chỗ xuống dòng vẫn giữ nguyên.
+  - Thuộc tính `z` của `<T>` là hệ số phóng to.
+  - Thuộc tính `m` là vị trí riêng cho điện thoại.
+  - Ở trang Founder trên điện thoại, ảnh giọt nước được dời lên trên để khối chữ có chỗ to gấp 1,8 lần.

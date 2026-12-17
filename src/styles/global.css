@@ -368,6 +368,31 @@ u {
 
 /* ---------- Máy tính: hiện bản mobile ở giữa ---------- */
 
+/* Điện thoại: chữ nhỏ trong thiết kế được phóng to cho dễ đọc (xem prop z, m của T.astro) */
+@media (max-width: 519.98px) {
+  .tx[data-m] {
+    top: var(--mt) !important;
+    font-size: calc(var(--mfs) * var(--d));
+  }
+  .tx[data-m].a-start,
+  .tx[data-m].a-center,
+  .tx[data-m].a-justify {
+    left: var(--mx) !important;
+  }
+  .tx[data-m].a-end {
+    right: var(--mx) !important;
+  }
+  .tx[data-m].a-justify {
+    width: var(--mw) !important;
+  }
+  .p2-hands {
+    left: calc(530 / 794 * 100%) !important;
+  }
+  .p9-ripple {
+    top: calc(134.6 / 1123 * 100%) !important;
+  }
+}
+
 @media (min-width: 521px) {
   body {
     background: #f4f2e8;

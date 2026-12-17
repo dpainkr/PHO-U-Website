@@ -23,6 +23,12 @@ interface Props {
   tag?: "p" | "h1" | "h2" | "h3" | "div";
   class?: string;
   bullets?: boolean;
+  /** Điện thoại: phóng to chữ z lần (giữ nguyên chỗ xuống dòng) */
+  z?: number;
+  /** "up": khi phóng to, khối chữ lớn lên phía trên (giữ cạnh dưới) */
+  grow?: "down" | "up";
+  /** Điện thoại: vị trí khác (toạ độ Canva) */
+  m?: { top?: number; left?: number };
 }
 
 const W = 794;
@@ -44,6 +50,9 @@ const {
   tag: Tag = "p",
   class: cls = "",
   bullets = false,
+  z = 1,
+  grow = "down",
+  m,
 } = Astro.props;
 
 // Chiều cao "thân chữ" dòng đầu trong Canva (tính theo cỡ chữ) — để dòng đầu nằm đúng chỗ.
@@ -60,7 +69,7 @@ if (align === "end") pos.push(`right:${pct(W - left - width, W)}`);
 if (align === "center") pos.push(`left:${pct(left + width / 2, W)}`, "transform:translateX(-50%)");
 if (align === "justify") pos.push(`left:${pct(left, W)}`, `width:${pct(width, W)}`);
 
-const style = [
+let style = [
   ...pos,
   `--fs:${fs}`,
   `line-height:${lh}`,
@@ -72,16 +81,31 @@ const style = [
   .join(";");
 
 const paras: string[][] = Array.isArray(lines[0]) ? (lines as string[][]) : [lines as string[]];
+
+// Bản điện thoại (màn hẹp): chữ nhỏ được phóng to, vị trí neo theo cùng cạnh căn lề
+const mobile = z !== 1 || !!m;
+if (mobile) {
+  const n = paras.reduce((a, p) => a + p.length, 0);
+  const tm = m?.top ?? top;
+  const lm = m?.left ?? left;
+  const fsm = fs * z;
+  let topM = tm + ((CONTENT - lh) / 2 + OFFSET) * fsm;
+  if (grow === "up") topM -= (z - 1) * n * lh * fs;
+  const x =
+    align === "end" ? W - lm - width : align === "center" ? lm + width / 2 : lm;
+  style += `;--mt:${pct(topM, H)};--mx:${pct(x, W)};--mw:${pct(width * z, W)};--mfs:${fsm}`;
+}
 const Wrap = href ? "a" : Tag;
 ---
 
 <Wrap
-  class:list={["tx", `f-${font}`, { b: bold, up: upper, bul: bullets }, cls]}
+  class:list={["tx", `a-${align}`, `f-${font}`, { b: bold, up: upper, bul: bullets }, cls]}
   style={style}
   href={href}
   target={href ? "_blank" : undefined}
   rel={href ? "noopener" : undefined}
   data-lines
+  data-m={mobile ? "" : undefined}
 >
   {
     paras.map((p) =>
