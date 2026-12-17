@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 /**
  * Trang chủ PHO U SEONGSU — bản mobile.
  * Mỗi phần (section) là một trang Canva (794 × 1123), giữ đúng bố cục thiết kế:
@@ -29,6 +30,7 @@ import bowls from "../assets/landing/bowls.jpg";
 import perfume from "../assets/landing/perfume.jpg";
 import founder from "../assets/landing/founder.jpg";
 import ripple from "../assets/landing/ripple.jpg";
+import bgFixed from "../assets/landing/bg-fixed.jpg";
 import interior from "../assets/landing/interior.jpg";
 
 const TOTAL = 11;
@@ -87,6 +89,11 @@ const glassH = p3h(glass);
       <span class="counter__total">{pad(TOTAL)}</span>
     </div>
     <div class="progress" aria-hidden="true"><span></span></div>
+
+    <!-- Ảnh nền cố định: lộ ra ở khoảng đệm trong suốt giữa các trang khi cuộn -->
+    <div class="fixed-bg" aria-hidden="true">
+      <Picture src={bgFixed} alt="" widths={[480, 714]} sizes="100vw" formats={["avif", "webp"]} fallbackFormat="jpg" quality={70} loading="eager" decoding="async" />
+    </div>
 
     <main class="page">
       <!-- 01 — HERO -->
