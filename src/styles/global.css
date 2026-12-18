@@ -19,7 +19,8 @@
 
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
-  --gap: 12px; /* khoảng trắng giữa các trang */
+  --gap: 40px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
+  --fade: 56px; /* độ dài vùng nền tan dần ở mép trên/dưới mỗi thẻ */
 }
 
 *,
@@ -107,14 +108,52 @@ u {
   place-items: center;
   overflow: hidden;
   color: var(--cream);
-  background: #8b93a4;
   isolation: isolate;
+}
+
+/* Trang 2–11: "thẻ" vừa khít nội dung.
+   --ct: mép trên vùng giữ lại, --ch: chiều cao vùng giữ lại (đơn vị Canva, trang rộng 794).
+   Bên trong vẫn là trang Canva nguyên vẹn, chỉ cắt bớt khoảng trống trên/dưới. */
+.sec.card {
+  min-height: 0;
+  display: block;
+  height: calc(var(--col) * var(--ch) / 794);
+}
+.sec.card > .cv {
+  margin-top: calc(var(--col) * var(--ct) / -794);
+}
+@media (max-width: 519.98px) {
+  .sec.card {
+    height: calc(var(--col) * var(--mch, var(--ch)) / 794);
+  }
+  .sec.card > .cv {
+    margin-top: calc(var(--col) * var(--mct, var(--ct)) / -794);
+  }
+}
+
+/* Nền của thẻ tan dần ở mép trên/dưới → không còn cạnh cứng, ảnh nền phía sau hiện ra từ từ */
+.bgw,
+.sec.cream::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.sec.cream::before {
+  content: "";
+  background: var(--paper);
+}
+/* Trang đầu: chỉ tan ở mép dưới (mép trên là đỉnh màn hình) */
+.s-hero .bgw {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
 }
 .sec + .sec {
   margin-top: var(--gap);
 }
 .sec.cream {
-  background: var(--paper);
   color: var(--olive);
 }
 .s-founder {

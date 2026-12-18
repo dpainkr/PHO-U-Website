@@ -1,5 +1,5 @@
 ---
-/** Nền mờ toàn phần của một phần trang (có hiệu ứng parallax). */
+/** Nền mờ toàn phần của một phần trang (có hiệu ứng parallax). Lớp ngoài .bgw làm mép trên/dưới tan dần. */
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -11,7 +11,7 @@ interface Props {
 const { src, eager = false, position = "center" } = Astro.props;
 ---
 
-<div class="bg" aria-hidden="true">
+<div class="bgw" aria-hidden="true"><div class="bg">
   <Picture
     src={src}
     alt=""
@@ -24,4 +24,4 @@ const { src, eager = false, position = "center" } = Astro.props;
     decoding="async"
     style={`object-position:${position}`}
   />
-</div>
+</div></div>
