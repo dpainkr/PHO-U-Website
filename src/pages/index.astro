@@ -10,6 +10,10 @@ import "../styles/global.css";
 import Pic from "../components/Pic.astro";
 import Bg from "../components/Bg.astro";
 import Menu from "../components/Menu.astro";
+// Tải trước các font chính để chữ hiện đúng font ngay từ đầu (không nhảy sang font của máy)
+import fontSerif from "@fontsource/tinos/files/tinos-latin-400-normal.woff2?url";
+import fontSans from "@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url";
+import fontSansBold from "@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url";
 import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import t from "../data/content.json";
@@ -63,6 +67,7 @@ const glassH = p3h(glass);
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    {[fontSerif, fontSans, fontSansBold].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />

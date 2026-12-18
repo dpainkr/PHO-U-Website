@@ -3,11 +3,13 @@
    ========================================================= */
 
 :root {
-  /* Font: đổi ở đây khi có font bản quyền (xem fonts.css) */
-  --f-serif: "Times New Roman", Times, Tinos, "Noto Sans KR", serif;
-  --f-sans: "Helvetica Now Text", "Helvetica Neue", Helvetica, "Inter Tight", Arial, "Noto Sans KR", sans-serif;
-  --f-display: "TT Firs Neue", Outfit, "Noto Sans KR", sans-serif;
-  --f-body: "TT Interphases", Inter, "Noto Sans KR", sans-serif;
+  /* Font: đổi ở đây khi có font bản quyền (xem fonts.css).
+     Chỉ dùng font web đi kèm website, KHÔNG để tên font hệ thống (Times New Roman, Helvetica…) lên trước:
+     điện thoại sẽ tự thay bằng font của máy (Android: Noto Serif / Roboto), rộng hơn và làm chữ tràn sát mép. */
+  --f-serif: Tinos, "Noto Sans KR", serif;
+  --f-sans: "Inter Tight", "Noto Sans KR", sans-serif;
+  --f-display: "Inter Tight", "Noto Sans KR", sans-serif;
+  --f-body: Inter, "Noto Sans KR", sans-serif;
 
   /* Màu lấy từ thiết kế */
   --cream: #fffbdd;
