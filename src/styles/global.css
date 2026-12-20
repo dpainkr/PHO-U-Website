@@ -19,9 +19,9 @@
 
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
-  --gap: 40px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
-  --pad: 104px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
-  --fade: 72px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
+  --gap: 12px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
+  --pad: 92px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
+  --fade: 60px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
 }
 
 *,
