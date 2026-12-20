@@ -20,7 +20,8 @@
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
   --gap: 40px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
-  --fade: 56px; /* độ dài vùng nền tan dần ở mép trên/dưới mỗi thẻ */
+  --pad: 104px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
+  --fade: 72px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
 }
 
 *,
@@ -111,23 +112,23 @@ u {
   isolation: isolate;
 }
 
-/* Trang 2–11: "thẻ" vừa khít nội dung.
-   --ct: mép trên vùng giữ lại, --ch: chiều cao vùng giữ lại (đơn vị Canva, trang rộng 794).
-   Bên trong vẫn là trang Canva nguyên vẹn, chỉ cắt bớt khoảng trống trên/dưới. */
+/* Trang 2–11: "thẻ" ngắn hơn màn hình, giữ nội dung + một khoảng nền mờ (--pad) phía trên/dưới.
+   --ct: mép trên nội dung, --ch: chiều cao nội dung (đơn vị Canva, trang rộng 794).
+   Bên trong vẫn là trang Canva nguyên vẹn, chỉ bớt khoảng trống. */
 .sec.card {
   min-height: 0;
   display: block;
-  height: calc(var(--col) * var(--ch) / 794);
+  height: calc(var(--col) * var(--ch) / 794 + 2 * var(--pad));
 }
 .sec.card > .cv {
-  margin-top: calc(var(--col) * var(--ct) / -794);
+  margin-top: calc(var(--pad) - var(--col) * var(--ct) / 794);
 }
 @media (max-width: 519.98px) {
   .sec.card {
-    height: calc(var(--col) * var(--mch, var(--ch)) / 794);
+    height: calc(var(--col) * var(--mch, var(--ch)) / 794 + 2 * var(--pad));
   }
   .sec.card > .cv {
-    margin-top: calc(var(--col) * var(--mct, var(--ct)) / -794);
+    margin-top: calc(var(--pad) - var(--col) * var(--mct, var(--ct)) / 794);
   }
 }
 
@@ -138,8 +139,14 @@ u {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  /* tan dần theo đường cong mềm (không thành vệt thẳng) */
+  --soft: transparent 0, rgba(0, 0, 0, 0.18) calc(var(--fade) * 0.3), rgba(0, 0, 0, 0.6) calc(var(--fade) * 0.6), #000 var(--fade);
+  -webkit-mask-image: linear-gradient(to bottom, var(--soft), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to top, var(--soft), #000 calc(100% - var(--fade)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, var(--soft), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to top, var(--soft), #000 calc(100% - var(--fade)), transparent);
+  mask-composite: intersect;
 }
 .sec.cream::before {
   content: "";
