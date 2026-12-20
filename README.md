@@ -70,10 +70,25 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 
 - Danh sách mục menu nằm ở `src/data/site.json`, trong mục `"menu"`.
 - Mục nào chưa có trang thì để `"href": ""`. Khi bấm vào, menu hiện chữ "Coming soon".
-- Khi đã có trang, điền đường dẫn vào `href`, ví dụ `"/menu"`.
+- Khi đã có trang, điền đường dẫn vào `href`, không có dấu `/` ở đầu, ví dụ `"menu/"`. Web tự nối với địa chỉ gốc (cả trên trang demo).
 - Ảnh nền của menu là `src/assets/landing/sea.jpg`, cũng là ảnh biển ở trang 2.
 - Menu mở thành một ngăn rộng 2/3 màn hình. Chạm vào phần tối còn lại để đóng.
 - Mục lớn "PHO U 2 — Coming soon" nằm ở `"menuFeature"` trong `src/data/site.json`.
+
+## Trang MENU (món nổi bật)
+
+Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình một món.
+
+- **Nội dung**: tất cả nằm trong `src/data/menu.json`. Mỗi món có:
+  - `name` (tên chính), `ko` (tên tiếng Hàn), `vi` (tên tiếng Việt hoặc mô tả ngắn);
+  - `price` (giá, chỉ ghi số, ví dụ `14900`);
+  - `note` (nhãn nhỏ trên giá, như "Best", "Our pick"; để `""` nếu không có);
+  - `inside` (danh sách thành phần, mỗi dòng một ý);
+  - `taste` (thang vị): mỗi dòng `["Tên", số từ 1 đến 5]`, 1 = a little less, 5 = a little more.
+- **Ảnh món**: đặt file `.jpg` vào `src/assets/menu/`, rồi ghi tên file (không có đuôi) vào `"photo"`. `"focus"` là điểm giữa khi cắt ảnh thành hình tròn: `"50% 50%"` là chính giữa, số thứ hai lớn hơn thì lấy phần thấp hơn của ảnh.
+- **Đổi thứ tự món**: đổi thứ tự trong `"dishes"`. Số thứ tự viết tay (one … seven) tự đi theo. Tối đa 7 món: muốn thêm "eight" thì phải xuất thêm chữ từ Canva.
+- **Nút "See the full menu"**: mở menu điện tử, đường dẫn ở `src/data/site.json` → `"eMenu"`.
+- Chữ viết tay (one … seven, "a taste of", "and", "a little less/more") là ảnh xuất từ Canva, nằm ở `public/type/`.
 
 ## Trang demo (GitHub Pages, miễn phí)
 

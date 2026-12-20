@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Menu — PHO U SEONGSU | 성수 쌀국수 · 반쎄오 · 분짜",
+    "description": "포유 성수의 대표 메뉴: 24시간 우려낸 한우사골 쌀국수, 매운 쌀국수, 반쎄오, 분짜, 나시고랭, 팟타이, 리치 에이드. Phở, bánh xèo, bún chả in Seongsu, Seoul."
+  },
+  "intro": {
+    "kicker": "The menu",
+    "title": ["Seven things", "we'd order", "ourselves."],
+    "hint": "One at a time. Scroll slowly."
+  },
+  "labels": {
+    "inside": "What's inside",
+    "taste": "Taste",
+    "less": "a little less",
+    "more": "a little more"
+  },
+  "dishes": [
+    {
+      "id": "pho",
+      "photo": "rare",
+      "focus": "50% 45%",
+      "name": "Rare beef phở",
+      "ko": "생고기 쌀국수",
+      "vi": "Phở bò tái",
+      "price": 13900,
+      "note": "Our pick",
+      "inside": ["Hanwoo bone broth, simmered 24h+", "Thin-sliced raw chuck, cooked by the hot broth", "Soft poached egg", "Rice noodles & fresh herbs"],
+      "taste": [
+        ["Richness", 4],
+        ["Heat", 1],
+        ["Herbs", 3]
+      ]
+    },
+    {
+      "id": "pho-cay",
+      "photo": "spicy",
+      "focus": "50% 45%",
+      "name": "Spicy rare beef phở",
+      "ko": "매운 생 소고기 쌀국수",
+      "vi": "Phở bò tái cay",
+      "price": 14900,
+      "note": "",
+      "inside": ["The same 24h bone broth", "Lemongrass, ginger, garlic & chili for a gentle heat", "Rare beef, soft poached egg", "Basil & rice noodles"],
+      "taste": [
+        ["Richness", 4],
+        ["Heat", 3],
+        ["Herbs", 3]
+      ]
+    },
+    {
+      "id": "banh-xeo",
+      "photo": "banhxeo",
+      "focus": "45% 60%",
+      "name": "Bánh xèo",
+      "ko": "반세오",
+      "vi": "Crispy Vietnamese pancake",
+      "price": 20900,
+      "note": "To share",
+      "inside": ["Rice flour & coconut water batter", "Shrimp, pork & bean sprouts", "Wrap in lettuce with pickles", "Fish sauce or peanut sauce"],
+      "taste": [
+        ["Crunch", 5],
+        ["Freshness", 4],
+        ["Heat", 1]
+      ]
+    },
+    {
+      "id": "bun-cha",
+      "photo": "buncha",
+      "focus": "50% 55%",
+      "name": "Bún chả",
+      "ko": "분짜",
+      "vi": "Bún chả Hà Nội",
+      "price": 14900,
+      "note": "Best",
+      "inside": ["Chargrilled pork belly", "Fresh rice noodles", "Lettuce & perilla leaves", "Sweet-savory dipping broth — dip it all in"],
+      "taste": [
+        ["Sweetness", 4],
+        ["Smokiness", 4],
+        ["Heat", 1]
+      ]
+    },
+    {
+      "id": "nasi-goreng",
+      "photo": "nasi",
+      "focus": "50% 62%",
+      "name": "Nasi goreng",
+      "ko": "나시고랭",
+      "vi": "Indonesian fried rice",
+      "price": 17900,
+      "note": "",
+      "inside": ["Wok-fried rice in a sweet soy sauce", "Chicken, shrimp & squid", "Mushroom & onion", "A fried egg on top"],
+      "taste": [
+        ["Sweetness", 4],
+        ["Wok smoke", 4],
+        ["Heat", 2]
+      ]
+    },
+    {
+      "id": "pad-thai",
+      "photo": "padthai",
+      "focus": "50% 58%",
+      "name": "Pad thai",
+      "ko": "팟타이",
+      "vi": "Stir-fried rice noodles",
+      "price": 14900,
+      "note": "Also spicy",
+      "inside": ["Stir-fried rice noodles", "Shrimp & crushed peanuts", "Sour, sweet & salty sauce", "A wedge of lime"],
+      "taste": [
+        ["Sweetness", 3],
+        ["Sourness", 3],
+        ["Heat", 1]
+      ]
+    },
+    {
+      "id": "lychee-ade",
+      "photo": "lychee",
+      "focus": "50% 50%",
+      "name": "Lychee ade",
+      "ko": "리치 에이드",
+      "vi": "Nước vải",
+      "price": 6900,
+      "note": "",
+      "inside": ["Vietnamese lychee", "Sparkling & lightly sweet", "A soft floral finish"],
+      "taste": [
+        ["Sweetness", 3],
+        ["Tang", 3],
+        ["Floral", 4]
+      ]
+    }
+  ],
+  "end": {
+    "title": "many more.",
+    "text": ["Phở, bún, rice bowls, bánh mì,", "Vietnamese beer & lychee drinks —", "the whole list lives on our e-menu."],
+    "button": "See the full menu",
+    "back": "Back to home"
+  }
+}

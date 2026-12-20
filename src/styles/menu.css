@@ -1,0 +1,491 @@
+/* =========================================================
+   Trang MENU — mỗi màn hình một món, cuộn dọc
+   Cỡ chữ tính theo cột nội dung (--col, tối đa 520px) để giống bản mock Canva trên điện thoại.
+   ========================================================= */
+
+.mpage-root {
+  /* Cuộn tới gần một món thì tự dừng đúng món đó (không ép) */
+  scroll-snap-type: y proximity;
+}
+
+.mpage {
+  /* 1 "điểm" thiết kế (màn 390 × 844): co theo bề rộng cột VÀ chiều cao màn hình để mỗi món vừa một màn,
+     nhưng không nhỏ hơn 0.85px để chữ vẫn đọc được trên điện thoại thấp */
+  --u: max(0.85px, min(calc(var(--col) / 390), calc(100svh / 844)));
+  --dim: #d9d2b0;
+  color: var(--cream);
+  background: #1f1b17;
+}
+
+/* Nút burger hiện sớm (trang chủ chờ màn mở đầu) */
+.mpage.mpage .burger {
+  animation-delay: 0.25s;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Góc phải: số món ---------- */
+
+.mhead {
+  position: fixed;
+  z-index: 40;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, calc((100vw - var(--col)) / 2 + 16px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.mhead__sep {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+.mhead[data-hidden] {
+  opacity: 0;
+}
+
+/* ---------- Nền mờ cố định ---------- */
+
+.mbg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mbg__layer {
+  position: absolute;
+  inset: -8%;
+  background: center / cover no-repeat;
+  filter: blur(26px) saturate(1.15);
+  transform: scale(1.12);
+  opacity: 0;
+  transition:
+    opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 2.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.mbg__layer.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.mbg__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 27, 23, 0.8);
+}
+
+.mstage {
+  position: relative;
+  z-index: 1;
+  width: var(--col);
+  margin: 0 auto;
+  overflow-x: clip;
+}
+
+/* ---------- Chữ dùng chung ---------- */
+
+.mkick {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(10.5 * var(--u));
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Dòng chữ lớn: trồi lên sau tấm che */
+.mline {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mline > span {
+  display: block;
+}
+
+/* ---------- Mở đầu ---------- */
+
+.mintro {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.mintro__bg {
+  position: absolute;
+  inset: 0;
+}
+.mintro__bg picture,
+.mintro__bg img {
+  width: 100%;
+  height: 100%;
+}
+.mintro__bg img {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+.mintro__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(31, 27, 23, 0.25) 0%, rgba(31, 27, 23, 0.45) 45%, rgba(31, 27, 23, 0.9) 100%);
+}
+.mintro__in {
+  position: relative;
+  padding: 0 calc(40 * var(--u)) calc(118 * var(--u));
+}
+.mintro__script {
+  display: block;
+  font-size: calc(46 * var(--u));
+  margin: calc(18 * var(--u)) 0 calc(-6 * var(--u)) calc(2 * var(--u));
+}
+.mintro__title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(50 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.mintro__hint {
+  margin: calc(18 * var(--u)) 0 0;
+  font-size: calc(13.5 * var(--u));
+  letter-spacing: -0.01em;
+  color: var(--dim);
+}
+.mintro__cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(26 * var(--u));
+  width: 1px;
+  height: calc(52 * var(--u));
+  overflow: hidden;
+}
+.mintro__cue span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Một món ---------- */
+
+.dish {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+  /* vòng sóng loang ra ngoài cột: cắt đi, không để trang bị rộng ngang */
+  overflow-x: clip;
+}
+.dish__in {
+  width: 100%;
+  padding: calc(64 * var(--u)) calc(32 * var(--u)) calc(36 * var(--u));
+}
+
+.dish__photo {
+  position: relative;
+  width: min(calc(290 * var(--u)), 38svh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.dish__img {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  /* Safari: giữ bo tròn khi ảnh bên trong đang phóng to */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+.dish__img picture,
+.dish__img img {
+  width: 100%;
+  height: 100%;
+}
+.dish__img img {
+  object-fit: cover;
+}
+.dish__halo {
+  position: absolute;
+  inset: calc(-11 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 251, 221, 0.09);
+}
+/* Vòng sóng loang ra khi món hiện lên */
+.dish__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 251, 221, 0.55);
+  opacity: 0;
+}
+
+.dish__head {
+  margin-top: calc(26 * var(--u));
+}
+.dish__num {
+  display: block;
+  font-size: calc(34 * var(--u));
+  margin: 0 0 calc(-14 * var(--u)) calc(-2 * var(--u));
+}
+.dish__name {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(42 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.dish__sub {
+  margin: calc(10 * var(--u)) 0 0;
+  font-size: calc(13 * var(--u));
+  letter-spacing: -0.01em;
+  color: var(--dim);
+}
+.dish__sub [lang="ko"] {
+  font-family: "Noto Sans KR", var(--f-sans);
+  font-weight: 500;
+  font-size: 0.95em;
+}
+.dish__dot {
+  margin: 0 0.5em;
+}
+.dish__rule {
+  display: block;
+  height: 1px;
+  margin: calc(20 * var(--u)) 0;
+  background: rgba(255, 251, 221, 0.45);
+  transform-origin: left;
+}
+
+.dish__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(24 * var(--u));
+}
+.dish__col .mkick {
+  margin-bottom: calc(11 * var(--u));
+}
+.dish__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13 * var(--u));
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+.dish__list li + li {
+  margin-top: calc(6 * var(--u));
+}
+
+/* Thang vị: 5 chấm, chấm lớn chạy tới đúng mức */
+.taste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.taste__row + .taste__row {
+  margin-top: calc(10 * var(--u));
+}
+.taste__label {
+  display: block;
+  font-size: calc(11.5 * var(--u));
+  color: var(--dim);
+}
+.taste__track {
+  position: relative;
+  display: block;
+  height: calc(16 * var(--u));
+  margin: 0 calc(5 * var(--u));
+}
+.taste__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 251, 221, 0.35);
+  transform-origin: left;
+}
+.taste__tick,
+.taste__knob {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  background: var(--cream);
+}
+.taste__tick {
+  left: calc(var(--k) * 100%);
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  margin: calc(-2.5 * var(--u)) 0 0 calc(-2.5 * var(--u));
+  opacity: 0.45;
+}
+.taste__knob {
+  left: calc(var(--v) * 100%);
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  margin: calc(-5.5 * var(--u)) 0 0 calc(-5.5 * var(--u));
+  box-shadow: 0 0 0 calc(4 * var(--u)) rgba(255, 251, 221, 0.12);
+}
+.taste__ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: calc(8 * var(--u)) 0 0;
+  font-size: calc(14 * var(--u));
+  opacity: 0.85;
+}
+
+.dish__foot {
+  margin-top: calc(22 * var(--u));
+}
+.dish__note {
+  margin-bottom: calc(5 * var(--u));
+  color: var(--dim);
+}
+.dish__price {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(19 * var(--u));
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Cuối trang ---------- */
+
+.mend {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  scroll-snap-align: start;
+}
+.mend__in {
+  padding: calc(80 * var(--u)) calc(32 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mend__script {
+  font-size: calc(44 * var(--u));
+  margin-bottom: calc(-2 * var(--u));
+}
+.mend__title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(54 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.mend__text {
+  margin: calc(22 * var(--u)) 0 0;
+  font-size: calc(13.5 * var(--u));
+  line-height: 1.4;
+  color: var(--dim);
+}
+.mend__text span {
+  display: block;
+}
+.mbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: calc(32 * var(--u));
+  padding: 0 calc(28 * var(--u));
+  height: calc(52 * var(--u));
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--olive);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(14.5 * var(--u));
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.mbtn svg {
+  width: 20px;
+  height: 10px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .mbtn:hover {
+    background: #fff;
+  }
+  .mbtn:hover svg {
+    transform: translateX(4px);
+  }
+}
+.mbtn:focus-visible {
+  outline: 1px solid var(--cream);
+  outline-offset: 3px;
+}
+.mend__links {
+  display: flex;
+  gap: calc(28 * var(--u));
+  margin-top: calc(34 * var(--u));
+}
+.mend__links a,
+.mend__back {
+  color: var(--cream);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(10.5 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 3px;
+}
+.mend__back {
+  margin-top: calc(48 * var(--u));
+  background: none;
+  opacity: 0.7;
+  letter-spacing: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mintro__cue span {
+    animation: none;
+  }
+  .mbg__layer {
+    transition: none;
+  }
+}

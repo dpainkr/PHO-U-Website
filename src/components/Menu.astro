@@ -2,13 +2,19 @@
 /**
  * Menu chính: nút burger cố định góc trên bên trái + ngăn menu nền biển (ảnh trang 2) rộng 2/3 màn hình.
  * Danh sách mục menu nằm ở src/data/site.json → "menu". Mục chưa có trang thì để "href": "".
+ * "href" của trang trong web viết không có dấu "/" ở đầu (vd. "menu/"): tự nối với địa chỉ gốc của web.
  * Mục lớn phía dưới (PHO U 2 — Coming soon) nằm ở "menuFeature".
  */
 import { Picture } from "astro:assets";
 import sea from "../assets/landing/sea.jpg";
 import site from "../data/site.json";
 
-const items = site.menu;
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const items = site.menu.map((it) => {
+  const href = !it.href ? "" : /^(https?:)?\/\//.test(it.href) ? it.href : BASE + it.href.replace(/^\//, "");
+  return { ...it, href, current: !!href && href === here };
+});
 const feature = site.menuFeature;
 ---
 
@@ -39,7 +45,7 @@ const feature = site.menuFeature;
   <div class="menu__veil" aria-hidden="true"></div>
 
   <div class="menu__inner">
-    <p class="menu__brand">Pho <u>U</u> Seongsu</p>
+    <a class="menu__brand" href={BASE}>Pho <u>U</u> Seongsu</a>
 
     <nav class="menu__nav" aria-label="Main">
       <ol class="menu__list">
@@ -47,7 +53,7 @@ const feature = site.menuFeature;
           items.map((it, i) => (
             <li class="menu__item">
               <span class="menu__rule" aria-hidden="true" />
-              <a class="menu__link" href={it.href || "#"} data-soon={it.href ? undefined : ""}>
+              <a class="menu__link" href={it.href || "#"} data-soon={it.href ? undefined : ""} aria-current={it.current ? "page" : undefined}>
                 <span class="menu__idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span class="menu__mask">
                   <span class="menu__label">{it.label}</span>
