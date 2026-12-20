@@ -38,7 +38,7 @@ const setPhoto = photo("set");
 
 // Ảnh nền mờ phía sau (mỗi món một lớp): ảnh nhỏ, làm mờ bằng CSS
 const backdrops = await Promise.all(
-  [setPhoto, ...dishes.map((d) => photo(d.photo)), setPhoto].map((src) => getImage({ src, width: 360, format: "webp", quality: 55 })),
+  [setPhoto, ...dishes.map((d) => photo(d.photo)), setPhoto].map((src) => getImage({ src, width: 720, format: "webp", quality: 50 })),
 );
 
 // Dữ liệu có cấu trúc cho Google/Naver: thực đơn kèm giá
@@ -89,6 +89,11 @@ const jsonLd = {
       <span class="mhead__sep"></span>
       <span>{pad(total)}</span>
     </div>
+
+    <!-- Góc phải: nút xuống thẳng cuối trang (menu đầy đủ) -->
+    <a class="mjump" href="#more" aria-label={m.labels.jump}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v12M6.5 11 12 16.5 17.5 11M6 20h12" /></svg>
+    </a>
 
     <!-- Nền mờ cố định: đổi theo món đang xem -->
     <div class="mbg" aria-hidden="true">
@@ -193,7 +198,7 @@ const jsonLd = {
       }
 
       <!-- Cuối trang: sang menu điện tử -->
-      <section class="mend" data-stage={total + 1} aria-labelledby="menu-more">
+      <section class="mend" id="more" data-stage={total + 1} aria-labelledby="menu-more">
         <div class="mend__in">
           <Glyph name="and" label="and" class="mend__script" />
           <h2 class="mend__title" id="menu-more"><span class="mline"><span>{m.end.title}</span></span></h2>

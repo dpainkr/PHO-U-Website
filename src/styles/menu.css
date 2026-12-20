@@ -3,9 +3,11 @@
    Cỡ chữ tính theo cột nội dung (--col, tối đa 520px) để giống bản mock Canva trên điện thoại.
    ========================================================= */
 
-.mpage-root {
-  /* Cuộn tới gần một món thì tự dừng đúng món đó (không ép) */
-  scroll-snap-type: y proximity;
+/* Lật từng món (JS): trang không tự cuộn, mỗi lần vuốt / lăn chuột là chuyển sang món kế tiếp */
+.mpage-root.is-paged,
+.mpage-root.is-paged body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .mpage {
@@ -37,7 +39,7 @@
   position: fixed;
   z-index: 40;
   top: max(14px, env(safe-area-inset-top));
-  right: max(16px, calc((100vw - var(--col)) / 2 + 16px));
+  right: calc(max(0px, (100vw - var(--col)) / 2) + 58px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -59,6 +61,68 @@
   opacity: 0;
 }
 
+/* ---------- Góc phải: nút xuống cuối trang ---------- */
+
+.mjump {
+  position: fixed;
+  z-index: 40;
+  top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
+  right: calc(max(0px, (100vw - var(--col)) / 2) + 10px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  /* cùng kiểu kính mờ với nút burger bên trái */
+  background: rgba(24, 26, 28, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 251, 221, 0.3);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 0.6s,
+    visibility 0.6s,
+    background 0.4s;
+  animation: mjump-in 1s 0.4s both;
+}
+.mjump svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mjump svg path {
+  animation: mjump-bob 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.mjump:hover,
+.mjump:focus-visible {
+  background: rgba(24, 26, 28, 0.45);
+}
+.mjump[data-hidden] {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes mjump-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes mjump-bob {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(2px);
+  }
+}
+
 /* ---------- Nền mờ cố định ---------- */
 
 .mbg {
@@ -70,10 +134,11 @@
 }
 .mbg__layer {
   position: absolute;
-  inset: -8%;
+  inset: -4%;
   background: center / cover no-repeat;
-  filter: blur(26px) saturate(1.15);
-  transform: scale(1.12);
+  /* mờ vừa đủ để vẫn nhận ra món ăn phía sau (như bản Canva) */
+  filter: blur(7px) saturate(1.1);
+  transform: scale(1.08);
   opacity: 0;
   transition:
     opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1),
@@ -86,7 +151,10 @@
 .mbg__veil {
   position: absolute;
   inset: 0;
-  background: rgba(31, 27, 23, 0.8);
+  /* lớp phủ nâu: nhạt ở trên để thấy ảnh, đậm dần ở dưới để chữ dễ đọc */
+  background:
+    radial-gradient(120% 70% at 50% 32%, rgba(31, 27, 23, 0.42), rgba(31, 27, 23, 0.66) 70%),
+    linear-gradient(to bottom, rgba(31, 27, 23, 0.25) 40%, rgba(31, 27, 23, 0.6));
 }
 
 .mstage {
@@ -128,7 +196,6 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  scroll-snap-align: start;
 }
 .mintro__bg {
   position: absolute;
@@ -203,7 +270,6 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  scroll-snap-align: start;
   /* vòng sóng loang ra ngoài cột: cắt đi, không để trang bị rộng ngang */
   overflow-x: clip;
 }
@@ -391,7 +457,6 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  scroll-snap-align: start;
 }
 .mend__in {
   padding: calc(80 * var(--u)) calc(32 * var(--u));
@@ -482,7 +547,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mintro__cue span {
+  .mintro__cue span,
+  .mjump,
+  .mjump svg path {
     animation: none;
   }
   .mbg__layer {

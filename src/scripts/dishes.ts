@@ -8,8 +8,10 @@
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Observer } from "gsap/Observer";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, Observer, ScrollToPlugin);
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
   Array.from(root.querySelectorAll<T>(sel)) as T[];
@@ -19,6 +21,7 @@ const stages = $<HTMLElement>("[data-stage]");
 const layers = $<HTMLElement>(".mbg__layer");
 const head = document.querySelector<HTMLElement>(".mhead");
 const now = document.querySelector<HTMLElement>(".mhead__now");
+const jump = document.querySelector<HTMLAnchorElement>(".mjump");
 const total = $(".dish").length;
 
 /* ---------- Món đang xem: nền mờ + số món ---------- */
@@ -32,6 +35,11 @@ const show = (i: number) => {
   if (head) {
     if (i >= 1 && i <= total) head.removeAttribute("data-hidden");
     else head.setAttribute("data-hidden", "");
+  }
+  // Nút "xuống cuối" ẩn khi đã ở màn cuối
+  if (jump) {
+    if (i > total) jump.setAttribute("data-hidden", "");
+    else jump.removeAttribute("data-hidden");
   }
   if (now && i >= 1 && i <= total) {
     const txt = String(i).padStart(2, "0");
@@ -58,7 +66,10 @@ stages.forEach((sec) => {
   });
 });
 
-if (!reduce) run();
+if (!reduce) {
+  run();
+  paging();
+}
 
 function run() {
   const HIDE = "inset(0% 0% 100% 0%)";
@@ -119,4 +130,120 @@ function run() {
     ScrollTrigger.create({ trigger: end, start: "top 60%", onEnter: () => tl.play() });
     if (end.getBoundingClientRect().top < window.innerHeight * 0.6) tl.progress(1);
   }
+}
+
+/**
+ * Lật từng màn: một lần vuốt (dù ngắn) hoặc một lần lăn chuột = sang món kế tiếp, trang tự trượt êm tới đúng món.
+ * Trang không cuộn tự do nên không còn cảnh "khựng rồi mới nhảy".
+ * Màn nào cao hơn màn hình (máy rất thấp) thì đi từng đoạn bằng một màn hình để không bỏ sót chữ.
+ */
+function paging() {
+  const root = document.documentElement;
+  root.classList.add("is-paged");
+
+  let stops: number[] = [];
+  const measure = () => {
+    const vh = window.innerHeight;
+    const max = root.scrollHeight - vh;
+    stops = [];
+    stages.forEach((sec) => {
+      const top = sec.offsetTop;
+      const last = top + sec.offsetHeight - vh;
+      stops.push(top);
+      for (let y = top + vh; y < last - 8; y += vh) stops.push(y);
+      if (last > top + 8) stops.push(last);
+    });
+    stops = [...new Set(stops.map((y) => Math.round(Math.min(Math.max(y, 0), max))))].sort((a, b) => a - b);
+  };
+  const nearest = () => {
+    const y = window.scrollY;
+    let best = 0;
+    stops.forEach((s, k) => {
+      if (Math.abs(s - y) < Math.abs(stops[best] - y)) best = k;
+    });
+    return best;
+  };
+  measure();
+  let idx = nearest();
+
+  // Lăn chuột cảm ứng (trackpad) còn "trôi" sau khi nhấc tay: chờ êm hẳn rồi mới nhận lần lăn tiếp theo
+  let busy = false;
+  let lastWheel = 0;
+  window.addEventListener("wheel", () => (lastWheel = performance.now()), { passive: true });
+  const release = () => {
+    if (performance.now() - lastWheel < 180) setTimeout(release, 60);
+    else busy = false;
+  };
+
+  const goTo = (k: number) => {
+    k = Math.max(0, Math.min(stops.length - 1, k));
+    if (k === idx || busy) return;
+    busy = true;
+    idx = k;
+    gsap.to(window, {
+      scrollTo: { y: stops[k], autoKill: false },
+      duration: 1,
+      ease: "power3.inOut",
+      overwrite: true,
+      onComplete: release,
+    });
+  };
+
+  const menuOpen = () => document.querySelector(".burger")?.getAttribute("aria-expanded") === "true";
+
+  Observer.create({
+    target: window,
+    type: "wheel,touch",
+    wheelSpeed: -1,
+    tolerance: 12,
+    preventDefault: true,
+    ignore: ".menu",
+    onUp: () => !menuOpen() && goTo(idx + 1),
+    onDown: () => !menuOpen() && goTo(idx - 1),
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (menuOpen() || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target as HTMLElement;
+    if (t.closest("input, textarea, select, [contenteditable]")) return;
+    const map: Record<string, number> = { ArrowDown: 1, PageDown: 1, " ": e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 };
+    if (e.key in map) {
+      e.preventDefault();
+      goTo(idx + map[e.key]);
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      goTo(e.key === "Home" ? 0 : stops.length - 1);
+    }
+  });
+
+  // Trang bị cuộn bằng cách khác (Tab tới một liên kết, mở link có #món): cập nhật lại vị trí
+  window.addEventListener("scroll", () => {
+    if (!busy) idx = nearest();
+  }, { passive: true });
+
+  // Xoay máy / đổi cỡ cửa sổ: đo lại và đứng đúng món đang xem
+  ScrollTrigger.addEventListener("refresh", () => {
+    if (busy) return;
+    measure();
+    idx = Math.min(idx, stops.length - 1);
+    window.scrollTo(0, stops[idx]);
+  });
+
+  // Nút "xuống cuối": mờ đi, nhảy thẳng xuống, hiện lại (không lướt qua cả 7 món)
+  jump?.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    const stage = document.querySelector(".mstage");
+    const last = stops.length - 1;
+    gsap
+      .timeline({ onComplete: () => (busy = false) })
+      .to(stage, { autoAlpha: 0, y: -24, duration: 0.35, ease: "power2.in" })
+      .call(() => {
+        idx = last;
+        window.scrollTo(0, stops[last]);
+        ScrollTrigger.update();
+      })
+      .fromTo(stage, { y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" });
+  });
 }

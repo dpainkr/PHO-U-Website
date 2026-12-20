@@ -6,9 +6,10 @@
   "intro": {
     "kicker": "The menu",
     "title": ["Seven things", "we'd order", "ourselves."],
-    "hint": "One at a time. Scroll slowly."
+    "hint": "One dish per swipe."
   },
   "labels": {
+    "jump": "Skip to the full menu",
     "inside": "What's inside",
     "taste": "Taste",
     "less": "a little less",
