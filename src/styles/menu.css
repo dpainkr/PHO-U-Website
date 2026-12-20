@@ -39,7 +39,8 @@
   position: fixed;
   z-index: 40;
   top: max(14px, env(safe-area-inset-top));
-  right: calc(max(0px, (100vw - var(--col)) / 2) + 58px);
+  /* đứng bên trái mũi tên, mũi tên thẳng hàng với lề chữ của món */
+  right: calc(max(0px, (100vw - var(--col)) / 2) + 32 * var(--u) + 30px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -67,40 +68,33 @@
   position: fixed;
   z-index: 40;
   top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
-  right: calc(max(0px, (100vw - var(--col)) / 2) + 10px);
+  /* mũi tên trơn, mép phải thẳng hàng với lề chữ (vùng bấm 40px vẫn đủ rộng) */
+  right: calc(max(0px, (100vw - var(--col)) / 2) + 32 * var(--u) - 12px);
   width: 40px;
   height: 40px;
-  border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--cream);
-  /* cùng kiểu kính mờ với nút burger bên trái */
-  background: rgba(24, 26, 28, 0.22);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px rgba(255, 251, 221, 0.3);
   -webkit-tap-highlight-color: transparent;
   transition:
     opacity 0.6s,
-    visibility 0.6s,
-    background 0.4s;
+    visibility 0.6s;
   animation: mjump-in 1s 0.4s both;
 }
 .mjump svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .mjump svg path {
   animation: mjump-bob 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.mjump:hover,
-.mjump:focus-visible {
-  background: rgba(24, 26, 28, 0.45);
+.mjump:hover svg {
+  opacity: 0.7;
 }
 .mjump[data-hidden] {
   opacity: 0;

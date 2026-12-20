@@ -88,7 +88,7 @@ Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình m�
 - **Ảnh món**: đặt file `.jpg` vào `src/assets/menu/`, rồi ghi tên file (không có đuôi) vào `"photo"`. `"focus"` là điểm giữa khi cắt ảnh thành hình tròn: `"50% 50%"` là chính giữa, số thứ hai lớn hơn thì lấy phần thấp hơn của ảnh.
 - **Đổi thứ tự món**: đổi thứ tự trong `"dishes"`. Số thứ tự viết tay (one … seven) tự đi theo. Tối đa 7 món: muốn thêm "eight" thì phải xuất thêm chữ từ Canva.
 - **Nút "See the full menu"**: mở menu điện tử, đường dẫn ở `src/data/site.json` → `"eMenu"`.
-- Cách lướt: mỗi lần vuốt (hoặc lăn chuột, phím ↓) là sang món kế tiếp. Nút mũi tên góc phải nhảy thẳng xuống màn cuối (menu đầy đủ).
+- Cách lướt: mỗi lần vuốt (hoặc lăn chuột, phím ↓) là sang món kế tiếp; vuốt liên tục thì chạy một mạch qua nhiều món. Tốc độ trượt chỉnh ở `duration` trong `src/scripts/dishes.ts` (hiện 0.62 giây). Mũi tên góc phải nhảy thẳng xuống màn cuối (menu đầy đủ).
 - Chữ viết tay (one … seven, "a taste of", "and", "a little less/more") là ảnh xuất từ Canva, nằm ở `public/type/`.
 
 ## Trang demo (GitHub Pages, miễn phí)

@@ -133,7 +133,8 @@ function run() {
 }
 
 /**
- * Lật từng màn: một lần vuốt (dù ngắn) hoặc một lần lăn chuột = sang món kế tiếp, trang tự trượt êm tới đúng món.
+ * Lật từng màn: một lần vuốt (dù ngắn) hoặc một lần lăn chuột = sang món kế tiếp, trang tự trượt nhanh tới đúng món.
+ * Vuốt / lăn liên tiếp thì trang chạy một mạch qua nhiều món.
  * Trang không cuộn tự do nên không còn cảnh "khựng rồi mới nhảy".
  * Màn nào cao hơn màn hình (máy rất thấp) thì đi từng đoạn bằng một màn hình để không bỏ sót chữ.
  */
@@ -166,41 +167,71 @@ function paging() {
   measure();
   let idx = nearest();
 
-  // Lăn chuột cảm ứng (trackpad) còn "trôi" sau khi nhấc tay: chờ êm hẳn rồi mới nhận lần lăn tiếp theo
-  let busy = false;
-  let lastWheel = 0;
-  window.addEventListener("wheel", () => (lastWheel = performance.now()), { passive: true });
-  const release = () => {
-    if (performance.now() - lastWheel < 180) setTimeout(release, 60);
-    else busy = false;
-  };
-
+  // Mỗi lần lật: trượt nhanh tới món mới. Vuốt / lăn tiếp khi đang trượt thì đích dời thêm một món
+  // và trang chạy tiếp một mạch, không dừng giữa chừng.
+  let moving = false;
+  let locked = false; // chỉ khóa khi nút "xuống cuối" đang chạy
   const goTo = (k: number) => {
     k = Math.max(0, Math.min(stops.length - 1, k));
-    if (k === idx || busy) return;
-    busy = true;
+    if (k === idx || locked) return;
     idx = k;
+    moving = true;
     gsap.to(window, {
       scrollTo: { y: stops[k], autoKill: false },
-      duration: 1,
-      ease: "power3.inOut",
+      duration: 0.62,
+      ease: "power3.out",
       overwrite: true,
-      onComplete: release,
+      onComplete: () => (moving = false),
     });
   };
 
   const menuOpen = () => document.querySelector(".burger")?.getAttribute("aria-expanded") === "true";
 
+  // Cảm ứng: mỗi lần vuốt (một lần đặt ngón tay) = một món, dù vuốt ngắn hay dài
+  let fired = false;
   Observer.create({
     target: window,
-    type: "wheel,touch",
-    wheelSpeed: -1,
-    tolerance: 12,
+    type: "touch",
+    tolerance: 10,
     preventDefault: true,
     ignore: ".menu",
-    onUp: () => !menuOpen() && goTo(idx + 1),
-    onDown: () => !menuOpen() && goTo(idx - 1),
+    onPress: () => (fired = false),
+    onUp: () => {
+      if (fired || menuOpen()) return;
+      fired = true;
+      goTo(idx + 1);
+    },
+    onDown: () => {
+      if (fired || menuOpen()) return;
+      fired = true;
+      goTo(idx - 1);
+    },
   });
+
+  // Chuột / trackpad: mỗi lần lăn = một món. Lăn liên tục thì đi tiếp từng món một mạch.
+  // Trackpad còn "trôi" sau khi nhấc tay (lực giảm dần): phần trôi đó không tính là lần lăn mới.
+  let lastT = 0;
+  let stepT = 0;
+  let stepMag = 0;
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if ((e.target as Element).closest?.(".menu") || e.ctrlKey) return;
+      e.preventDefault();
+      if (menuOpen()) return;
+      const t = performance.now();
+      const mag = Math.abs(e.deltaY);
+      const gap = t - lastT;
+      lastT = t;
+      if (mag < 4) return;
+      const fresh = gap > 220 || (mag > stepMag * 1.5 && t - stepT > 120) || (t - stepT > 420 && mag >= stepMag * 0.85);
+      if (!fresh) return;
+      stepT = t;
+      stepMag = mag;
+      goTo(idx + Math.sign(e.deltaY));
+    },
+    { passive: false },
+  );
 
   window.addEventListener("keydown", (e) => {
     if (menuOpen() || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -218,12 +249,12 @@ function paging() {
 
   // Trang bị cuộn bằng cách khác (Tab tới một liên kết, mở link có #món): cập nhật lại vị trí
   window.addEventListener("scroll", () => {
-    if (!busy) idx = nearest();
+    if (!moving && !locked) idx = nearest();
   }, { passive: true });
 
   // Xoay máy / đổi cỡ cửa sổ: đo lại và đứng đúng món đang xem
   ScrollTrigger.addEventListener("refresh", () => {
-    if (busy) return;
+    if (moving || locked) return;
     measure();
     idx = Math.min(idx, stops.length - 1);
     window.scrollTo(0, stops[idx]);
@@ -232,12 +263,14 @@ function paging() {
   // Nút "xuống cuối": mờ đi, nhảy thẳng xuống, hiện lại (không lướt qua cả 7 món)
   jump?.addEventListener("click", (e) => {
     e.preventDefault();
-    if (busy) return;
-    busy = true;
+    if (locked) return;
+    locked = true;
+    gsap.killTweensOf(window);
+    moving = false;
     const stage = document.querySelector(".mstage");
     const last = stops.length - 1;
     gsap
-      .timeline({ onComplete: () => (busy = false) })
+      .timeline({ onComplete: () => (locked = false) })
       .to(stage, { autoAlpha: 0, y: -24, duration: 0.35, ease: "power2.in" })
       .call(() => {
         idx = last;
