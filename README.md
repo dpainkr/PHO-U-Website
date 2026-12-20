@@ -83,7 +83,7 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 ## Thẻ nội dung (trang 2–11)
 
 - Trang 1 cao toàn màn hình. Từ trang 2 trở đi, mỗi trang là một "thẻ" chỉ giữ vùng có nội dung.
-  - Vùng giữ lại được ghi bằng `--ct` (mép trên) và `--ch` (chiều cao) trên thẻ `<section>` trong `src/pages/index.astro`, tính theo đơn vị Canva (trang rộng 794).
+  - Vùng nội dung được ghi bằng `--ct` (mép trên nội dung) và `--ch` (chiều cao nội dung) trên thẻ `<section>` trong `src/pages/index.astro`, tính theo đơn vị Canva (trang rộng 794).
   - `--mct` và `--mch` là giá trị riêng cho điện thoại, khi bố cục điện thoại khác (trang Founder).
 - Khi đổi vị trí ảnh hoặc chữ ra ngoài vùng cũ, cần nới `--ct` / `--ch` cho vừa.
 - Quanh nội dung mỗi thẻ có một dải nền mờ, phần ngoài cùng của dải đó tan dần vào ảnh nền cố định. Ba giá trị này chỉnh trong `src/styles/global.css`:
