@@ -72,6 +72,8 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 - Mục nào chưa có trang thì để `"href": ""`. Khi bấm vào, menu hiện chữ "Coming soon".
 - Khi đã có trang, điền đường dẫn vào `href`, ví dụ `"/menu"`.
 - Ảnh nền của menu là `src/assets/landing/sea.jpg`, cũng là ảnh biển ở trang 2.
+- Menu mở thành một ngăn rộng 2/3 màn hình. Chạm vào phần tối còn lại để đóng.
+- Mục lớn "PHO U 2 — Coming soon" nằm ở `"menuFeature"` trong `src/data/site.json`.
 
 ## Trang demo (GitHub Pages, miễn phí)
 

@@ -505,15 +505,30 @@ html.menu-open {
   outline-offset: 2px;
 }
 
-/* Màn menu toàn trang, nền biển */
+/* Menu: ngăn nền biển rộng 2/3 cột nội dung, phần còn lại tối nhẹ (chạm để đóng) */
 .menu {
   position: fixed;
   inset: 0;
   z-index: 45;
   visibility: hidden;
   color: var(--cream);
+}
+.menu__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 14, 16, 0.42);
+  opacity: 0;
+  cursor: pointer;
+}
+.menu__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(0px, (100vw - var(--col)) / 2);
+  width: calc(var(--col) * 2 / 3);
   overflow: hidden;
   background: #1f2a30;
+  box-shadow: 24px 0 60px rgba(0, 0, 0, 0.25);
 }
 .menu__bg,
 .menu__veil {
@@ -539,16 +554,14 @@ html.menu-open {
 .menu__inner {
   position: relative;
   height: 100%;
-  width: var(--col);
-  margin: 0 auto;
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
-  padding: calc(max(14px, env(safe-area-inset-top)) + 1px) 28px max(28px, env(safe-area-inset-bottom));
+  padding: calc(max(14px, env(safe-area-inset-top)) + 1px) 22px max(24px, env(safe-area-inset-bottom));
 }
 .menu__brand {
   margin: 0;
-  justify-self: center;
+  justify-self: end;
   font-family: var(--f-sans);
   font-weight: 700;
   font-size: 11px;
@@ -584,14 +597,14 @@ html.menu-open {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 18px 0 22px;
+  padding: 16px 0 20px;
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 .menu__idx {
   flex: none;
-  width: 22px;
+  width: 20px;
   font-family: var(--f-sans);
   font-weight: 700;
   font-size: 11px;
@@ -607,7 +620,7 @@ html.menu-open {
 .menu__label {
   display: block;
   font-family: var(--f-serif);
-  font-size: clamp(44px, 12.5vw, 64px);
+  font-size: clamp(30px, 8.6vw, 44px);
   line-height: 0.9;
   letter-spacing: -0.06em;
   text-transform: uppercase;
@@ -618,8 +631,8 @@ html.menu-open {
 }
 .menu__soon {
   position: absolute;
-  left: 36px;
-  bottom: 7px;
+  left: 34px;
+  bottom: 6px;
   white-space: nowrap;
   font-family: var(--f-sans);
   font-weight: 700;
@@ -648,22 +661,53 @@ html.menu-open {
   text-underline-offset: 0.12em;
 }
 .menu__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
+  display: grid;
+  gap: 14px;
   font-family: var(--f-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* Mục lớn: PHO U 2 — Coming soon */
+.menu__feature {
+  margin-top: 34px;
+}
+.menu__ftitle {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: clamp(48px, 14vw, 68px);
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+.menu__ftitle u {
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.08em;
+}
+.menu__fnote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.menu__fline {
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+
 .menu__foot p {
   margin: 0;
 }
 .menu__place {
-  max-width: 50%;
-  line-height: 1.4;
+  line-height: 1.5;
   opacity: 0.8;
 }
 .menu__links {
