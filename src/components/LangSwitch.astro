@@ -1,0 +1,39 @@
+---
+/**
+ * Nút chọn ngôn ngữ, góc trên bên phải (cùng kiểu kính mờ với nút menu bên trái).
+ * Bên trong là ô chọn (select) thật của trình duyệt, phủ trong suốt lên nút:
+ * điện thoại mở bảng chọn quen thuộc của máy (iPhone: bánh xe cuộn, Android: hộp thoại).
+ * Đổi ngôn ngữ → mở đúng trang đó ở ngôn ngữ kia và nhớ lựa chọn (xem Alt.astro).
+ */
+import { LANGS, NAMES, href, where } from "../lib/i18n";
+
+const { lang, page } = where(Astro.url);
+---
+
+<div class="lang">
+  <span class="lang__now" aria-hidden="true">{NAMES[lang].short}</span>
+  <svg class="lang__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+  <select class="lang__sel" aria-label="Language · 언어">
+    {LANGS.map((l) => <option value={href(l, page)} data-lang={l} lang={l} selected={l === lang}>{NAMES[l].long}</option>)}
+  </select>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLSelectElement>(".lang__sel").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const opt = sel.selectedOptions[0];
+      try {
+        localStorage.setItem("lang", opt.dataset.lang!);
+      } catch {}
+      sel.closest(".lang")?.classList.add("is-going");
+      location.href = opt.value + location.hash;
+    });
+  });
+  // Quay lại bằng nút Back: trình duyệt có thể giữ nguyên lựa chọn cũ trong ô → đặt lại cho đúng trang
+  addEventListener("pageshow", () => {
+    document.querySelectorAll<HTMLSelectElement>(".lang__sel").forEach((sel) => {
+      [...sel.options].forEach((o) => (o.selected = o.defaultSelected));
+      sel.closest(".lang")?.classList.remove("is-going");
+    });
+  });
+</script>

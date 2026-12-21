@@ -1,0 +1,23 @@
+---
+/**
+ * Trong <head> của mọi trang: báo cho Google/Naver biết trang này có bản ngôn ngữ khác (hreflang),
+ * và nhớ ngôn ngữ khách đã chọn: khách từng chọn English mà vào thẳng trang tiếng Hàn (từ link ngoài)
+ * thì được chuyển sang bản English. Máy tìm kiếm không có lựa chọn nào nên luôn thấy đúng trang.
+ */
+import { LANGS, DEFAULT, href, where } from "../lib/i18n";
+
+const { lang, page } = where(Astro.url);
+const abs = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
+const alts = Object.fromEntries(LANGS.map((l) => [l, href(l, page)]));
+---
+
+<link rel="canonical" href={abs(href(lang, page))} />
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, page))} />)}
+<link rel="alternate" hreflang="x-default" href={abs(href(DEFAULT, page))} />
+<script is:inline define:vars={{ lang, alts }}>
+  try {
+    var want = localStorage.getItem("lang");
+    var inside = document.referrer && new URL(document.referrer).host === location.host;
+    if (want && want !== lang && alts[want] && !inside) location.replace(alts[want] + location.hash);
+  } catch (e) {}
+</script>

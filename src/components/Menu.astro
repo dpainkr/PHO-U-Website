@@ -8,14 +8,17 @@
 import { Picture } from "astro:assets";
 import sea from "../assets/landing/sea.jpg";
 import site from "../data/site.json";
+import { href as to, pick, where } from "../lib/i18n";
 
-const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// Ngôn ngữ của trang đang mở (bản Hàn ở địa chỉ gốc, bản Anh ở /en/): nhãn và đường dẫn theo đó
+const { lang } = where(Astro.url);
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 const items = site.menu.map((it) => {
-  const href = !it.href ? "" : /^(https?:)?\/\//.test(it.href) ? it.href : BASE + it.href.replace(/^\//, "");
-  return { ...it, href, current: !!href && href === here };
+  const href = !it.href ? "" : /^(https?:)?\/\//.test(it.href) ? it.href : to(lang, it.href);
+  return { label: pick(it.label, lang), href, current: !!href && href === here };
 });
-const feature = site.menuFeature;
+const feature = site.menuFeature && { title: site.menuFeature.title, note: pick(site.menuFeature.note, lang) };
+const soon = pick(site.menuSoon, lang);
 ---
 
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
@@ -45,7 +48,7 @@ const feature = site.menuFeature;
   <div class="menu__veil" aria-hidden="true"></div>
 
   <div class="menu__inner">
-    <a class="menu__brand" href={BASE}>Pho <u>U</u> Seongsu</a>
+    <a class="menu__brand" href={to(lang)}>Pho <u>U</u> Seongsu</a>
 
     <nav class="menu__nav" aria-label="Main">
       <ol class="menu__list">
@@ -58,7 +61,7 @@ const feature = site.menuFeature;
                 <span class="menu__mask">
                   <span class="menu__label">{it.label}</span>
                 </span>
-                {!it.href && <span class="menu__soon">Coming soon</span>}
+                {!it.href && <span class="menu__soon">{soon}</span>}
               </a>
               {i === items.length - 1 && <span class="menu__rule menu__rule--b" aria-hidden="true" />}
             </li>
@@ -82,10 +85,10 @@ const feature = site.menuFeature;
     </nav>
 
     <footer class="menu__foot">
-      <p class="menu__place">{site.city}</p>
+      <p class="menu__place">{pick(site.city, lang)}</p>
       <p class="menu__links">
         <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-        <a href={site.naverMap} target="_blank" rel="noopener">Naver Map</a>
+        <a href={site.naverMap} target="_blank" rel="noopener">{lang === "ko" ? "네이버 지도" : "Naver Map"}</a>
       </p>
     </footer>
   </div>

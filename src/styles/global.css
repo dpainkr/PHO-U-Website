@@ -6,10 +6,14 @@
   /* Font: đổi ở đây khi có font bản quyền (xem fonts.css).
      Chỉ dùng font web đi kèm website, KHÔNG để tên font hệ thống (Times New Roman, Helvetica…) lên trước:
      điện thoại sẽ tự thay bằng font của máy (Android: Noto Serif / Roboto), rộng hơn và làm chữ tràn sát mép. */
-  --f-serif: Tinos, "Noto Sans KR", serif;
+  --f-serif: Tinos, "Gowun Batang", serif;
   --f-sans: "Inter Tight", "Noto Sans KR", sans-serif;
   --f-display: "Inter Tight", "Noto Sans KR", sans-serif;
   --f-body: Inter, "Noto Sans KR", sans-serif;
+  /* Tiếng Hàn trong thiết kế bản Hàn: chữ chính (nghiêng đậm) và tiêu đề trang 7 */
+  --f-ko: "Gowun Batang", serif;
+  --f-kot: "Song Myung", serif;
+  --f-kosans: "Noto Sans KR", sans-serif;
 
   /* Màu lấy từ thiết kế */
   --cream: #fffbdd;
@@ -205,11 +209,35 @@ u {
 .f-body {
   font-family: var(--f-body);
 }
+.f-ko {
+  font-family: var(--f-ko);
+  font-weight: 700;
+  font-style: italic;
+  /* nét đậm hơn một chút cho giống Canva */
+  -webkit-text-stroke: 0.012em currentColor;
+}
+.f-kot {
+  font-family: var(--f-kot);
+  /* Song Myung mảnh hơn font Canva → thêm nét */
+  -webkit-text-stroke: 0.025em currentColor;
+}
+.f-kosans {
+  font-family: var(--f-kosans);
+}
+/* dòng chữ nhỏ hơn trong cùng khối (trang 4 bản Hàn: 24 / 25.33) */
+.tx small {
+  font-size: 0.947em;
+}
 .tx.b {
   font-weight: 700;
 }
 .tx.up {
   text-transform: uppercase;
+}
+/* tiếng Hàn: xuống dòng giữa các từ, không cắt đôi một từ */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .tx [lang="ko"] {
   font-family: "Noto Sans KR", var(--f-body);
@@ -388,7 +416,7 @@ u {
   position: fixed;
   z-index: 40;
   top: max(14px, env(safe-area-inset-top));
-  right: max(16px, calc((100vw - var(--col)) / 2 + 16px));
+  right: calc(var(--edge-r) + var(--lang-w) + 10px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -431,6 +459,90 @@ u {
   mix-blend-mode: difference;
   transform-origin: left;
   transform: scaleX(0);
+}
+
+/* ---------- Chọn ngôn ngữ (components/LangSwitch.astro), góc trên bên phải ---------- */
+
+:root {
+  /* chỗ dành cho nút ngôn ngữ: các thứ khác ở góc phải (số trang, mũi tên) đứng bên trái nó */
+  --lang-w: 62px;
+  --edge-r: calc(max(0px, (100vw - var(--col)) / 2) + 10px);
+}
+.lang {
+  position: fixed;
+  z-index: 46;
+  top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
+  right: var(--edge-r);
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  background: rgba(24, 26, 28, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--cream);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  transition: background 0.4s, opacity 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .lang {
+  animation: burger-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.9s both;
+}
+.mpage .lang {
+  animation-delay: 0.25s;
+}
+.lang__now {
+  line-height: 1;
+  padding-top: 1px;
+}
+.lang__chev {
+  width: 9px;
+  height: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* ô chọn thật, trong suốt, phủ kín nút → bấm vào đâu cũng mở */
+.lang__sel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* iPhone không phóng to trang khi chạm */
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lang:has(.lang__sel:focus-visible) {
+  outline: 1px solid var(--cream);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lang:hover {
+    background: rgba(24, 26, 28, 0.38);
+  }
+  .lang:hover .lang__chev {
+    transform: translateY(1.5px);
+  }
+}
+.lang.is-going {
+  opacity: 0.5;
+}
+/* menu đang mở: nút ngôn ngữ lùi lại sau tấm nền tối */
+html.menu-open .lang {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------- Menu (burger) ---------- */

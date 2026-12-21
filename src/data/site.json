@@ -4,7 +4,10 @@
   "instagramHandle": "@pho_u_seongsu",
   "naverMap": "https://map.naver.com/p/entry/place/1622772497",
   "eMenu": "https://tag-here.com/menu/phoyou/view",
-  "city": "Seongsu-dong, Seongdong-gu, Seoul",
+  "city": {
+    "ko": "서울 성동구 성수동",
+    "en": "Seongsu-dong, Seongdong-gu, Seoul"
+  },
   "phone": "0507-1470-5516",
   "address": {
     "ko": "서울 성동구 연무장길 41-26, 1층",
@@ -29,20 +32,36 @@
   },
   "menu": [
     {
-      "label": "Menu",
+      "label": {
+        "ko": "메뉴",
+        "en": "Menu"
+      },
       "href": "menu/"
     },
     {
-      "label": "About us",
+      "label": {
+        "ko": "소개",
+        "en": "About us"
+      },
       "href": ""
     },
     {
-      "label": "Contact",
+      "label": {
+        "ko": "오시는 길",
+        "en": "Contact"
+      },
       "href": "contact/"
     }
   ],
   "menuFeature": {
     "title": "PHO <u>U</u> 2",
-    "note": "Coming soon"
+    "note": {
+      "ko": "오픈 예정",
+      "en": "Coming soon"
+    }
+  },
+  "menuSoon": {
+    "ko": "준비 중",
+    "en": "Coming soon"
   }
 }

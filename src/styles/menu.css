@@ -39,8 +39,8 @@
   position: fixed;
   z-index: 40;
   top: max(14px, env(safe-area-inset-top));
-  /* đứng bên trái mũi tên, mũi tên thẳng hàng với lề chữ của món */
-  right: calc(max(0px, (100vw - var(--col)) / 2) + 32 * var(--u) + 30px);
+  /* đứng bên trái mũi tên; mũi tên đứng bên trái nút ngôn ngữ */
+  right: calc(var(--edge-r) + var(--lang-w) + 40px + 6px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -68,8 +68,8 @@
   position: fixed;
   z-index: 40;
   top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
-  /* mũi tên trơn, mép phải thẳng hàng với lề chữ (vùng bấm 40px vẫn đủ rộng) */
-  right: calc(max(0px, (100vw - var(--col)) / 2) + 32 * var(--u) - 12px);
+  /* mũi tên trơn, ngay bên trái nút ngôn ngữ (vùng bấm 40px) */
+  right: calc(var(--edge-r) + var(--lang-w) + 2px);
   width: 40px;
   height: 40px;
   display: grid;

@@ -14,7 +14,7 @@ npm run build    # tạo bản hoàn chỉnh trong thư mục dist/
 
 | Muốn đổi | Sửa file |
 |---|---|
-| Chữ trên trang | `src/data/content.json` |
+| Chữ trang chủ | `src/data/content.ko.json` (tiếng Hàn), `src/data/content.json` (tiếng Anh) |
 | Link Instagram, Naver Map | `src/data/site.json` |
 | Ảnh | Thay file cùng tên trong `src/assets/landing/` (ảnh được tự động nén và tạo nhiều kích thước) |
 | Font, màu, khoảng trắng giữa các trang | Biến ở đầu `src/styles/global.css` |
@@ -56,7 +56,7 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 
 ## Bố cục chữ (giống Canva 100%)
 
-- Mỗi trang là bản thu nhỏ đúng tỉ lệ của trang Canva (794 × 1123). Vị trí từng khối nằm trong `src/pages/index.astro`, tính bằng toạ độ Canva.
+- Mỗi trang là bản thu nhỏ đúng tỉ lệ của trang Canva (794 × 1123). Vị trí từng khối nằm trong `src/views/Home.astro`, tính bằng toạ độ Canva. Bản Hàn có vị trí riêng theo thiết kế "Web 한국어" (các khối `K ? ... : ...`).
 - Trong `src/data/content.json`, **mỗi dòng trong mảng = đúng một dòng trên thiết kế**. Web không tự xuống dòng.
   - Muốn xuống dòng ở chỗ khác: tách dòng trong mảng.
   - Muốn có dòng trống: dùng `""`.
@@ -77,7 +77,7 @@ Muốn dùng font gốc thì mua license web (webfont), thêm file font vào d�
 
 ## Trang MENU (món nổi bật)
 
-Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình một món.
+Trang `/menu/` (file `src/views/MenuPage.astro`): cuộn dọc, mỗi màn hình một món.
 
 - **Nội dung**: tất cả nằm trong `src/data/menu.json`. Mỗi món có:
   - `name` (tên chính), `ko` (tên tiếng Hàn), `vi` (tên tiếng Việt hoặc mô tả ngắn);
@@ -85,6 +85,8 @@ Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình m�
   - `note` (nhãn nhỏ trên giá, như "Best", "Our pick"; để `""` nếu không có);
   - `inside` (danh sách thành phần, mỗi dòng một ý);
   - `taste` (thang vị): mỗi dòng `["Tên", số từ 1 đến 5]`, 1 = a little less, 5 = a little more.
+  - `text_ko`: chữ tiếng Hàn của món (`note`, `inside`, tên các vị trong `taste`). Trên bản Hàn, tên tiếng Hàn là tiêu đề lớn.
+  - Chữ chung của trang (tiêu đề, nút…) nằm trong `"text"` → `"ko"` / `"en"`.
 - **Ảnh món**: đặt file `.jpg` vào `src/assets/menu/`, rồi ghi tên file (không có đuôi) vào `"photo"`. `"focus"` là điểm giữa khi cắt ảnh thành hình tròn: `"50% 50%"` là chính giữa, số thứ hai lớn hơn thì lấy phần thấp hơn của ảnh.
 - **Đổi thứ tự món**: đổi thứ tự trong `"dishes"`. Số thứ tự viết tay (one … seven) tự đi theo. Tối đa 7 món: muốn thêm "eight" thì phải xuất thêm chữ từ Canva.
 - **Nút "See the full menu"**: mở menu điện tử, đường dẫn ở `src/data/site.json` → `"eMenu"`.
@@ -95,7 +97,7 @@ Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình m�
 
 - **Số điện thoại, địa chỉ, giờ mở cửa, link bản đồ**: sửa trong `src/data/site.json`
   (`phone`, `address`, `hours`, `maps`, `geo`). Cả web (kể cả thông tin cho Google/Naver) tự cập nhật.
-- **Chữ trên trang** (tiêu đề, "Exit 4", đậu xe, xếp hàng…): `src/data/contact.json`.
+- **Chữ trên trang** (tiêu đề, "Exit 4", đậu xe, xếp hàng…): `src/data/contact.json`, chia hai phần `"ko"` và `"en"`.
 - **Ảnh nền**: `src/assets/contact/visit.jpg` (phần trên) và `studio.jpg` (phần dưới) — thay ảnh, giữ tên file.
 - **Bản đồ**: đường phố thật lấy từ OpenStreetMap (qua Overture Maps), vẽ lại theo màu web, không cần API key.
   Bấm vào bản đồ mở trang quán trên Naver Map. Chỉ cần tạo lại khi quán chuyển địa điểm:
@@ -104,6 +106,25 @@ Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình m�
   3. File mới: `src/data/map.json`.
 - Nút "Open now" tự tính theo giờ Seoul từ `hours` (mở cửa / qua giờ gọi món cuối / đóng cửa).
 - Chữ viết tay "come by", "parking", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
+
+## Hai ngôn ngữ (tiếng Hàn chính, tiếng Anh)
+
+| Địa chỉ | Trang |
+|---|---|
+| `/`, `/menu/`, `/contact/` | tiếng Hàn (bản chính) |
+| `/en/`, `/en/menu/`, `/en/contact/` | tiếng Anh |
+
+- **Nút chọn ngôn ngữ** (góc trên bên phải, `src/components/LangSwitch.astro`): mở đúng trang đang xem ở ngôn ngữ kia.
+  Lựa chọn được nhớ trên máy khách: lần sau vào từ link ngoài sẽ tự mở bản đã chọn. Web **không** tự đổi theo ngôn ngữ của điện thoại.
+- Google và Naver được báo các bản tương ứng (thẻ `hreflang`, `src/components/Alt.astro`).
+- **Chữ**: mỗi file dữ liệu có phần `ko` và `en` (xem các mục trên). Tên menu trong ngăn kéo: `src/data/site.json` → `menu[].label`.
+- **Thiết kế bản Hàn**: theo Canva "Web 한국어". Tiêu đề lớn tiếng Anh và chữ viết tay giữ nguyên như thiết kế.
+  Trang MENU và CONTACT chưa có thiết kế tiếng Hàn: chữ tiếng Hàn ở đó là bản nháp, cần chủ quán duyệt.
+- **Font tiếng Hàn** (miễn phí, thay font trong Canva): Gowun Batang (chữ chính, nghiêng đậm), Song Myung (tiêu đề trang 7), Noto Sans KR (nhãn).
+- **Thêm ngôn ngữ mới** (ví dụ tiếng Việt `vi`):
+  1. Thêm `"vi"` vào `LANGS` và `NAMES` trong `src/lib/i18n.ts`.
+  2. Thêm phần `vi` vào `menu.json` (`text`), `contact.json` và các `label` trong `site.json`; tạo `src/data/content.vi.json`.
+  3. Tạo thư mục `src/pages/vi/`, chép 3 file từ `src/pages/en/` và đổi `lang="en"` thành `lang="vi"`.
 
 ## Trang demo (GitHub Pages, miễn phí)
 

@@ -1,37 +1,126 @@
 {
-  "meta": {
-    "title": "오시는 길 · Contact — PHO U 성수 | 포유 성수 쌀국수",
-    "description": "포유 성수 — 서울 성동구 연무장길 41-26, 1층 · 성수역 4번 출구 도보 4분. 매일 11:00–22:30 (라스트오더 21:30) · 0507-1470-5516. Find PHO U, a Vietnamese phở & bánh xèo restaurant in Seongsu, Seoul."
+  "ko": {
+    "meta": {
+      "title": "오시는 길 — 포유 성수 | 성수 쌀국수",
+      "description": "포유 성수 — 서울 성동구 연무장길 41-26, 1층 · 성수역 4번 출구 도보 4분. 매일 11:00–22:30 (라스트오더 21:30) · 0507-1470-5516. 쌀국수, 반쎄오, 분짜."
+    },
+    "kicker": "Contact",
+    "title": [
+      "Find us",
+      "in Seongsu."
+    ],
+    "intro": [
+      "성수역에서 걸어서 금방입니다.",
+      "예약 없이 편하게 들러 주세요."
+    ],
+    "address": {
+      "label": "주소",
+      "copy": "복사",
+      "copied": "복사됨"
+    },
+    "map": {
+      "label": "네이버 지도에서 보기",
+      "station": "성수역",
+      "exit": "4번 출구",
+      "credit": "© OpenStreetMap · Overture Maps"
+    },
+    "buttons": {
+      "naver": "네이버 지도",
+      "google": "구글 지도",
+      "kakao": "카카오맵"
+    },
+    "walk": "성수역 (2호선) · 4번 출구 · 도보 약 4분",
+    "hours": {
+      "label": "영업시간",
+      "lastOrder": "라스트오더",
+      "open": "영업 중",
+      "closing": "라스트오더 마감",
+      "closed": "영업 종료 · 오픈"
+    },
+    "call": {
+      "label": "전화",
+      "hint": "눌러서 전화하기"
+    },
+    "good": {
+      "label": "알아두면 좋아요",
+      "parking": [
+        "주차 가능.",
+        "매장 바로 앞에 자리가 있어요."
+      ],
+      "waiting": [
+        "대기는 거의 없어요.",
+        "대부분 바로 입장하실 수 있어요."
+      ]
+    },
+    "follow": {
+      "label": "Follow",
+      "hint": "Instagram"
+    },
+    "end": {
+      "menu": "메뉴 보기",
+      "home": "홈으로"
+    }
   },
-  "kicker": "Contact",
-  "title": ["Find us", "in Seongsu."],
-  "intro": ["A short walk from Seongsu Station.", "No booking needed — just walk in."],
-  "address": {
-    "label": "Address",
-    "copy": "Copy",
-    "copied": "Copied"
-  },
-  "map": {
-    "label": "Open in Naver Map",
-    "station": "Seongsu Stn.",
-    "exit": "Exit 4",
-    "credit": "© OpenStreetMap · Overture Maps"
-  },
-  "buttons": { "naver": "Naver Map", "google": "Google Maps", "kakao": "Kakao Map" },
-  "walk": "Seongsu Station (Line 2) · Exit 4 · about 4 min walk",
-  "hours": {
-    "label": "Hours",
-    "lastOrder": "Last order",
-    "open": "Open now",
-    "closing": "Last order passed",
-    "closed": "Closed · opens"
-  },
-  "call": { "label": "Call", "hint": "Tap to call" },
-  "good": {
-    "label": "Good to know",
-    "parking": ["Available.", "Spots right by the shop."],
-    "waiting": ["Rarely.", "Most days, walk right in."]
-  },
-  "follow": { "label": "Follow", "hint": "Instagram" },
-  "end": { "menu": "See the menu", "home": "Back to home" }
+  "en": {
+    "meta": {
+      "title": "Contact — PHO U SEONGSU | Vietnamese restaurant in Seongsu",
+      "description": "PHO U Seongsu — 1F, 41-26 Yeonmujang-gil, Seongdong-gu, Seoul · 4 min from Seongsu Station exit 4. Open daily 11:00–22:30 (last order 21:30) · 0507-1470-5516. Phở, bánh xèo & bún chả."
+    },
+    "kicker": "Contact",
+    "title": [
+      "Find us",
+      "in Seongsu."
+    ],
+    "intro": [
+      "A short walk from Seongsu Station.",
+      "No booking needed — just walk in."
+    ],
+    "address": {
+      "label": "Address",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "map": {
+      "label": "Open in Naver Map",
+      "station": "Seongsu Stn.",
+      "exit": "Exit 4",
+      "credit": "© OpenStreetMap · Overture Maps"
+    },
+    "buttons": {
+      "naver": "Naver Map",
+      "google": "Google Maps",
+      "kakao": "Kakao Map"
+    },
+    "walk": "Seongsu Station (Line 2) · Exit 4 · about 4 min walk",
+    "hours": {
+      "label": "Hours",
+      "lastOrder": "Last order",
+      "open": "Open now",
+      "closing": "Last order passed",
+      "closed": "Closed · opens"
+    },
+    "call": {
+      "label": "Call",
+      "hint": "Tap to call"
+    },
+    "good": {
+      "label": "Good to know",
+      "parking": [
+        "Available.",
+        "Spots right by the shop."
+      ],
+      "waiting": [
+        "Rarely.",
+        "Most days, walk right in."
+      ]
+    },
+    "follow": {
+      "label": "Follow",
+      "hint": "Instagram"
+    },
+    "end": {
+      "menu": "See the menu",
+      "home": "Back to home"
+    }
+  }
 }
