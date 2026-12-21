@@ -17,6 +17,7 @@ import Menu from "../components/Menu.astro";
 import Glyph from "../components/Glyph.astro";
 import m from "../data/menu.json";
 import site from "../data/site.json";
+import { restaurantLd } from "../lib/restaurant";
 
 // Tất cả ảnh trong src/assets/menu/ — thêm món mới chỉ cần thả ảnh vào thư mục và ghi tên vào menu.json
 const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/menu/*.jpg", { eager: true });
@@ -42,13 +43,7 @@ const backdrops = await Promise.all(
 );
 
 // Dữ liệu có cấu trúc cho Google/Naver: thực đơn kèm giá
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: site.name,
-  servesCuisine: ["Vietnamese", "Pho", "Banh xeo", "Bun cha", "Asian"],
-  address: { "@type": "PostalAddress", addressLocality: "Seoul", addressRegion: "Seongdong-gu", addressCountry: "KR" },
-  sameAs: [site.instagram, site.naverMap],
+const jsonLd = restaurantLd({
   hasMenu: {
     "@type": "Menu",
     url: site.eMenu,
@@ -59,7 +54,7 @@ const jsonLd = {
       offers: { "@type": "Offer", price: d.price, priceCurrency: "KRW" },
     })),
   },
-};
+});
 ---
 
 <!doctype html>

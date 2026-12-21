@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "오시는 길 · Contact — PHO U 성수 | 포유 성수 쌀국수",
+    "description": "포유 성수 — 서울 성동구 연무장길 41-26, 1층 · 성수역 4번 출구 도보 4분. 매일 11:00–22:30 (라스트오더 21:30) · 0507-1470-5516. Find PHO U, a Vietnamese phở & bánh xèo restaurant in Seongsu, Seoul."
+  },
+  "kicker": "Contact",
+  "title": ["Find us", "in Seongsu."],
+  "intro": ["A short walk from Seongsu Station.", "No booking needed — just walk in."],
+  "address": {
+    "label": "Address",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "map": {
+    "label": "Open in Naver Map",
+    "station": "Seongsu Stn.",
+    "exit": "Exit 4",
+    "credit": "© OpenStreetMap · Overture Maps"
+  },
+  "buttons": { "naver": "Naver Map", "google": "Google Maps", "kakao": "Kakao Map" },
+  "walk": "Seongsu Station (Line 2) · Exit 4 · about 4 min walk",
+  "hours": {
+    "label": "Hours",
+    "lastOrder": "Last order",
+    "open": "Open now",
+    "closing": "Last order passed",
+    "closed": "Closed · opens"
+  },
+  "call": { "label": "Call", "hint": "Tap to call" },
+  "good": {
+    "label": "Good to know",
+    "parking": ["Available.", "Spots right by the shop."],
+    "waiting": ["Rarely.", "Most days, walk right in."]
+  },
+  "follow": { "label": "Follow", "hint": "Instagram" },
+  "end": { "menu": "See the menu", "home": "Back to home" }
+}

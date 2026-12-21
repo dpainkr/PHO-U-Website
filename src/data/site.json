@@ -2,9 +2,31 @@
   "name": "PHO U SEONGSU",
   "instagram": "https://www.instagram.com/pho_u_seongsu/",
   "instagramHandle": "@pho_u_seongsu",
-  "naverMap": "https://map.naver.com/p/search/PHO%20U%20%EC%84%B1%EC%88%98",
+  "naverMap": "https://map.naver.com/p/entry/place/1622772497",
   "eMenu": "https://tag-here.com/menu/phoyou/view",
   "city": "Seongsu-dong, Seongdong-gu, Seoul",
+  "phone": "0507-1470-5516",
+  "address": {
+    "ko": "서울 성동구 연무장길 41-26, 1층",
+    "en": "1F, 41-26 Yeonmujang-gil, Seongdong-gu, Seoul",
+    "street": "연무장길 41-26, 1층",
+    "locality": "성동구",
+    "region": "서울"
+  },
+  "geo": {
+    "lat": 37.5434226,
+    "lng": 127.0542854
+  },
+  "hours": {
+    "open": "11:00",
+    "close": "22:30",
+    "lastOrder": "21:30"
+  },
+  "maps": {
+    "naver": "https://map.naver.com/p/entry/place/1622772497",
+    "google": "https://www.google.com/maps/search/?api=1&query=%ED%8F%AC%EC%9C%A0%20%EC%84%B1%EC%88%98%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2041-26",
+    "kakao": "https://map.kakao.com/link/map/%ED%8F%AC%EC%9C%A0%20%EC%84%B1%EC%88%98,37.5434226,127.0542854"
+  },
   "menu": [
     {
       "label": "Menu",
@@ -16,7 +38,7 @@
     },
     {
       "label": "Contact",
-      "href": ""
+      "href": "contact/"
     }
   ],
   "menuFeature": {

@@ -91,6 +91,20 @@ Trang `/menu/` (file `src/pages/menu.astro`): cuộn dọc, mỗi màn hình m�
 - Cách lướt: mỗi lần vuốt (hoặc lăn chuột, phím ↓) là sang món kế tiếp; vuốt liên tục thì chạy một mạch qua nhiều món. Tốc độ trượt chỉnh ở `duration` trong `src/scripts/dishes.ts` (hiện 0.62 giây). Mũi tên góc phải nhảy thẳng xuống màn cuối (menu đầy đủ).
 - Chữ viết tay (one … seven, "a taste of", "and", "a little less/more") là ảnh xuất từ Canva, nằm ở `public/type/`.
 
+## Trang CONTACT (ghé quán)
+
+- **Số điện thoại, địa chỉ, giờ mở cửa, link bản đồ**: sửa trong `src/data/site.json`
+  (`phone`, `address`, `hours`, `maps`, `geo`). Cả web (kể cả thông tin cho Google/Naver) tự cập nhật.
+- **Chữ trên trang** (tiêu đề, "Exit 4", đậu xe, xếp hàng…): `src/data/contact.json`.
+- **Ảnh nền**: `src/assets/contact/visit.jpg` (phần trên) và `studio.jpg` (phần dưới) — thay ảnh, giữ tên file.
+- **Bản đồ**: đường phố thật lấy từ OpenStreetMap (qua Overture Maps), vẽ lại theo màu web, không cần API key.
+  Bấm vào bản đồ mở trang quán trên Naver Map. Chỉ cần tạo lại khi quán chuyển địa điểm:
+  1. Sửa `geo` trong `site.json` (toạ độ ga tàu gần nhất: `ST_LAT`/`ST_LNG` đầu file `tools/build-map.py`).
+  2. `pip install pyarrow shapely` rồi chạy `python3 tools/build-map.py tải` và `python3 tools/build-map.py`.
+  3. File mới: `src/data/map.json`.
+- Nút "Open now" tự tính theo giờ Seoul từ `hours` (mở cửa / qua giờ gọi món cuối / đóng cửa).
+- Chữ viết tay "come by", "parking", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
+
 ## Trang demo (GitHub Pages, miễn phí)
 
 - Địa chỉ: https://dpainkr.github.io/PHO-U-Website/

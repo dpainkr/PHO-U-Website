@@ -1,0 +1,80 @@
+---
+/**
+ * Bản đồ quanh quán (trang CONTACT): đường phố thật lấy từ OpenStreetMap, vẽ lại theo màu của web.
+ * Dữ liệu: src/data/map.json — tạo bằng tools/build-map.py (xem hướng dẫn trong file đó).
+ * Bấm vào bản đồ → mở trang của quán trên Naver Map.
+ *
+ * Hiệu ứng (src/scripts/contact.ts + contact.css): đường phố "vẽ" lan ra từ quán, ghim bát phở rơi xuống,
+ * quầng sáng nhấp nháy và sóng tròn loang ra quanh ghim.
+ */
+import map from "../data/map.json";
+
+interface Props {
+  href: string;
+  label: string;
+  station: string;
+  exit: string;
+  credit: string;
+}
+const { href, label, station, exit, credit } = Astro.props;
+const [px, py] = map.pin;
+const [sx, sy] = map.station;
+---
+
+<a class="cmap" href={href} target="_blank" rel="noopener" aria-label={label}>
+  <svg class="cmap__svg" viewBox={`0 0 ${map.w} ${map.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="cmap-spot">
+        <stop offset="0" stop-color="#fffbdd" stop-opacity="0.55"></stop>
+        <stop offset="0.35" stop-color="#fffbdd" stop-opacity="0.18"></stop>
+        <stop offset="1" stop-color="#fffbdd" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="cmap-vignette" cx="50%" cy="50%" r="70%">
+        <stop offset="0.55" stop-color="#231f1a" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#231f1a" stop-opacity="0.85"></stop>
+      </radialGradient>
+    </defs>
+
+    <path class="cmap__bld" d={map.bld}></path>
+    <path class="cmap__walk" d={map.path}></path>
+    <path class="cmap__road cmap__road--minor" d={map.minor} pathLength="1"></path>
+    <path class="cmap__road cmap__road--major" d={map.major} pathLength="1"></path>
+    <path class="cmap__rail" d={map.rail} pathLength="1"></path>
+
+    <!-- Ga Seongsu -->
+    <g class="cmap__station" transform={`translate(${sx} ${sy})`}>
+      <circle r="11"></circle>
+      <circle class="cmap__station-core" r="4.5"></circle>
+      <text x="20" y="-14">{station}</text>
+      <text class="cmap__exit" x="20" y="10">{exit}</text>
+    </g>
+
+    <rect class="cmap__vignette" width={map.w} height={map.h} fill="url(#cmap-vignette)"></rect>
+
+    <!-- Quán: quầng sáng + sóng tròn + ghim bát phở -->
+    <g class="cmap__spot" transform={`translate(${px} ${py})`}>
+      <circle class="cmap__glow" r="170" fill="url(#cmap-spot)"></circle>
+      <circle class="cmap__wave" r="40"></circle>
+      <circle class="cmap__wave" r="40"></circle>
+      <circle class="cmap__wave" r="40"></circle>
+      <g class="cmap__pin" transform="scale(1.35)">
+        <ellipse class="cmap__shadow" cx="0" cy="4" rx="16" ry="5"></ellipse>
+        <g class="cmap__drop">
+          <!-- thân ghim: hình giọt nước, mũi nhọn chạm đúng vị trí quán -->
+          <path class="cmap__marker" d="M0 0 C-6 -14 -38 -30 -38 -62 A38 38 0 1 1 38 -62 C38 -30 6 -14 0 0 Z"></path>
+          <!-- bát phở -->
+          <g class="cmap__bowl" transform="translate(0 -62)">
+            <path class="cmap__steam" d="M-10 -14 q-5 -6 0 -12 q5 -6 0 -12"></path>
+            <path class="cmap__steam" d="M0 -16 q-5 -6 0 -12 q5 -6 0 -12"></path>
+            <path class="cmap__steam" d="M10 -14 q-5 -6 0 -12 q5 -6 0 -12"></path>
+            <path class="cmap__sticks" d="M6 -8 L26 -30 M12 -6 L31 -26"></path>
+            <path class="cmap__bowl-body" d="M-22 -4 H22 A22 20 0 0 1 -22 -4 Z"></path>
+            <path class="cmap__bowl-foot" d="M-8 17 H8"></path>
+          </g>
+        </g>
+      </g>
+      <text class="cmap__name" y="44">PHO U</text>
+    </g>
+  </svg>
+  <span class="cmap__credit">{credit}</span>
+</a>

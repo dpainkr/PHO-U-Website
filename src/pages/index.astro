@@ -18,6 +18,7 @@ import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import t from "../data/content.json";
 import site from "../data/site.json";
+import { restaurantLd } from "../lib/restaurant";
 
 import bgDawn from "../assets/landing/bg-dawn.jpg";
 import bgSea from "../assets/landing/bg-sea.jpg";
@@ -46,14 +47,7 @@ const CREAM = "#fffbdd";
 const OLIVE = "#736738";
 const WHITE = "#ffffff";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: site.name,
-  servesCuisine: ["Vietnamese", "Pho", "Banh xeo", "Asian"],
-  address: { "@type": "PostalAddress", addressLocality: "Seoul", addressRegion: "Seongdong-gu", addressCountry: "KR" },
-  sameAs: [site.instagram, site.naverMap],
-};
+const jsonLd = restaurantLd();
 
 // Trang 3: ba ảnh xếp chồng trong khung 636.9 × 793.3 bắt đầu từ (147.7, 80.9)
 const P3W = 636.9;
