@@ -1,0 +1,255 @@
+{
+  "_note": "Trang chủ tiếng Việt (thiết kế Canva 'Web tiếng việt'). Mỗi chuỗi là MỘT DÒNG, xuống dòng đúng như thiết kế. Với chữ căn đều hai bên: mảng các đoạn, mỗi đoạn là mảng dòng (dòng cuối đoạn không giãn).",
+  "lang": "vi",
+  "meta": {
+    "title": "PHO U Seongsu — Phở, bánh xèo, bún chả ở Seongsu, Seoul",
+    "description": "PHO U Seongsu — từ Cửa Lò, Nghệ An đến Seongsu, Seoul. Phở nước dùng ninh mỗi sớm, bánh xèo, bún chả và các món Việt, châu Á. Cách ga Seongsu (cửa số 4) khoảng 4 phút đi bộ."
+  },
+  "p1": {
+    "logo": [
+      "Pho <u>u</u> seongsu"
+    ],
+    "kicker": [
+      "A GLIMPSE",
+      "INTO"
+    ],
+    "title": [
+      "Our Way of Seeing"
+    ],
+    "date": "date",
+    "dateText": [
+      "JAN. 2024 — PRESENT"
+    ],
+    "with": "with",
+    "withText": [
+      "TASTE &amp; TASTE"
+    ]
+  },
+  "p2": {
+    "script": "Welcome",
+    "kicker": [
+      "MỌI CÂU CHUYỆN",
+      "ĐỀU CÓ MỘT NƠI ĐỂ BẮT ĐẦU"
+    ],
+    "text": [
+      [
+        "Bắt đầu từ Cửa Lò, một thị trấn nhỏ ven biển miền Trung"
+      ],
+      [
+        "Từ bờ biển tuổi thơ đến những con phố Seoul, hương vị"
+      ],
+      [
+        "quê nhà vẫn lặng lẽ theo cùng, cùng niềm tò mò muốn nhìn",
+        "những điều thân thuộc dưới một ánh sáng mới."
+      ],
+      [
+        "PHO U là một cách nhỏ bé để trân trọng nơi đã bắt đầu,"
+      ],
+      [
+        "và chậm rãi khám phá những điều còn ở phía trước."
+      ]
+    ]
+  },
+  "p3": {
+    "script": "a little more, a little less",
+    "sub": [
+      "thêm một chút, bớt một chút"
+    ],
+    "text": [
+      "Tôi vẫn nhớ&nbsp; những buổi sáng trên đường đến trường&nbsp; ở&nbsp; Cửa Lò.",
+      "Ngày ấy, phở&nbsp; hiếm khi là món ăn sáng tôi chọn.&nbsp; Vì so với những",
+      "món khác, phở đắt hơn một chút, mà ăn xong lại no ít hơn một chút.",
+      "",
+      "Thời gian trôi, tôi đến Seoul.&nbsp; Giờ đây, khi những tia nắng đầu ngày",
+      "còn chưa xuất hiện, nồi nước dùng phở đã lặng lẽ sôi.",
+      "",
+      "Có ai ngờ, bát phở&nbsp; tôi từng bao lần đi ngang qua thuở nhỏ,",
+      "nay lại trở thành lý do tôi thức dậy mỗi sớm mai."
+    ]
+  },
+  "p4": {
+    "script": "a little more",
+    "sub": [
+      "thêm một chút"
+    ],
+    "text": [
+      "Với tôi, phở luôn gắn liền với những ký ức&nbsp; của tuổi thơ.",
+      "Rồi có lần tôi tự hỏi, điều gì sẽ khiến một bát phở cũng",
+      "trở nên đáng nhớ với người khác?",
+      "Có lẽ&nbsp; là&nbsp; thêm&nbsp; một chút&nbsp; chăm chút,&nbsp; &nbsp; một chút",
+      "tưởng tượng, và bớt đi đôi chút cách trình bày quen thuộc.",
+      "<u>Một bát phở,&nbsp; một đĩa rau ăn kèm,&nbsp; một chén nước sốt.</u>",
+      "Ba điều vốn thân thuộc, nay được đặt cạnh nhau trong một",
+      "hình hài khác.",
+      "Hương vị vẫn như xưa, chỉ có thêm một chút gì đó để",
+      "người ta nhớ đến.",
+      "Một chút từ tuổi thơ tôi, một chút dành cho bạn."
+    ]
+  },
+  "p5": {
+    "kicker": [
+      "A LITTLE LESS"
+    ],
+    "sub": [
+      "bớt một chút"
+    ],
+    "title": [
+      "Bớt đi một chút thay đổi,",
+      "trong cuộc đời đã có nhiều đổi thay"
+    ],
+    "text": [
+      "Khi rời Việt Nam năm mười bảy tuổi, tôi không chỉ phải học một ngôn ngữ mới,",
+      "mà còn phải học cách sống một cuộc sống khác. Những năm tháng làm việc",
+      "trong nhiều căn bếp đã giúp tôi khám phá những hương vị mới, học thêm nhiều",
+      "kỹ thuật nấu nướng và có những góc nhìn khác về ẩm thực. Vậy mà khi có được",
+      "căn bếp của riêng mình, tôi lại tìm về chính những hương vị đã cùng mình lớn lên.",
+      "Sau bao năm học cách thay đổi mọi thứ,",
+      "giờ đây tôi lại học cách nhận ra những điều không nên đổi thay,",
+      "vì <b>có những điều vốn đã đẹp từ trước khi tôi đặt tay vào</b>."
+    ],
+    "quote": [
+      "có những điều vốn đã đẹp từ trước khi tôi đặt tay vào"
+    ]
+  },
+  "p6": {
+    "title": [
+      "Ký ức cho tôi hương vị",
+      "Còn hình hài, tôi để ngỏ"
+    ],
+    "listTitle": [
+      "Những điều tôi luôn mang theo"
+    ],
+    "list": [
+      "Một hương vị từ thuở nhỏ",
+      "Một chút tò mò trước những điều ngỡ<br />đã thuộc lòng",
+      "Một khoảng tự do cho trí tưởng tượng",
+      "Và sự nâng niu dành cho những giá trị<br />đã làm nên hương vị ấy"
+    ]
+  },
+  "p7": {
+    "kicker": [
+      "OUR PHILOSOPHY"
+    ],
+    "title": [
+      "Vẫn hương vị ấy,",
+      "trong một hình hài mới."
+    ]
+  },
+  "p8": {
+    "title": [
+      "In between more and less:"
+    ],
+    "items": [
+      {
+        "n": "one",
+        "lines": [
+          "Điều gì sẽ xảy ra nếu ta",
+          "thêm một chút sáng tạo",
+          "vào những điều thân thuộc?"
+        ]
+      },
+      {
+        "n": "two",
+        "lines": [
+          "Liệu bớt đi một chút,",
+          "có thể làm vẻ đẹp",
+          "vốn có được hiện lên?"
+        ]
+      },
+      {
+        "n": "three",
+        "lines": [
+          "Liệu một hương vị thân quen",
+          "có thể tìm thấy một cách",
+          "biểu đạt mới?"
+        ]
+      }
+    ]
+  },
+  "p9": {
+    "quote": [
+      [
+        "Ngay cả khi một ngày nào đó không còn phải nấu ăn để mưu sinh,",
+        "tôi nghĩ mình vẫn sẽ nấu"
+      ]
+    ],
+    "name": [
+      "Park taejung",
+      "박태중 1999.07"
+    ],
+    "title": "Founder & Cook",
+    "aboutLabel": [
+      "Đôi điều về tôi"
+    ],
+    "bio": [
+      [
+        "Tôi lớn lên ở Cửa Lò, một miền biển nhỏ thuộc miền",
+        "Trung - Việt Nam. Năm mười bảy tuổi, tôi cùng gia đình",
+        "sang Hàn Quốc định cư theo diện gia đình đa văn hóa",
+        "Việt - Hàn. Tôi học một ngôn ngữ mới, làm quen với một",
+        "nếp sống khác và trở thành công dân Hàn Quốc sau khi",
+        "hoàn thành kỳ thi nhập quốc tịch."
+      ]
+    ],
+    "kitchenLabel": [
+      "Những căn bếp"
+    ],
+    "kitchen": [
+      [
+        "Tôi từng làm việc tại các nhà hàng Trung,",
+        "Nhật, Thái và Việt."
+      ],
+      [
+        "Cứ thế, từ một công việc để mưu sinh,",
+        "nấu ăn dần trở thành điều tôi muốn làm",
+        "thật lâu."
+      ]
+    ],
+    "januaryLabel": [
+      "Tháng 1 / 2024"
+    ],
+    "january": [
+      [
+        "PHO U ra đời tại Seongsu, Seoul."
+      ],
+      [
+        "Trong căn bếp của riêng mình,"
+      ],
+      [
+        "tôi bắt đầu tìm kiếm một hình hài"
+      ],
+      [
+        "cho những điều vẫn còn trong ký ức."
+      ]
+    ],
+    "learningLabel": [
+      "Vẫn đang học"
+    ],
+    "learning": [
+      [
+        "Ngay cả khi một ngày nào đó"
+      ],
+      [
+        "không còn phải nấu ăn để mưu sinh,",
+        "tôi nghĩ mình vẫn sẽ nấu."
+      ]
+    ]
+  },
+  "p10": {
+    "kicker": [
+      "HAVE A PEACEFUL DAY"
+    ],
+    "title": [
+      "The End"
+    ],
+    "script": "Thank u for coming",
+    "instagram": [
+      "@pho_u_seongsu"
+    ]
+  },
+  "footer": {
+    "instagramLabel": "Instagram",
+    "mapLabel": "Naver Map",
+    "keywords": "Phở · Bánh xèo · Bún chả — PHO U Seongsu, Seoul"
+  }
+}

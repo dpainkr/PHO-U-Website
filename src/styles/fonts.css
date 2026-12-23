@@ -19,3 +19,8 @@
 @import "@fontsource/gowun-batang/400.css";
 @import "@fontsource/gowun-batang/700.css";
 @import "@fontsource/song-myung/400.css";
+/* Bản tiếng Việt: chữ thường dùng Inter Tight (ở trên, gần như trùng độ rộng font Canva),
+   tiêu đề → Literata, câu trích dạng chữ hẹp → Roboto Serif ở độ rộng hẹp nhất */
+@import "@fontsource/inter-tight/400-italic.css";
+@import "@fontsource/literata/400.css";
+@import "@fontsource-variable/roboto-serif/wdth.css";

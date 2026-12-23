@@ -14,7 +14,7 @@ npm run build    # tạo bản hoàn chỉnh trong thư mục dist/
 
 | Muốn đổi | Sửa file |
 |---|---|
-| Chữ trang chủ | `src/data/content.ko.json` (tiếng Hàn), `src/data/content.json` (tiếng Anh) |
+| Chữ trang chủ | `src/data/content.ko.json` (tiếng Hàn), `src/data/content.json` (tiếng Anh), `src/data/content.vi.json` (tiếng Việt) |
 | Link Instagram, Naver Map | `src/data/site.json` |
 | Ảnh | Thay file cùng tên trong `src/assets/landing/` (ảnh được tự động nén và tạo nhiều kích thước) |
 | Font, màu, khoảng trắng giữa các trang | Biến ở đầu `src/styles/global.css` |
@@ -105,26 +105,30 @@ Trang `/menu/` (file `src/views/MenuPage.astro`): cuộn dọc, mỗi màn hình
   2. `pip install pyarrow shapely` rồi chạy `python3 tools/build-map.py tải` và `python3 tools/build-map.py`.
   3. File mới: `src/data/map.json`.
 - Nút "Open now" tự tính theo giờ Seoul từ `hours` (mở cửa / qua giờ gọi món cuối / đóng cửa).
-- Chữ viết tay "come by", "parking", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
+- Chữ viết tay "come by", "pet friendly", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
 
-## Hai ngôn ngữ (tiếng Hàn chính, tiếng Anh)
+## Ba ngôn ngữ (tiếng Hàn chính, tiếng Anh, tiếng Việt)
 
 | Địa chỉ | Trang |
 |---|---|
 | `/`, `/menu/`, `/contact/` | tiếng Hàn (bản chính) |
 | `/en/`, `/en/menu/`, `/en/contact/` | tiếng Anh |
+| `/vi/`, `/vi/menu/`, `/vi/contact/` | tiếng Việt |
 
 - **Nút chọn ngôn ngữ** (góc trên bên phải, `src/components/LangSwitch.astro`): mở đúng trang đang xem ở ngôn ngữ kia.
   Lựa chọn được nhớ trên máy khách: lần sau vào từ link ngoài sẽ tự mở bản đã chọn. Web **không** tự đổi theo ngôn ngữ của điện thoại.
 - Google và Naver được báo các bản tương ứng (thẻ `hreflang`, `src/components/Alt.astro`).
-- **Chữ**: mỗi file dữ liệu có phần `ko` và `en` (xem các mục trên). Tên menu trong ngăn kéo: `src/data/site.json` → `menu[].label`.
+- **Chữ**: mỗi file dữ liệu có phần `ko`, `en` và `vi` (món ăn: `text_ko`, `text_vi`) (xem các mục trên). Tên menu trong ngăn kéo: `src/data/site.json` → `menu[].label`.
 - **Thiết kế bản Hàn**: theo Canva "Web 한국어". Tiêu đề lớn tiếng Anh và chữ viết tay giữ nguyên như thiết kế.
   Trang MENU và CONTACT chưa có thiết kế tiếng Hàn: chữ tiếng Hàn ở đó là bản nháp, cần chủ quán duyệt.
 - **Font tiếng Hàn** (miễn phí, thay font trong Canva): Gowun Batang (chữ chính, nghiêng đậm), Song Myung (tiêu đề trang 7), Noto Sans KR (nhãn).
-- **Thêm ngôn ngữ mới** (ví dụ tiếng Việt `vi`):
-  1. Thêm `"vi"` vào `LANGS` và `NAMES` trong `src/lib/i18n.ts`.
-  2. Thêm phần `vi` vào `menu.json` (`text`), `contact.json` và các `label` trong `site.json`; tạo `src/data/content.vi.json`.
-  3. Tạo thư mục `src/pages/vi/`, chép 3 file từ `src/pages/en/` và đổi `lang="en"` thành `lang="vi"`.
+- **Thiết kế bản Việt**: theo Canva "Web tiếng việt". Trang MENU và CONTACT tiếng Việt là bản nháp, cần chủ quán duyệt.
+- **Font tiếng Việt** (miễn phí, thay font trong Canva): Inter Tight (chữ chính), Literata (tiêu đề),
+  Roboto Serif hẹp (câu trích dẫn; font gốc rất hẹp nên khối chữ được co ngang bằng `sx` trong `T.astro`).
+- **Thêm ngôn ngữ mới** (ví dụ tiếng Nhật `ja`):
+  1. Thêm `"ja"` vào `LANGS`, `NAMES`, `LOCALE` trong `src/lib/i18n.ts`.
+  2. Thêm phần `ja` vào `menu.json` (`text`), `contact.json` và các `label` trong `site.json`; tạo `src/data/content.ja.json`.
+  3. Tạo thư mục `src/pages/ja/`, chép 3 file từ `src/pages/en/` và đổi `lang="en"` thành `lang="ja"`.
 
 ## Trang demo (GitHub Pages, miễn phí)
 

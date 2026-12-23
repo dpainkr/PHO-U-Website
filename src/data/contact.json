@@ -43,9 +43,9 @@
     },
     "good": {
       "label": "알아두면 좋아요",
-      "parking": [
-        "주차 가능.",
-        "매장 바로 앞에 자리가 있어요."
+      "pets": [
+        "반려동물 동반 가능.",
+        "함께 들어오셔도 괜찮아요."
       ],
       "waiting": [
         "대기는 거의 없어요.",
@@ -105,9 +105,9 @@
     },
     "good": {
       "label": "Good to know",
-      "parking": [
-        "Available.",
-        "Spots right by the shop."
+      "pets": [
+        "Pets welcome.",
+        "Bring your furry friend inside."
       ],
       "waiting": [
         "Rarely.",
@@ -121,6 +121,68 @@
     "end": {
       "menu": "See the menu",
       "home": "Back to home"
+    }
+  },
+  "vi": {
+    "meta": {
+      "title": "Liên hệ — PHO U SEONGSU | Nhà hàng Việt ở Seongsu",
+      "description": "PHO U Seongsu — tầng 1, 41-26 Yeonmujang-gil, Seongdong-gu, Seoul · 4 phút đi bộ từ cửa số 4 ga Seongsu. Mở cửa mỗi ngày 11:00–22:30 (gọi món cuối 21:30) · 0507-1470-5516. Phở, bánh xèo, bún chả."
+    },
+    "kicker": "Contact",
+    "title": [
+      "Find us",
+      "in Seongsu."
+    ],
+    "intro": [
+      "Chỉ vài bước chân từ ga Seongsu.",
+      "Không cần đặt bàn, cứ ghé vào nhé."
+    ],
+    "address": {
+      "label": "Địa chỉ",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
+    },
+    "map": {
+      "label": "Mở trên Naver Map",
+      "station": "Ga Seongsu",
+      "exit": "Cửa số 4",
+      "credit": "© OpenStreetMap · Overture Maps"
+    },
+    "buttons": {
+      "naver": "Naver Map",
+      "google": "Google Maps",
+      "kakao": "Kakao Map"
+    },
+    "walk": "Ga Seongsu (tuyến số 2) · Cửa số 4 · khoảng 4 phút đi bộ",
+    "hours": {
+      "label": "Giờ mở cửa",
+      "lastOrder": "Gọi món cuối",
+      "open": "Đang mở cửa",
+      "closing": "Đã qua giờ gọi món cuối",
+      "closed": "Đã đóng cửa · mở lúc"
+    },
+    "call": {
+      "label": "Điện thoại",
+      "hint": "Chạm để gọi"
+    },
+    "good": {
+      "label": "Nên biết",
+      "pets": [
+        "Thú cưng được vào quán.",
+        "Cứ dẫn bé đi cùng nhé."
+      ],
+      "waiting": [
+        "Hiếm khi phải chờ.",
+        "Hầu như ngày nào cũng vào ngay được."
+      ]
+    },
+    "follow": {
+      "label": "Theo dõi",
+      "hint": "Instagram"
+    },
+    "end": {
+      "menu": "Xem thực đơn",
+      "home": "Về trang chủ"
     }
   }
 }

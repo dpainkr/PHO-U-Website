@@ -2,10 +2,11 @@
  * Hai ngôn ngữ của web:
  *  - Tiếng Hàn (ko): bản chính, ở địa chỉ gốc —  /, /menu/, /contact/
  *  - Tiếng Anh (en): ở /en/  —  /en/, /en/menu/, /en/contact/
+ *  - Tiếng Việt (vi): ở /vi/  —  /vi/, /vi/menu/, /vi/contact/
  * Thêm ngôn ngữ mới (vd. tiếng Việt): thêm vào LANGS + NAMES, tạo thư mục src/pages/<mã>/ như src/pages/en/,
  * rồi thêm chữ cho ngôn ngữ đó trong src/data/*.json.
  */
-export const LANGS = ["ko", "en"] as const;
+export const LANGS = ["ko", "en", "vi"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT: Lang = "ko";
 
@@ -13,8 +14,9 @@ export const DEFAULT: Lang = "ko";
 export const NAMES: Record<Lang, { short: string; long: string }> = {
   ko: { short: "KO", long: "한국어" },
   en: { short: "EN", long: "English" },
+  vi: { short: "VI", long: "Tiếng Việt" },
 };
-export const LOCALE: Record<Lang, string> = { ko: "ko_KR", en: "en_US" };
+export const LOCALE: Record<Lang, string> = { ko: "ko_KR", en: "en_US", vi: "vi_VN" };
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 

@@ -27,6 +27,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const K = lang === "ko";
+const V = lang === "vi";
 // Chữ trên trang theo ngôn ngữ (menu.json → "text"); món ăn dùng chung, chữ tiếng Hàn của món nằm ở "text_ko"
 const m = { ...menuData.text[lang], dishes: menuData.dishes };
 
@@ -38,13 +39,18 @@ const photo = (name: string) => {
   return p.default;
 };
 
-const NUM = ["n-one", "n-two", "n-three", "n-four", "n-five", "n-six", "n-seven"] as const;
-const WORD = ["one", "two", "three", "four", "five", "six", "seven"];
-const dishes = m.dishes.slice(0, NUM.length);
+// Tối đa 7 món (thiết kế cho 7 màn)
+const dishes = m.dishes.slice(0, 7);
 const total = dishes.length;
 const pad = (n: number) => String(n).padStart(2, "0");
 const won = (n: number) => "₩" + n.toLocaleString("en-US");
-const tx = (d: (typeof dishes)[number]) => (K ? { note: d.text_ko.note, inside: d.text_ko.inside, taste: d.taste.map(([, v], i) => [d.text_ko.taste[i], v] as const) } : { note: d.note, inside: d.inside, taste: d.taste.map(([l, v]) => [l, v] as const) });
+// Chữ của món theo ngôn ngữ: tiếng Anh nằm thẳng trong món, tiếng Hàn ở "text_ko", tiếng Việt ở "text_vi"
+const tx = (d: (typeof dishes)[number]) => {
+  const loc = K ? d.text_ko : V ? d.text_vi : null;
+  return loc
+    ? { note: loc.note, inside: loc.inside, taste: d.taste.map(([, v], i) => [loc.taste[i], v] as const) }
+    : { note: d.note, inside: d.inside, taste: d.taste.map(([l, v]) => [l, v] as const) };
+};
 
 const setPhoto = photo("set");
 
@@ -60,7 +66,7 @@ const jsonLd = restaurantLd({
     url: site.eMenu,
     hasMenuItem: dishes.map((d) => ({
       "@type": "MenuItem",
-      name: K ? `${d.ko} (${d.name})` : `${d.name} (${d.ko})`,
+      name: K ? `${d.ko} (${d.name})` : V ? `${d.text_vi.name} (${d.name})` : `${d.name} (${d.ko})`,
       description: tx(d).inside.join(", "),
       offers: { "@type": "Offer", price: d.price, priceCurrency: "KRW" },
     })),
@@ -150,12 +156,21 @@ const jsonLd = restaurantLd({
               </div>
 
               <header class="dish__head">
-                <Glyph name={NUM[i]} label={WORD[i]} class="dish__num" />
-                <h2 class="dish__name" id={`dish-${d.id}`}>{K ? d.ko : d.name}</h2>
+                <h2 class="dish__name" id={`dish-${d.id}`}>{K ? d.ko : V ? d.text_vi.name : d.name}</h2>
                 <p class="dish__sub">
-                  {K ? <span lang="en">{d.name}</span> : <span lang="ko">{d.ko}</span>}
-                  <span class="dish__dot" aria-hidden="true">·</span>
-                  <span lang={/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(d.vi) ? "vi" : "en"}>{d.vi}</span>
+                  {V ? (
+                    <>
+                      <span lang="en">{d.name}</span>
+                      <span class="dish__dot" aria-hidden="true">·</span>
+                      <span lang="ko">{d.ko}</span>
+                    </>
+                  ) : (
+                    <>
+                      {K ? <span lang="en">{d.name}</span> : <span lang="ko">{d.ko}</span>}
+                      <span class="dish__dot" aria-hidden="true">·</span>
+                      <span lang={/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(d.vi) ? "vi" : "en"}>{d.vi}</span>
+                    </>
+                  )}
                 </p>
               </header>
 

@@ -3,7 +3,7 @@
     "ko": {
       "meta": {
         "title": "메뉴 — 포유 성수 | 성수 쌀국수 · 반쎄오 · 분짜",
-        "description": "포유 성수의 대표 메뉴: 24시간 우려낸 한우사골 쌀국수, 매운 쌀국수, 반쎄오, 분짜, 나시고랭, 팟타이, 리치 에이드. Phở, bánh xèo, bún chả in Seongsu, Seoul."
+        "description": "포유 성수의 대표 메뉴: 24시간 우려낸 한우사골 쌀국수, 매운 쌀국수, 반쎄오, 분짜, 나시고랭, 팟타이, 리치 티. Phở, bánh xèo, bún chả in Seongsu, Seoul."
       },
       "intro": {
         "kicker": "The menu",
@@ -35,7 +35,7 @@
     "en": {
       "meta": {
         "title": "Menu — PHO U SEONGSU | Phở, bánh xèo & bún chả in Seongsu",
-        "description": "PHO U Seongsu's signature dishes: rare beef phở in a 24-hour Hanwoo bone broth, spicy phở, bánh xèo, bún chả, nasi goreng, pad thai and lychee ade. Vietnamese restaurant in Seongsu, Seoul."
+        "description": "PHO U Seongsu's signature dishes: rare beef phở in a 24-hour Hanwoo bone broth, spicy phở, bánh xèo, bún chả, nasi goreng, pad thai and lychee tea. Vietnamese restaurant in Seongsu, Seoul."
       },
       "intro": {
         "kicker": "The menu",
@@ -63,6 +63,38 @@
         "button": "See the full menu",
         "back": "Back to home"
       }
+    },
+    "vi": {
+      "meta": {
+        "title": "Thực đơn — PHO U SEONGSU | Phở, bánh xèo, bún chả ở Seongsu",
+        "description": "Món nổi bật của PHO U Seongsu: phở bò tái nước dùng xương bò Hanwoo ninh 24 giờ, phở cay, bánh xèo, bún chả, nasi goreng, pad thái và trà vải. Nhà hàng Việt ở Seongsu, Seoul."
+      },
+      "intro": {
+        "kicker": "The menu",
+        "title": [
+          "Seven things",
+          "we'd order",
+          "ourselves."
+        ],
+        "hint": "Mỗi lần vuốt, một món."
+      },
+      "labels": {
+        "jump": "Đến thẳng thực đơn đầy đủ",
+        "inside": "Có gì trong món",
+        "taste": "Vị",
+        "less": "a little less",
+        "more": "a little more"
+      },
+      "end": {
+        "title": "many more.",
+        "text": [
+          "Phở, bún, cơm, bánh mì,",
+          "bia Việt và đồ uống từ vải —",
+          "thực đơn đầy đủ có trong menu điện tử."
+        ],
+        "button": "Xem thực đơn đầy đủ",
+        "back": "Về trang chủ"
+      }
     }
   },
   "dishes": [
@@ -70,7 +102,7 @@
       "id": "pho",
       "photo": "rare",
       "focus": "50% 45%",
-      "name": "Rare beef phở",
+      "name": "Rare Beef Pho",
       "ko": "생고기 쌀국수",
       "vi": "Phở bò tái",
       "price": 13900,
@@ -108,13 +140,28 @@
           "매운맛",
           "허브"
         ]
+      },
+      "text_vi": {
+        "name": "Phở bò tái",
+        "note": "Gợi ý của quán",
+        "inside": [
+          "Nước dùng xương bò Hanwoo ninh hơn 24 giờ",
+          "Thịt bò tái thái mỏng, chín trong nước dùng nóng",
+          "Trứng chần lòng đào",
+          "Bánh phở và rau thơm"
+        ],
+        "taste": [
+          "Đậm đà",
+          "Cay",
+          "Rau thơm"
+        ]
       }
     },
     {
       "id": "pho-cay",
       "photo": "spicy",
       "focus": "50% 45%",
-      "name": "Spicy rare beef phở",
+      "name": "Spicy Rare Beef Pho",
       "ko": "매운 생 소고기 쌀국수",
       "vi": "Phở bò tái cay",
       "price": 14900,
@@ -152,13 +199,28 @@
           "매운맛",
           "허브"
         ]
+      },
+      "text_vi": {
+        "name": "Phở bò tái cay",
+        "note": "",
+        "inside": [
+          "Cùng nồi nước dùng ninh 24 giờ",
+          "Sả, gừng, tỏi và ớt cho vị cay nhẹ",
+          "Bò tái, trứng chần lòng đào",
+          "Húng quế và bánh phở"
+        ],
+        "taste": [
+          "Đậm đà",
+          "Cay",
+          "Rau thơm"
+        ]
       }
     },
     {
       "id": "banh-xeo",
       "photo": "banhxeo",
       "focus": "45% 60%",
-      "name": "Bánh xèo",
+      "name": "Banh Xeo",
       "ko": "반세오",
       "vi": "Crispy Vietnamese pancake",
       "price": 20900,
@@ -196,13 +258,28 @@
           "산뜻함",
           "매운맛"
         ]
+      },
+      "text_vi": {
+        "name": "Bánh xèo",
+        "note": "Ăn chung càng vui",
+        "inside": [
+          "Bột gạo pha nước dừa",
+          "Tôm, thịt heo và giá",
+          "Cuốn với rau sống và đồ chua",
+          "Chấm nước mắm hoặc sốt đậu phộng"
+        ],
+        "taste": [
+          "Giòn",
+          "Tươi mát",
+          "Cay"
+        ]
       }
     },
     {
       "id": "bun-cha",
       "photo": "buncha",
       "focus": "50% 55%",
-      "name": "Bún chả",
+      "name": "Bun Cha",
       "ko": "분짜",
       "vi": "Bún chả Hà Nội",
       "price": 14900,
@@ -216,7 +293,7 @@
       "taste": [
         [
           "Sweetness",
-          4
+          2
         ],
         [
           "Smokiness",
@@ -224,7 +301,7 @@
         ],
         [
           "Heat",
-          1
+          2
         ]
       ],
       "text_ko": {
@@ -240,13 +317,28 @@
           "불향",
           "매운맛"
         ]
+      },
+      "text_vi": {
+        "name": "Bún chả",
+        "note": "Bán chạy nhất",
+        "inside": [
+          "Thịt ba chỉ nướng than",
+          "Bún tươi",
+          "Xà lách và lá tía tô",
+          "Nước chấm chua ngọt — nhúng tất cả vào"
+        ],
+        "taste": [
+          "Ngọt",
+          "Mùi khói",
+          "Cay"
+        ]
       }
     },
     {
       "id": "nasi-goreng",
       "photo": "nasi",
       "focus": "50% 62%",
-      "name": "Nasi goreng",
+      "name": "Nasi Goreng",
       "ko": "나시고랭",
       "vi": "Indonesian fried rice",
       "price": 17900,
@@ -284,13 +376,28 @@
           "불향",
           "매운맛"
         ]
+      },
+      "text_vi": {
+        "name": "Nasi Goreng",
+        "note": "",
+        "inside": [
+          "Cơm rang chảo lửa với xì dầu ngọt",
+          "Gà, tôm và mực",
+          "Nấm và hành tây",
+          "Trứng ốp la bên trên"
+        ],
+        "taste": [
+          "Ngọt",
+          "Mùi chảo",
+          "Cay"
+        ]
       }
     },
     {
       "id": "pad-thai",
       "photo": "padthai",
       "focus": "50% 58%",
-      "name": "Pad thai",
+      "name": "Pad Thai",
       "ko": "팟타이",
       "vi": "Stir-fried rice noodles",
       "price": 14900,
@@ -312,7 +419,7 @@
         ],
         [
           "Heat",
-          1
+          2
         ]
       ],
       "text_ko": {
@@ -328,20 +435,35 @@
           "새콤함",
           "매운맛"
         ]
+      },
+      "text_vi": {
+        "name": "Pad Thái",
+        "note": "Có cả vị cay",
+        "inside": [
+          "Bánh phở xào",
+          "Tôm và đậu phộng giã",
+          "Sốt chua, ngọt, mặn",
+          "Một lát chanh"
+        ],
+        "taste": [
+          "Ngọt",
+          "Chua",
+          "Cay"
+        ]
       }
     },
     {
-      "id": "lychee-ade",
+      "id": "lychee-tea",
       "photo": "lychee",
       "focus": "50% 50%",
-      "name": "Lychee ade",
-      "ko": "리치 에이드",
-      "vi": "Nước vải",
+      "name": "Lychee Tea",
+      "ko": "리치 티",
+      "vi": "Trà vải",
       "price": 6900,
       "note": "",
       "inside": [
         "Vietnamese lychee",
-        "Sparkling & lightly sweet",
+        "Brewed tea, lightly sweet",
         "A soft floral finish"
       ],
       "taste": [
@@ -362,13 +484,27 @@
         "note": "",
         "inside": [
           "베트남 리치",
-          "탄산과 은은한 단맛",
+          "은은하게 달콤한 우려낸 차",
           "부드러운 꽃향의 끝맛"
         ],
         "taste": [
           "단맛",
           "상큼함",
           "꽃향"
+        ]
+      },
+      "text_vi": {
+        "name": "Trà vải",
+        "note": "",
+        "inside": [
+          "Quả vải Việt Nam",
+          "Trà ủ, ngọt dịu",
+          "Hậu vị thoảng hương hoa"
+        ],
+        "taste": [
+          "Ngọt",
+          "Thanh",
+          "Hương hoa"
         ]
       }
     }

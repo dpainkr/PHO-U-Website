@@ -14,6 +14,10 @@
   --f-ko: "Gowun Batang", serif;
   --f-kot: "Song Myung", serif;
   --f-kosans: "Noto Sans KR", sans-serif;
+  /* Tiếng Việt trong thiết kế bản Việt */
+  --f-vi: "Inter Tight", sans-serif;
+  --f-vit: Literata, serif;
+  --f-vic: "Roboto Serif Variable", serif;
 
   /* Màu lấy từ thiết kế */
   --cream: #fffbdd;
@@ -24,8 +28,8 @@
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
   --gap: 12px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
-  --pad: 92px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
-  --fade: 60px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
+  --pad: 44px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
+  --fade: 32px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
 }
 
 *,
@@ -223,6 +227,26 @@ u {
 }
 .f-kosans {
   font-family: var(--f-kosans);
+}
+.f-vi {
+  font-family: var(--f-vi);
+}
+.f-vib {
+  font-family: var(--f-vi);
+}
+.f-vii {
+  font-family: var(--f-vi);
+  font-style: italic;
+}
+.f-vit {
+  font-family: var(--f-vit);
+}
+.f-vic {
+  font-family: var(--f-vic);
+  font-stretch: 50%;
+}
+.f-vi b {
+  font-weight: 700;
 }
 /* dòng chữ nhỏ hơn trong cùng khối (trang 4 bản Hàn: 24 / 25.33) */
 .tx small {
@@ -860,6 +884,11 @@ html.menu-open {
   }
   .p9-ripple {
     top: calc(134.6 / 1123 * 100%) !important;
+  }
+  /* bản Việt: câu trích nằm trên cùng → ảnh gợn nước xuống dưới câu trích, thấp lại */
+  .p9-ripple.p9-ripple--v {
+    top: calc(245 / 1123 * 100%) !important;
+    height: calc(230 / 1123 * 100%) !important;
   }
 }
 

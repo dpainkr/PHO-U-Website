@@ -18,6 +18,7 @@ import Glyph from "../components/Glyph.astro";
 import T from "../components/T.astro";
 import en from "../data/content.json";
 import ko from "../data/content.ko.json";
+import vi from "../data/content.vi.json";
 import Alt from "../components/Alt.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import { LOCALE, type Lang } from "../lib/i18n";
@@ -48,8 +49,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const K = lang === "ko"; // bản Hàn: bố cục theo thiết kế Canva "Web 한국어"
-// Bản Hàn và bản Anh có cùng các mục chính; các mục chỉ có ở một bản được đọc qua `t.pN`
-const t: any = K ? ko : en;
+const V = lang === "vi"; // bản Việt: bố cục theo thiết kế Canva "Web tiếng việt"
+// Ba bản có cùng các mục chính; các mục chỉ có ở một bản được đọc qua `t.pN`
+const t: any = K ? ko : V ? vi : en;
 
 const TOTAL = 11;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -139,7 +141,13 @@ const glassH = p3h(glass);
             <>
               <Glyph name="welcome" label={t.p2.script} top={332.72} left={153} fs={88.189} data-script />
               <T z={1.2} top={420.8} left={151.67} width={512.6} fs={17.638} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p2.kicker} />
-              <T z={1.1} top={561.26} left={91.25} width={583.3} fs={22.667} lh={1} ls={-0.04} align="end" font="ko" color={CREAM} lines={t.p2.text} />
+              <T z={1.1} grow="up" top={561.26} left={91.25} width={583.3} fs={22.667} lh={1} ls={-0.04} align="end" font="ko" color={CREAM} lines={t.p2.text} />
+            </>
+          ) : V ? (
+            <>
+              <Glyph name="welcome" label={t.p2.script} top={332.72} left={163.31} fs={88.189} data-script />
+              <T z={1.2} top={420.8} left={170.14} width={512.6} fs={17.638} lh={1.2} ls={-0.025} bold upper color={CREAM} lines={t.p2.kicker} />
+              <T z={1.1} grow="up" top={597.84} left={170.14} width={512.6} fs={22.08} lh={1.2} ls={-0.04} align="justify" font="vi" color={CREAM} lines={t.p2.text} />
             </>
           ) : (
             <>
@@ -161,7 +169,13 @@ const glassH = p3h(glass);
           {K ? (
             <>
               <T tag="h2" top={334.54} left={188.09} width={449.4} fs={42.712} lh={1} ls={-0.004} font="ko" color={CREAM} lines={t.p3.title} />
-              <T z={1.1} top={721.15} left={111.24} width={603.1} fs={21.576} lh={1.1} ls={-0.004} font="ko" color={CREAM} lines={t.p3.text} />
+              <T top={721.15} left={111.24} width={603.1} fs={21.576} lh={1.1} ls={-0.004} font="ko" color={CREAM} lines={t.p3.text} />
+            </>
+          ) : V ? (
+            <>
+              <Glyph name="more-less" label={t.p3.script} top={308.01} left={152.72} fs={68.987} data-script />
+              <T tag="h2" top={376.91} left={100.82} width={596.9} fs={22.457} lh={1} ls={-0.075} align="center" font="vii" color={CREAM} lines={t.p3.sub} />
+              <T top={694.34} left={100.82} width={596.9} fs={22.457} lh={1} ls={-0.075} align="center" font="vib" color={CREAM} lines={t.p3.text} />
             </>
           ) : (
             <>
@@ -173,12 +187,18 @@ const glassH = p3h(glass);
       </section>
 
       <!-- 04 — A LITTLE MORE -->
-      <section class="sec card s-more cream" data-sec="4" style={K ? "--ct:188;--ch:712" : "--ct:257;--ch:643"}>
+      <section class="sec card s-more cream" data-sec="4" style={K ? "--ct:188;--ch:712" : V ? "--ct:140;--ch:760" : "--ct:257;--ch:643"}>
         <div class="cv">
           {K ? (
             <>
               <Glyph name="more" label={t.p4.script} top={188.14} left={107.35} fs={60.299} data-script />
-              <T z={1.05} top={248.9} left={112.92} width={579.6} fs={25.333} lh={1.3} ls={-0.075} font="ko" color={OLIVE} lines={t.p4.text} class="p4-text" />
+              <T top={248.9} left={112.92} width={579.6} fs={25.333} lh={1.3} ls={-0.075} font="ko" color={OLIVE} lines={t.p4.text} class="p4-text" />
+            </>
+          ) : V ? (
+            <>
+              <Glyph name="more" label={t.p4.script} top={139.44} left={114.85} fs={62.67} data-script />
+              <T top={187.29} left={112.92} width={579.6} fs={26.843} lh={1} ls={-0.07} font="vi" color={OLIVE} lines={t.p4.sub} />
+              <T top={266.25} left={111.47} width={567.7} fs={26.29} lh={1} ls={-0.07} font="vi" color={OLIVE} lines={t.p4.text} class="p4-text" />
             </>
           ) : (
             <>
@@ -191,7 +211,7 @@ const glassH = p3h(glass);
       </section>
 
       <!-- 05 — A LITTLE LESS -->
-      <section class="sec card s-less cream" data-sec="5" style="--ct:261;--ch:602">
+      <section class="sec card s-less cream" data-sec="5" style={V ? "--ct:261;--ch:790" : "--ct:261;--ch:602"}>
         <div class="cv">
           <Pic src={circle} alt="" box={[260.6, 96.2, 601.4, 601.4]} reveal="none" widths={[480, 900]} class="p5-circle" />
           {K ? (
@@ -200,6 +220,14 @@ const glassH = p3h(glass);
               <T top={453.62} left={271.06} width={251.6} fs={21.333} lh={1.13} ls={-0.004} align="center" font="ko" color={CREAM} lines={t.p5.sub} />
               <T tag="h2" top={465.6} left={162.95} width={467.8} fs={36.936} lh={1.13} ls={-0.004} align="center" font="ko" color={CREAM} lines={t.p5.title} />
               <T z={1.1} top={605.53} left={158.31} width={477.1} fs={15.433} lh={1.2} ls={-0.025} align="center" font="ko" color={CREAM} lines={t.p5.text} />
+            </>
+          ) : V ? (
+            <>
+              <T top={394.13} left={258.81} width={276.1} fs={27.974} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p5.kicker} />
+              <T top={427.35} left={258.81} width={276.1} fs={17.33} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p5.sub} />
+              <T tag="h2" top={486.13} left={83.77} width={638.6} fs={39.75} lh={1} ls={-0.075} align="center" font="vit" color={CREAM} lines={t.p5.title} />
+              <T top={587.63} left={126.71} width={548.5} fs={17.27} lh={1.2} ls={-0.05} align="center" font="vi" color={CREAM} lines={t.p5.text} class="p5-vtext" />
+              <T z={1.1} sx={0.62} top={1005.14} left={200.9} width={391.9} fs={30.667} lh={1.2} ls={-0.05} align="center" font="vic" color={OLIVE} lines={t.p5.quote} />
             </>
           ) : (
             <>
@@ -217,9 +245,19 @@ const glassH = p3h(glass);
         <div class="cv">
           <Pic src={cups} alt="Glass cups" box={[349.6, -0.2, 397.7, 426.1]} widths={[400, 700]} sizes="50vw" reveal="down" class="p6-cups" />
           <Pic src={bowls} alt="Ceramic bowls" box={[351.6, 396.9, 396.2, 423.4]} widths={[400, 700]} sizes="50vw" reveal="up" class="p6-bowls" />
-          <T tag="h2" top={431.9} left={186.7} width={512.6} fs={48.504} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p6.title} />
-          <T z={1.2} top={577.8} left={396.9} width={238.7} fs={17.638} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p6.listTitle} />
-          <T z={1.2} top={610} left={401.5} width={328.9} fs={17.638} lh={1.2} ls={-0.025} font={K ? "ko" : "sans"} color={CREAM} lines={t.p6.list} bullets />
+          {V ? (
+            <>
+              <T tag="h2" top={460.91} left={178.11} width={512.6} fs={48.5} lh={1} ls={-0.083} font="vit" color={CREAM} lines={t.p6.title} />
+              <T z={1.1} top={573.61} left={397.47} width={280} fs={20} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p6.listTitle} />
+              <T top={604.62} left={397.3} width={380.7} fs={19.52} lh={1.2} ls={-0.025} color={CREAM} lines={t.p6.list} bullets />
+            </>
+          ) : (
+            <>
+              <T tag="h2" top={431.9} left={186.7} width={512.6} fs={48.504} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p6.title} />
+              <T z={1.2} top={577.8} left={396.9} width={238.7} fs={17.638} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p6.listTitle} />
+              <T z={K ? 1.05 : 1.2} top={610} left={401.5} width={328.9} fs={17.638} lh={1.2} ls={-0.025} font={K ? "ko" : "sans"} color={CREAM} lines={t.p6.list} bullets />
+            </>
+          )}
         </div>
       </section>
 
@@ -232,6 +270,11 @@ const glassH = p3h(glass);
             <>
               <T top={564.03} left={135.68} width={195.5} fs={22.667} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p7.kicker} />
               <T tag="h2" top={591.03} left={-38.36} width={562.1} fs={66.602} lh={1.2} ls={0.015} align="center" font="kot" color={CREAM} lines={t.p7.title} />
+            </>
+          ) : V ? (
+            <>
+              <T z={1.2} top={595.24} left={178.63} width={195.5} fs={17.606} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p7.kicker} />
+              <T tag="h2" top={616.28} left={59.97} width={473.2} fs={48.41} lh={0.8} ls={-0.075} align="center" font="vit" color={CREAM} lines={t.p7.title} />
             </>
           ) : (
             <>
@@ -256,6 +299,16 @@ const glassH = p3h(glass);
               <T z={1.1} top={590.09} left={306.66} width={191.8} fs={17.606} lh={1.2} ls={-0.025} font="ko" color={CREAM} lines={t.p8.items[1].lines} />
               <T z={1.1} top={590.09} left={526.78} width={235.6} fs={17.606} lh={1.2} ls={-0.025} font="ko" color={CREAM} lines={t.p8.items[2].lines} />
             </>
+          ) : V ? (
+            <>
+              <T tag="h2" top={449.73} left={93.68} width={973.5} fs={66.651} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p8.title} />
+              <Glyph name="one" label={t.p8.items[0].n} top={568.07} left={64.99} fs={34.111} data-script />
+              <Glyph name="two" label={t.p8.items[1].n} top={554.7} left={302.35} fs={33.011} data-script />
+              <Glyph name="three" label={t.p8.items[2].n} top={554.03} left={507.3} fs={33.011} data-script />
+              <T top={590.09} left={86.55} width={240.6} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[0].lines} />
+              <T top={590.09} left={327.14} width={180.4} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[1].lines} />
+              <T top={590.09} left={526.78} width={228.9} fs={17.606} lh={1.2} ls={-0.025} color={CREAM} lines={t.p8.items[2].lines} />
+            </>
           ) : (
             <>
               <T tag="h2" top={449.7} left={93.7} width={973.5} fs={66.651} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p8.title} />
@@ -271,7 +324,7 @@ const glassH = p3h(glass);
       </section>
 
       <!-- 09 — FOUNDER -->
-      <section class="sec card s-founder" data-sec="9" style={K ? "--ct:383;--ch:392;--mct:134;--mch:862" : "--ct:388;--ch:389;--mct:134;--mch:839"}>
+      <section class="sec card s-founder" data-sec="9" style={K ? "--ct:383;--ch:392;--mct:134;--mch:862" : V ? "--ct:243;--ch:585;--mct:125;--mch:935" : "--ct:388;--ch:389;--mct:134;--mch:839"}>
         <Bg src={bgMist} />
         {K ? (
           <div class="cv">
@@ -280,13 +333,29 @@ const glassH = p3h(glass);
             <T z={1.3} top={387.98} left={210.37} width={100.2} fs={12.677} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.name} />
             <Glyph name="founder" label={t.p9.title} top={421.11} left={211.54} fs={36.933} data-script />
             <T z={1.8} m={{ top: 531.1, left: 60.5 }} top={531.13} left={52.37} width={165.7} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.aboutLabel} />
-            <T z={1.8} m={{ top: 560.8, left: 60.5 }} top={551.65} left={52.37} width={382.4} fs={11.333} lh={1.2} font="ko" color={WHITE} lines={t.p9.bio} />
+            <T z={1.8} m={{ top: 560.8, left: 60.5 }} top={551.65} left={52.37} width={382.4} fs={11.333} lh={1.2} align="justify" font="ko" color={WHITE} lines={t.p9.bio} />
             <T z={1.8} m={{ top: 740.8, left: 59.2 }} top={640.87} left={52.37} width={105.1} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.kitchenLabel} />
             <T z={1.8} m={{ top: 740.8, left: 277.8 }} top={640.87} left={172.97} width={218.9} fs={10.667} lh={1.24} align="justify" font="ko" color={WHITE} lines={t.p9.kitchen} />
             <T z={1.8} m={{ top: 836.0, left: 60.5 }} top={686.67} left={52.37} width={123.3} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.januaryLabel} />
             <T z={1.8} m={{ top: 834.2, left: 277.8 }} top={687.77} left={172.97} width={228.9} fs={10.667} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.january} />
             <T z={1.8} m={{ top: 924.2, left: 60.5 }} top={733.08} left={52.35} width={114.7} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.learningLabel} />
-            <T z={1.8} m={{ top: 924.2, left: 277.8 }} top={734.2} left={172.97} width={229.8} fs={10.667} lh={1.18} font="ko" color={WHITE} lines={t.p9.learning} />
+            <T z={1.8} m={{ top: 924.2, left: 277.8 }} top={734.2} left={172.97} width={229.8} fs={10.667} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.learning} />
+          </div>
+        ) : V ? (
+          <div class="cv">
+            <T z={1.05} sx={0.7} m={{ top: 130, left: 40 }} top={243.58} left={61.11} width={682.3} fs={39.03} lh={1.17} ls={-0.045} align="justify" font="vic" color={WHITE} lines={t.p9.quote} />
+            <Pic src={founder} alt="Park Taejung 박태중" box={[350.75, 60.74, 135.5, 126.3]} widths={[403]} sizes="40vw" reveal="right" />
+            <Pic src={ripple} alt="" box={[295.51, 435.87, 313.2, 531.5]} reveal="up" class="p9-ripple p9-ripple--v" />
+            <T top={350.75} left={211.49} width={134} fs={17.33} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.name} />
+            <Glyph name="founder" label={t.p9.title} top={402.22} left={212.66} fs={36.933} data-script />
+            <T z={1.6} m={{ top: 505.73, left: 60.74 }} top={505.73} left={60.74} width={165.7} fs={13.33} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.aboutLabel} />
+            <T z={1.5} m={{ top: 530, left: 60.74 }} top={521.53} left={60.74} width={353.9} fs={14.67} lh={1.08} align="justify" font="vi" color={WHITE} lines={t.p9.bio} />
+            <T z={1.8} m={{ top: 700, left: 61.11 }} top={628.77} left={61.11} width={122.9} fs={12} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.kitchenLabel} />
+            <T z={1.5} m={{ top: 700, left: 254 }} top={628.85} left={177.39} width={237.2} fs={13.33} lh={1.18} align="justify" font="vi" color={WHITE} lines={t.p9.kitchen} />
+            <T z={1.8} m={{ top: 845, left: 61.11 }} top={712.36} left={61.11} width={123.3} fs={12} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.januaryLabel} />
+            <T z={1.5} m={{ top: 845, left: 254 }} top={712.36} left={177.39} width={237.2} fs={13.33} lh={1.18} align="justify" font="vi" color={WHITE} lines={t.p9.january} />
+            <T z={1.8} m={{ top: 965, left: 61.11 }} top={787.25} left={61.11} width={105.1} fs={12} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.learningLabel} />
+            <T z={1.5} m={{ top: 965, left: 254 }} top={787.25} left={177.39} width={235.2} fs={14.67} lh={1.18} align="justify" font="vi" color={WHITE} lines={t.p9.learning} />
           </div>
         ) : (
           <div class="cv">

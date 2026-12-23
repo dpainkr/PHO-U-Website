@@ -14,7 +14,7 @@ interface Props {
   lh: number;
   ls?: number;
   align?: "start" | "center" | "end" | "justify";
-  font?: "serif" | "sans" | "body" | "ko" | "kot" | "kosans";
+  font?: "serif" | "sans" | "body" | "ko" | "kot" | "kosans" | "vi" | "vib" | "vii" | "vit" | "vic";
   bold?: boolean;
   upper?: boolean;
   color?: string;
@@ -29,6 +29,8 @@ interface Props {
   grow?: "down" | "up";
   /** Điện thoại: vị trí khác (toạ độ Canva) */
   m?: { top?: number; left?: number };
+  /** Co chữ theo chiều ngang (0–1): khi font thay thế rộng hơn font Canva quá nhiều */
+  sx?: number;
 }
 
 const W = 794;
@@ -53,12 +55,13 @@ const {
   z = 1,
   grow = "down",
   m,
+  sx = 1,
 } = Astro.props;
 
 // Chiều cao "thân chữ" dòng đầu trong Canva (tính theo cỡ chữ) — để dòng đầu nằm đúng chỗ.
-const CONTENT = { serif: 1.15, sans: 1.2, body: 1.2, ko: 1.2, kot: 1.2, kosans: 1.2 }[font];
+const CONTENT = { serif: 1.15, sans: 1.2, body: 1.2, ko: 1.2, kot: 1.2, kosans: 1.2, vi: 1.2, vib: 1.2, vii: 1.2, vit: 1.2, vic: 1.2 }[font];
 // Bù chênh lệch nhỏ giữa font thay thế và font Canva (đo bằng cách chồng ảnh)
-const OFFSET = { serif: -0.085, sans: 0.12, body: 0, ko: 0, kot: 0, kosans: 0 }[font];
+const OFFSET = { serif: -0.085, sans: 0.12, body: 0, ko: 0, kot: 0, kosans: 0, vi: 0, vib: 0, vii: 0, vit: 0, vic: 0 }[font];
 const shift = ((CONTENT - lh) / 2 + OFFSET) * fs;
 // Gowun Batang hẹp hơn font tiếng Hàn trong Canva khoảng 3% → giãn chữ thêm một chút cho dòng dài bằng thiết kế
 const LS_ADD = { ko: 0.03 }[font as string] ?? 0;
@@ -66,10 +69,13 @@ const LS_ADD = { ko: 0.03 }[font as string] ?? 0;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
 const pos: string[] = [`top:${pct(top + shift, H)}`];
 // Neo theo cạnh căn lề, để chữ không bao giờ tự xuống dòng khác thiết kế
+const sxT = sx !== 1 ? ` scaleX(${sx})` : "";
 if (align === "start") pos.push(`left:${pct(left, W)}`);
 if (align === "end") pos.push(`right:${pct(W - left - width, W)}`);
-if (align === "center") pos.push(`left:${pct(left + width / 2, W)}`, "transform:translateX(-50%)");
-if (align === "justify") pos.push(`left:${pct(left, W)}`, `width:${pct(width, W)}`);
+if (align === "center") pos.push(`left:${pct(left + width / 2, W)}`, `transform:translateX(-50%)${sxT}`);
+// co ngang: khối rộng hơn 1/sx lần rồi co lại → sau khi co vẫn đúng bề rộng thiết kế
+if (align === "justify") pos.push(`left:${pct(left, W)}`, `width:${pct(width / sx, W)}`);
+if (sx !== 1 && align !== "center") pos.push(`transform:${sxT.trim()}`, `transform-origin:${align === "end" ? "right" : "left"} top`);
 
 let style = [
   ...pos,
@@ -95,7 +101,7 @@ if (mobile) {
   if (grow === "up") topM -= (z - 1) * n * lh * fs;
   const x =
     align === "end" ? W - lm - width : align === "center" ? lm + width / 2 : lm;
-  style += `;--mt:${pct(topM, H)};--mx:${pct(x, W)};--mw:${pct(width * z, W)};--mfs:${fsm}`;
+  style += `;--mt:${pct(topM, H)};--mx:${pct(x, W)};--mw:${pct((width * z) / sx, W)};--mfs:${fsm}`;
 }
 const Wrap = href ? "a" : Tag;
 ---

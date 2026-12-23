@@ -98,7 +98,6 @@ function run() {
       .fromTo(img, { scale: 1.35 }, { scale: 1, duration: 2.2, ease: "power3.out" }, 0)
       .fromTo(q(".dish__halo"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6 }, 0.15)
       .fromTo(q(".dish__ring"), { scale: 0.7, autoAlpha: 0.9 }, { scale: 1.55, autoAlpha: 0, duration: 2, ease: "power2.out" }, 0.35)
-      .fromTo(q(".dish__num"), { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -5% -20% 0%)", duration: 1.1, ease: "power2.inOut" }, 0.55)
       .fromTo(q(".dish__name"), { clipPath: HIDE, y: 30 }, { clipPath: SHOW, y: 0, duration: 1.2 }, 0.6)
       .fromTo(q(".dish__sub"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.75)
       .fromTo(q(".dish__rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "expo.inOut" }, 0.7)

@@ -6,7 +6,8 @@
   "eMenu": "https://tag-here.com/menu/phoyou/view",
   "city": {
     "ko": "서울 성동구 성수동",
-    "en": "Seongsu-dong, Seongdong-gu, Seoul"
+    "en": "Seongsu-dong, Seongdong-gu, Seoul",
+    "vi": "Seongsu-dong, Seongdong-gu, Seoul"
   },
   "phone": "0507-1470-5516",
   "address": {
@@ -34,34 +35,39 @@
     {
       "label": {
         "ko": "메뉴",
-        "en": "Menu"
+        "en": "Menu",
+        "vi": "Thực đơn"
       },
       "href": "menu/"
     },
     {
       "label": {
         "ko": "소개",
-        "en": "About us"
+        "en": "About us",
+        "vi": "Về chúng tôi"
       },
       "href": ""
     },
     {
       "label": {
         "ko": "오시는 길",
-        "en": "Contact"
+        "en": "Contact",
+        "vi": "Liên hệ"
       },
       "href": "contact/"
     }
   ],
   "menuFeature": {
-    "title": "PHO <u>U</u> 2",
+    "title": "PHO <u>U</u>&nbsp; 2.0",
     "note": {
       "ko": "오픈 예정",
-      "en": "Coming soon"
+      "en": "Coming soon",
+      "vi": "Sắp ra mắt"
     }
   },
   "menuSoon": {
     "ko": "준비 중",
-    "en": "Coming soon"
+    "en": "Coming soon",
+    "vi": "Đang chuẩn bị"
   }
 }
