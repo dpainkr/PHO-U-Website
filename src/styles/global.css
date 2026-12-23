@@ -28,8 +28,9 @@
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
   --gap: 12px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
-  --pad: 44px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
-  --fade: 32px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
+  --pad: 110px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
+  --fade: 100px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
+  --space: 100px; /* khoảng cách giữa nội dung hai thẻ liền nhau: các thẻ chồng mép mờ lên nhau */
 }
 
 *,
@@ -167,6 +168,10 @@ u {
 }
 .sec + .sec {
   margin-top: var(--gap);
+}
+/* Hai thẻ liền nhau chồng phần mép mờ lên nhau → nền dài, tan dần, mà nội dung vẫn gần nhau */
+.sec + .sec.card {
+  margin-top: calc(var(--space) - 2 * var(--pad));
 }
 .sec.cream {
   color: var(--olive);
@@ -767,6 +772,11 @@ html.menu-open {
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.4s;
 }
+/* Tiếng Việt: chữ dài và có dấu → nhỏ hơn để vừa ngăn kéo */
+html[lang="vi"] .menu__label {
+  font-size: clamp(24px, 6.6vw, 36px);
+  letter-spacing: -0.04em;
+}
 .menu__soon {
   position: absolute;
   left: 34px;
@@ -814,7 +824,7 @@ html.menu-open {
 .menu__ftitle {
   display: block;
   font-family: var(--f-serif);
-  font-size: clamp(48px, 14vw, 68px);
+  font-size: clamp(40px, 11.5vw, 60px);
   line-height: 0.85;
   letter-spacing: -0.07em;
   white-space: nowrap;
