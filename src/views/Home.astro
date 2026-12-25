@@ -211,7 +211,7 @@ const glassH = p3h(glass);
       </section>
 
       <!-- 05 — A LITTLE LESS -->
-      <section class="sec card s-less cream" data-sec="5" style={V ? "--ct:261;--ch:790" : "--ct:261;--ch:602"}>
+      <section class="sec card s-less cream" data-sec="5" style={V ? "--ct:261;--ch:790" : K ? "--ct:261;--ch:748" : "--ct:261;--ch:732"}>
         <div class="cv">
           <Pic src={circle} alt="" box={[260.6, 96.2, 601.4, 601.4]} reveal="none" widths={[480, 900]} class="p5-circle" />
           {K ? (
@@ -219,7 +219,8 @@ const glassH = p3h(glass);
               <T top={430.05} left={298.94} width={195.8} fs={19.843} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p5.kicker} />
               <T top={453.62} left={271.06} width={251.6} fs={21.333} lh={1.13} ls={-0.004} align="center" font="ko" color={CREAM} lines={t.p5.sub} />
               <T tag="h2" top={465.6} left={162.95} width={467.8} fs={36.936} lh={1.13} ls={-0.004} align="center" font="ko" color={CREAM} lines={t.p5.title} />
-              <T z={1.1} top={605.53} left={158.31} width={477.1} fs={15.433} lh={1.2} ls={-0.025} align="center" font="ko" color={CREAM} lines={t.p5.text} />
+              <T z={1.1} top={611.75} left={134.68} width={527.3} fs={17.058} lh={1.2} ls={-0.025} align="center" font="ko" color={CREAM} lines={t.p5.text} />
+              <T z={1.1} top={968.99} left={152.27} width={492.1} fs={21.689} lh={1.4} align="center" font="ko" color={OLIVE} lines={t.p5.quote} />
             </>
           ) : V ? (
             <>
@@ -234,6 +235,7 @@ const glassH = p3h(glass);
               <T top={394.1} left={258.8} width={276.1} fs={27.974} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p5.kicker} />
               <T tag="h2" top={442.9} left={219.3} width={368.4} fs={55.557} lh={0.8} ls={-0.075} align="center" font="serif" color={CREAM} lines={t.p5.title} />
               <T z={1.08} top={597.2} left={147.2} width={512.5} fs={17.425} lh={1.2} ls={-0.025} align="center" color={CREAM} lines={t.p5.text} />
+              <T z={1.1} top={956.45} left={120.55} width={576.4} fs={19.287} lh={1.4} ls={-0.04} align="center" bold color={OLIVE} lines={t.p5.quote} />
             </>
           )}
         </div>
@@ -324,22 +326,22 @@ const glassH = p3h(glass);
       </section>
 
       <!-- 09 — FOUNDER -->
-      <section class="sec card s-founder" data-sec="9" style={K ? "--ct:383;--ch:392;--mct:134;--mch:862" : V ? "--ct:243;--ch:585;--mct:125;--mch:935" : "--ct:388;--ch:389;--mct:134;--mch:839"}>
+      <section class="sec card s-founder" data-sec="9" style={K ? "--ct:383;--ch:418;--mct:134;--mch:881" : V ? "--ct:243;--ch:585;--mct:125;--mch:935" : "--ct:364;--ch:444;--mct:134;--mch:961"}>
         <Bg src={bgMist} />
         {K ? (
           <div class="cv">
             <Pic src={founder} alt="박태중 Park Taejung" box={[387.98, 52.37, 141.16, 131.61]} widths={[403]} sizes="40vw" reveal="right" />
-            <Pic src={ripple} alt="" box={[382.68, 444.03, 322.02, 392.1]} reveal="up" class="p9-ripple" />
+            <Pic src={ripple} alt="" box={[387.98, 458.62, 307.43, 407.89]} reveal="up" class="p9-ripple" />
             <T z={1.3} top={387.98} left={210.37} width={100.2} fs={12.677} lh={0.99} font="kosans" bold upper color={WHITE} lines={t.p9.name} />
             <Glyph name="founder" label={t.p9.title} top={421.11} left={211.54} fs={36.933} data-script />
-            <T z={1.8} m={{ top: 531.1, left: 60.5 }} top={531.13} left={52.37} width={165.7} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.aboutLabel} />
-            <T z={1.8} m={{ top: 560.8, left: 60.5 }} top={551.65} left={52.37} width={382.4} fs={11.333} lh={1.2} align="justify" font="ko" color={WHITE} lines={t.p9.bio} />
-            <T z={1.8} m={{ top: 740.8, left: 59.2 }} top={640.87} left={52.37} width={105.1} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.kitchenLabel} />
-            <T z={1.8} m={{ top: 740.8, left: 277.8 }} top={640.87} left={172.97} width={218.9} fs={10.667} lh={1.24} align="justify" font="ko" color={WHITE} lines={t.p9.kitchen} />
-            <T z={1.8} m={{ top: 836.0, left: 60.5 }} top={686.67} left={52.37} width={123.3} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.januaryLabel} />
-            <T z={1.8} m={{ top: 834.2, left: 277.8 }} top={687.77} left={172.97} width={228.9} fs={10.667} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.january} />
-            <T z={1.8} m={{ top: 924.2, left: 60.5 }} top={733.08} left={52.35} width={114.7} fs={12} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.learningLabel} />
-            <T z={1.8} m={{ top: 924.2, left: 277.8 }} top={734.2} left={172.97} width={229.8} fs={10.667} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.learning} />
+            <T z={1.8} m={{ top: 531.1, left: 60.5 }} top={530.5} left={52.37} width={165.7} fs={13.333} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.aboutLabel} />
+            <T z={1.8} m={{ top: 560.8, left: 60.5 }} top={557.2} left={52.37} width={391.3} fs={12.4} lh={1.2} align="justify" font="ko" color={WHITE} lines={t.p9.bio} />
+            <T z={1.8} m={{ top: 720, left: 59.2 }} top={640.87} left={52.37} width={105.1} fs={13.333} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.kitchenLabel} />
+            <T z={1.8} m={{ top: 720, left: 277.8 }} top={640.87} left={172.97} width={261.8} fs={12} lh={1.24} align="justify" font="ko" color={WHITE} lines={t.p9.kitchen} />
+            <T z={1.8} m={{ top: 850, left: 60.5 }} top={707.82} left={52.37} width={123.3} fs={13.333} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.januaryLabel} />
+            <T z={1.8} m={{ top: 850, left: 277.8 }} top={711.72} left={172.97} width={253.1} fs={12} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.january} />
+            <T z={1.8} m={{ top: 950, left: 60.5 }} top={765.62} left={52.37} width={114.7} fs={13.333} lh={0.99} font="kosans" bold color={WHITE} lines={t.p9.learningLabel} />
+            <T z={1.8} m={{ top: 950, left: 277.8 }} top={766.96} left={172.97} width={269.3} fs={12} lh={1.18} align="justify" font="ko" color={WHITE} lines={t.p9.learning} />
           </div>
         ) : V ? (
           <div class="cv">
@@ -359,18 +361,18 @@ const glassH = p3h(glass);
           </div>
         ) : (
           <div class="cv">
-            <Pic src={founder} alt="Park Taejung 박태중" box={[387.9, 59.8, 135.5, 126.3]} widths={[403]} sizes="40vw" reveal="right" />
-            <Pic src={ripple} alt="" box={[387.9, 447.8, 311.6, 379.4]} reveal="up" class="p9-ripple" />
-            <T z={1.3} top={390.9} left={211.5} width={116.9} fs={14.667} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.name} />
-            <Glyph name="founder" label={t.p9.title} top={438.67} left={212.67} fs={36.933} data-script />
-            <T z={1.8} m={{ top: 531.1, left: 60.5 }} top={531.1} left={60.5} width={165.7} fs={12} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.aboutLabel} />
-            <T z={1.8} m={{ top: 560.8, left: 60.5 }} top={547.6} left={60.5} width={353.9} fs={10.776} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.bio} />
-            <T z={1.8} m={{ top: 740.8, left: 59.2 }} top={647.6} left={59.8} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.kitchenLabel} />
-            <T z={1.8} m={{ top: 740.8, left: 277.8 }} top={647.6} left={181.2} width={233.3} fs={11.429} lh={1.24} align="justify" font="body" color={WHITE} lines={t.p9.kitchen} />
-            <T z={1.8} m={{ top: 836.0, left: 60.5 }} top={700.5} left={60.5} width={123.3} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.januaryLabel} />
-            <T z={1.8} m={{ top: 834.2, left: 280.5 }} top={699.5} left={182.7} width={231.7} fs={11.354} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.january} />
-            <T z={1.8} m={{ top: 924.2, left: 60.5 }} top={749.5} left={60.5} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.learningLabel} />
-            <T z={1.8} m={{ top: 924.2, left: 276.0 }} top={749.5} left={180.2} width={235.2} fs={11.425} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.learning} />
+            <Pic src={founder} alt="Park Taejung 박태중" box={[369.82, 60.55, 135.47, 126.31]} widths={[403]} sizes="40vw" reveal="right" />
+            <Pic src={ripple} alt="" box={[368.65, 451.14, 307.5, 434.75]} reveal="up" class="p9-ripple" />
+            <T z={1.3} top={369.82} left={211.49} width={116.9} fs={14.667} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.name} />
+            <Glyph name="founder" label={t.p9.title} top={421.28} left={212.92} fs={36.933} data-script />
+            <T z={1.8} m={{ top: 575, left: 60.5 }} top={511.13} left={60.55} width={165.7} fs={12} lh={0.99} font="body" bold upper color={WHITE} lines={t.p9.aboutLabel} />
+            <T z={1.8} m={{ top: 600, left: 60.5 }} top={532.09} left={59.77} sx={0.935} width={372} fs={11.328} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.bio} />
+            <T z={1.8} m={{ top: 770, left: 59.2 }} top={634.05} left={60.55} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.kitchenLabel} />
+            <T z={1.8} m={{ top: 770, left: 277.8 }} top={634.05} left={182.69} sx={0.96} width={251.4} fs={11.429} lh={1.24} align="justify" font="body" color={WHITE} lines={t.p9.kitchen} />
+            <T z={1.8} m={{ top: 918, left: 60.5 }} top={714.92} left={57.84} width={123.3} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.januaryLabel} />
+            <T z={1.8} m={{ top: 918, left: 280.5 }} top={714.92} left={181.15} sx={0.935} width={246} fs={11.354} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.january} />
+            <T z={1.8} m={{ top: 1034, left: 60.5 }} top={783.14} left={60.55} width={105.1} fs={12} lh={0.99} font="body" bold color={WHITE} lines={t.p9.learningLabel} />
+            <T z={1.8} m={{ top: 1034, left: 276.0 }} top={783.21} left={185.82} sx={0.96} width={246} fs={11.425} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p9.learning} />
           </div>
         )}
       </section>

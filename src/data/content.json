@@ -66,7 +66,8 @@
       "returning to the very flavours I had grown up with.",
       "After years of learning how to change things,",
       "I was now learning what not to change"
-    ]
+    ],
+    "quote": ["because some things were already beautiful before I ever touched them"]
   },
   "p6": {
     "title": ["We carry our roots,", "not as a limit,", "but as a beginning"],
@@ -96,26 +97,37 @@
     "aboutLabel": ["a little about me"],
     "bio": [
       [
-        "I grew up by the sea in Cửa Lò, Nghệ An. When I was twelve, my mother",
-        "remarried. My dad is Korean. Five years later, at seventeen, I moved to",
-        "Korea with my family."
+        "I spent my childhood by the sea, along the shores of Cua Lo Beach in",
+        "central Vietnam. Raised in a Vietnamese–Korean family, I moved to Korea",
+        "with my family at seventeen. As I learned a new language, I gradually grew",
+        "accustomed to an unfamiliar way of life and eventually became a Korean",
+        "citizen through naturalization."
       ],
-      [
-        "I began learning a new language and finding my way in a different way of",
-        "life. Later, I passed the naturalisation exam and became a Korean citizen."
-      ],
-      ["So much of my life had changed, yet the flavours of my childhood", "remained familiar."]
+      ["Much had changed, yet the flavors of my childhood stayed with me"]
     ],
     "kitchenLabel": ["IN THE KITCHEN"],
     "kitchen": [
-      "I have worked in restaurants serving",
-      "Vietnamese, Chinese, Japanese, and Thai",
-      "food, learning new techniques in each kitchen"
+      [
+        "Working in Vietnamese, Chinese, Japanese, and",
+        "Thai kitchens, I learned new techniques and",
+        "gained a broader perspective on food. What",
+        "began as a way to make a living became",
+        "something I wanted to pursue for years to come."
+      ]
     ],
     "januaryLabel": ["JANUARY 2024"],
-    "january": ["I opened PHO U in Seongsu, giving the", "familiar flavours of my childhood a new form"],
-    "learningLabel": ["STILL LEARNING"],
-    "learning": ["There is still much I want to learn. Whatever", "else changes, I want to keep cooking"]
+    "january": [
+      [
+        "I opened PHO U in Seongsu, Seoul. Little by little,",
+        "I began weaving what I had learned into the",
+        "familiar flavors of my childhood, giving them a",
+        "new form."
+      ]
+    ],
+    "learningLabel": ["EVEN THEN"],
+    "learning": [
+      ["Even if the day comes when I no longer need to", "cook for a living, I think I’ll still be cooking."]
+    ]
   },
   "p10": {
     "kicker": ["HAVE A PEACEFUL DAY"],
