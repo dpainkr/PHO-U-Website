@@ -27,10 +27,10 @@
 
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
-  --gap: 12px; /* khoảng đệm trong suốt giữa các thẻ (lộ ảnh nền cố định) */
-  --pad: 110px; /* khoảng nền mờ giữ lại phía trên/dưới nội dung mỗi thẻ */
-  --fade: 100px; /* phần ngoài cùng của khoảng nền đó tan dần vào ảnh nền cố định */
-  --space: 100px; /* khoảng cách giữa nội dung hai thẻ liền nhau: các thẻ chồng mép mờ lên nhau */
+  --gap: 18px; /* khoảng trong suốt giữa hai thẻ: ảnh nền cố định hiện rõ ở đây */
+  --pad: 130px; /* khoảng nền giữ lại phía trên/dưới nội dung mỗi thẻ */
+  --pad-short: 175px; /* thẻ có ít chữ (class "short"): khoảng nền dài hơn */
+  --fade: 40px; /* mép ngoài cùng của thẻ tan nhanh vào ảnh nền (ngắn → ảnh nền không bị mờ đục) */
 }
 
 *,
@@ -169,9 +169,9 @@ u {
 .sec + .sec {
   margin-top: var(--gap);
 }
-/* Hai thẻ liền nhau chồng phần mép mờ lên nhau → nền dài, tan dần, mà nội dung vẫn gần nhau */
-.sec + .sec.card {
-  margin-top: calc(var(--space) - 2 * var(--pad));
+/* Thẻ ít chữ: khoảng nền trên/dưới dài hơn */
+.sec.card.short {
+  --pad: var(--pad-short);
 }
 .sec.cream {
   color: var(--olive);
@@ -891,14 +891,6 @@ html[lang="vi"] .menu__label {
   }
   .p2-hands {
     left: calc(530 / 794 * 100%) !important;
-  }
-  .p9-ripple {
-    top: calc(134.6 / 1123 * 100%) !important;
-  }
-  /* bản Việt: câu trích nằm trên cùng → ảnh gợn nước xuống dưới câu trích, thấp lại */
-  .p9-ripple.p9-ripple--v {
-    top: calc(245 / 1123 * 100%) !important;
-    height: calc(230 / 1123 * 100%) !important;
   }
 }
 
