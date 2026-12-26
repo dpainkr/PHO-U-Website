@@ -1,0 +1,145 @@
+---
+/**
+ * Hình vẽ chiếc bát phở PHO U: quả cầu tròn ghép từ 3 tầng (sốt · rau · phở), có vết khuyết để thoát hơi.
+ * Vẽ bằng SVG (không cần ảnh), các tầng là 3 nhóm <g> riêng nên trang About có thể tách / ghép khi cuộn.
+ * Kích thước theo tỉ lệ ảnh chụp thật: mặt phẳng trên −74, mối nối −48 và −6, đáy 88 (bán kính 100).
+ */
+interface Props {
+  /** Tên riêng cho các gradient (mỗi hình trên trang một tên khác nhau) */
+  id: string;
+  class?: string;
+  label?: string;
+}
+const { id, class: cls = "", label = "" } = Astro.props;
+
+const R = 100;
+const K = 0.24; // độ dẹt của miệng / mối nối (nhìn hơi từ trên xuống)
+const TOP = -74;
+const S1 = -48;
+const S2 = -6;
+const BOT = 88;
+const FOOT = 97;
+
+const hw = (y: number) => Math.sqrt(R * R - y * y);
+const ry = (y: number) => hw(y) * K;
+const f = (n: number) => n.toFixed(2);
+
+/** Mép trái / phải của quả cầu đi từ y1 tới y2 */
+const side = (sx: number, y1: number, y2: number) => {
+  const pts: string[] = [];
+  const n = 14;
+  for (let i = 1; i <= n; i++) {
+    const y = y1 + ((y2 - y1) * i) / n;
+    pts.push(`L${f(sx * hw(y))} ${f(y)}`);
+  }
+  return pts.join("");
+};
+/** Nửa trước của vòng elip ở độ cao y (từ trái sang phải, hoặc ngược lại) */
+const front = (y: number, ltr: boolean, scale = 1) => {
+  const pts: string[] = [];
+  const n = 24;
+  for (let i = 1; i <= n; i++) {
+    const t = ltr ? Math.PI - (Math.PI * i) / n : (Math.PI * i) / n;
+    pts.push(`L${f(hw(y) * scale * Math.cos(t))} ${f(y + ry(y) * scale * Math.sin(t))}`);
+  }
+  return pts.join("");
+};
+const band = (ya: number, yb: number) => `M${f(-hw(ya))} ${f(ya)}${side(-1, ya, yb)}${front(yb, true)}${side(1, yb, ya)}${front(ya, false)}Z`;
+const bowl = () => {
+  const fx = hw(BOT) * 0.86;
+  return `M${f(-hw(S2))} ${f(S2)}${side(-1, S2, BOT)}L${f(-fx)} ${FOOT}L${f(fx)} ${FOOT}L${f(hw(BOT))} ${BOT}${side(1, BOT, S2)}${front(S2, false)}Z`;
+};
+/** Vòng xoay trên thân (vết bàn xoay gốm) */
+const ring = (y: number) => `M${f(-hw(y))} ${f(y)}${front(y, true)}`;
+const notch = (y: number) => {
+  const cy = y + ry(y);
+  return `M-6.5 ${f(cy - 0.4)}A6.5 6.5 0 0 0 6.5 ${f(cy - 0.4)}Z`;
+};
+const steam = (x: number, y: number) => `M${x} ${f(y)}c-7-9 7-17 0-27s7-17 0-27s7-17 0-25`;
+const rim = (y: number, s = 1) => ({ cx: 0, cy: y, rx: f(hw(y) * s), ry: f(ry(y) * s) });
+
+const g = (n: string) => `${id}-${n}`;
+---
+
+<svg class:list={["bowl", cls]} viewBox="-125 -232 250 345" role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : "true"}>
+  <defs>
+    <radialGradient id={g("clay")} gradientUnits="userSpaceOnUse" cx="-38" cy="-40" r="170">
+      <stop offset="0" stop-color="#cdbd9f" />
+      <stop offset="0.45" stop-color="#a39276" />
+      <stop offset="1" stop-color="#4d4336" />
+    </radialGradient>
+    <radialGradient id={g("broth")} cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#d9a35a" />
+      <stop offset="0.6" stop-color="#a86a2c" />
+      <stop offset="1" stop-color="#5c3517" />
+    </radialGradient>
+    <radialGradient id={g("in")} cx="0.5" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#3a3128" />
+      <stop offset="1" stop-color="#1a1511" />
+    </radialGradient>
+    <clipPath id={g("c-broth")}><ellipse {...rim(S2, 0.9)} /></clipPath>
+    <clipPath id={g("c-herb")}><ellipse {...rim(S1, 0.88)} /></clipPath>
+    <clipPath id={g("c-sauce")}><ellipse {...rim(TOP, 0.84)} /></clipPath>
+  </defs>
+
+  <!-- bóng dưới đáy -->
+  <ellipse class="bowl__shadow" cx="0" cy={FOOT + 3} rx="78" ry="9" />
+
+  <!-- 03 · tầng dưới: bát phở -->
+  <g class="bowl__tier bowl__tier--3" data-tier="3">
+    <g class="bowl__inside">
+      <ellipse {...rim(S2)} fill={`url(#${g("in")})`} />
+      <ellipse {...rim(S2, 0.9)} fill={`url(#${g("broth")})`} />
+      <g clip-path={`url(#${g("c-broth")})`}>
+        <path class="bowl__noodle" d="M-80 -8c18-10 30 8 48-2s30 8 48-2 28 8 46-1M-84 2c20-9 30 9 50-1s30 9 50-1 28 9 44 0M-70 12c18-8 28 8 46 0s28 8 46 0 26 7 38 0" />
+        <path fill="#7a3b26" d="M-40-14l26-5 4 9-27 6zM4-17l25 2-1 10-25-2zM-12 2l24-3 3 9-25 4z" />
+        <path fill="#5f8a3e" d="M30 4c8-6 16-4 20 0-6 5-14 6-20 0zM-58-4c7-5 14-3 18 1-6 4-12 5-18-1zM46-12c5-5 11-4 14-1-4 4-10 5-14 1z" />
+      </g>
+    </g>
+    <path class="bowl__body" d={bowl()} fill={`url(#${g("clay")})`} />
+    <path class="bowl__ring" d={`${ring(20)}${ring(46)}${ring(70)}`} />
+    <path class="bowl__notch" d={notch(S2)} />
+  </g>
+
+  <!-- 02 · tầng giữa: rau -->
+  <g class="bowl__tier bowl__tier--2" data-tier="2">
+    <g class="bowl__inside">
+      <ellipse {...rim(S1)} fill={`url(#${g("in")})`} />
+      <g clip-path={`url(#${g("c-herb")})`}>
+        <ellipse {...rim(S1, 0.88)} fill="#2b2a1d" />
+        <path class="bowl__sprout" d="M-62-50q14-6 26 2M-48-42q16-4 28 4M-30-52q12-7 24 1M12-46q14-6 28 2M24-56q12-4 22 3" />
+        <path fill="#6f9447" d="M-20-50c9-7 20-5 25 0-8 6-18 7-25 0zM-6-42c8-6 17-4 21 1-7 5-15 5-21-1zM38-48c8-6 17-4 21 1-7 5-15 6-21-1zM-66-44c7-5 15-3 19 1-6 4-13 5-19-1z" />
+        <path fill="#c9d36a" stroke="#e9eeb0" stroke-width="0.8" d="M44-58a14 14 0 0 1 20 10h-20z" />
+      </g>
+    </g>
+    <path class="bowl__body" d={band(S1, S2)} fill={`url(#${g("clay")})`} />
+    <path class="bowl__ring" d={ring(-27)} />
+    <path class="bowl__notch" d={notch(S1)} />
+  </g>
+
+  <!-- 01 · tầng trên: sốt -->
+  <g class="bowl__tier bowl__tier--1" data-tier="1">
+    <g class="bowl__inside">
+      <ellipse {...rim(TOP)} fill={`url(#${g("in")})`} />
+      <g clip-path={`url(#${g("c-sauce")})`}>
+        <rect x="-60" y="-92" width="60" height="40" fill="#a3301c" />
+        <rect x="0" y="-92" width="60" height="40" fill="#3a2013" />
+        <path d="M0-92v40" stroke="#1a1511" stroke-width="2" />
+        <ellipse cx="-24" cy="-78" rx="12" ry="2.6" fill="#e0715a" opacity="0.55" />
+        <ellipse cx="26" cy="-78" rx="12" ry="2.6" fill="#7a5038" opacity="0.6" />
+      </g>
+    </g>
+    <path class="bowl__body" d={band(TOP, S1)} fill={`url(#${g("clay")})`} />
+    <ellipse class="bowl__lip" {...rim(TOP)} />
+  </g>
+
+  <!-- hơi nóng thoát ra từ vết khuyết -->
+  <g class="bowl__steam">
+    <path pathLength="100" d={steam(0, S1 + ry(S1) - 3)} />
+    <path pathLength="100" d={steam(0, S2 + ry(S2) - 3)} />
+  </g>
+  <g class="bowl__steam bowl__steam--top">
+    <path pathLength="100" d={steam(-18, TOP - 6)} />
+    <path pathLength="100" d={steam(10, TOP - 10)} />
+  </g>
+</svg>

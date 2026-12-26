@@ -107,13 +107,23 @@ Trang `/menu/` (file `src/views/MenuPage.astro`): cuộn dọc, mỗi màn hình
 - Nút "Open now" tự tính theo giờ Seoul từ `hours` (mở cửa / qua giờ gọi món cuối / đóng cửa).
 - Chữ viết tay "come by", "pet friendly", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
 
+## Trang ABOUT US (bát, đồ dùng, playlist)
+
+- **Chữ trên trang**: `src/data/about.json`, chia ba phần `"ko"`, `"en"`, `"vi"` (ko và vi đang tạm dùng chữ tiếng Anh, thay khi có bản dịch).
+  Tên xưởng gốm (`"Studio Name"`), tên món ăn dưới mỗi đồ dùng (`"for"`) cũng sửa ở đây.
+- **Ảnh**: `src/assets/about/`. Tên file dùng cho từng phần ghi ở `about.json` → `"photos"` (đổi ảnh: thả file mới, sửa tên ở đó).
+- **Playlist Spotify**: dán link playlist vào `about.json` → `"playlist"` → `"url"` (vd. `https://open.spotify.com/playlist/...`).
+  Nút "Open in Spotify" và trình phát Spotify tự hiện. Danh sách bài `"tracks"` là chữ hiện sẵn trên thẻ.
+- **Chiếc bát vẽ bằng code** (tách tầng khi cuộn): `src/components/BowlArt.astro`. Hiệu ứng: `src/scripts/about.ts`.
+- Chữ viết tay "a little more of", "one was made,", "from clay", "the rest were", "now playing" là ảnh trong `public/type/` (xuất từ Canva).
+
 ## Ba ngôn ngữ (tiếng Hàn chính, tiếng Anh, tiếng Việt)
 
 | Địa chỉ | Trang |
 |---|---|
-| `/`, `/menu/`, `/contact/` | tiếng Hàn (bản chính) |
-| `/en/`, `/en/menu/`, `/en/contact/` | tiếng Anh |
-| `/vi/`, `/vi/menu/`, `/vi/contact/` | tiếng Việt |
+| `/`, `/menu/`, `/about/`, `/contact/` | tiếng Hàn (bản chính) |
+| `/en/`, `/en/menu/`, `/en/about/`, `/en/contact/` | tiếng Anh |
+| `/vi/`, `/vi/menu/`, `/vi/about/`, `/vi/contact/` | tiếng Việt |
 
 - **Nút chọn ngôn ngữ** (góc trên bên phải, `src/components/LangSwitch.astro`): mở đúng trang đang xem ở ngôn ngữ kia.
   Lựa chọn được nhớ trên máy khách: lần sau vào từ link ngoài sẽ tự mở bản đã chọn. Web **không** tự đổi theo ngôn ngữ của điện thoại.

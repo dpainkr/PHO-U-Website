@@ -1,0 +1,595 @@
+{
+  "_note": "Chữ trên trang ABOUT US theo ngôn ngữ (ko / en / vi). Bản ko và vi đang tạm dùng chữ tiếng Anh, thay khi có bản dịch. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos'). Playlist: dán link Spotify vào 'playlist.url' (vd. https://open.spotify.com/playlist/...) thì nút 'Open in Spotify' và trình phát Spotify tự hiện. 'tracks' là danh sách bài hiển thị khi chưa có link.",
+  "photos": {
+    "hub": "bowl-glazed",
+    "made": "bowl-pair",
+    "clay": [
+      "thrown",
+      "dried",
+      "fired",
+      "stamped"
+    ],
+    "chosen": [
+      "chopsticks",
+      "cup",
+      "sea-plate",
+      "ripple-plate",
+      "pouring-bowl",
+      "sand-plate"
+    ]
+  },
+  "playlist": {
+    "url": "",
+    "tracks": [
+      [
+        "Song title",
+        "Artist",
+        "3:24"
+      ],
+      [
+        "Song title",
+        "Artist",
+        "4:02"
+      ],
+      [
+        "Song title",
+        "Artist",
+        "2:58"
+      ],
+      [
+        "Song title",
+        "Artist",
+        "3:41"
+      ]
+    ]
+  },
+  "ko": {
+    "meta": {
+      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
+      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+    },
+    "hub": {
+      "kicker": "About us",
+      "title": [
+        "The things",
+        "we serve with."
+      ],
+      "intro": [
+        "Bowls shaped by hand, cups that feel right,",
+        "and the songs that fill the room."
+      ],
+      "links": [
+        {
+          "title": "PHO U Collection",
+          "note": "Handmade bowls & cups, made for our phở.",
+          "href": "#collection"
+        },
+        {
+          "title": "PHO U Playlist",
+          "note": "The songs playing in the room right now.",
+          "href": "#playlist"
+        }
+      ],
+      "scroll": "Scroll"
+    },
+    "made": {
+      "label": "PHO U Collection",
+      "part": "I · Made",
+      "title": "The Pho Bowl",
+      "names": "쌀국수 그릇 · Bát phở",
+      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "hint": "Scroll to open the bowl",
+      "tiers": [
+        {
+          "kicker": "01 · Top tier",
+          "title": "Sauces",
+          "text": "Chilli sauce and hoisin."
+        },
+        {
+          "kicker": "02 · Middle tier",
+          "title": "Herbs",
+          "text": "Bean sprouts, lime and coriander."
+        },
+        {
+          "kicker": "03 · The bowl",
+          "title": "Phở",
+          "text": "A deep well that keeps the broth hot."
+        },
+        {
+          "kicker": "The notch",
+          "title": "Room to breathe",
+          "text": "Lets the steam out so nothing turns soggy, and gives your fingers a place to hold."
+        }
+      ],
+      "photoAlt": "Two unglazed PHO U bowls, each closed from three stacked pieces",
+      "credits": [
+        {
+          "kicker": "Designed by",
+          "title": "Park Taejung",
+          "text": "Founder & Cook"
+        },
+        {
+          "kicker": "Made by",
+          "title": "Studio Name",
+          "text": "Ceramic studio · Seoul"
+        },
+        {
+          "kicker": "Mark",
+          "title": "“pho u”",
+          "text": "Stamped inside every bowl"
+        }
+      ],
+      "unique": "No two are alike."
+    },
+    "clay": {
+      "title": "To the table.",
+      "steps": [
+        {
+          "title": "Thrown",
+          "text": "Each tier is shaped on the wheel, one at a time.",
+          "alt": "Freshly thrown bowls resting on boards"
+        },
+        {
+          "title": "Dried",
+          "text": "Left to rest on boards until the clay is ready.",
+          "alt": "Bowls drying on stacked racks"
+        },
+        {
+          "title": "Fired",
+          "text": "Bisque-fired, then glazed and fired again.",
+          "alt": "Rows of bisque-fired bowls"
+        },
+        {
+          "title": "Stamped",
+          "text": "“pho u” is pressed into the base of every bowl.",
+          "alt": "The “pho u” stamp inside a bowl"
+        },
+        {
+          "title": "On the table",
+          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
+          "alt": ""
+        }
+      ],
+      "progress": [
+        "Clay",
+        "Table"
+      ],
+      "next": "Next · II · Chosen"
+    },
+    "chosen": {
+      "part": "II · Chosen",
+      "title": "Chosen for the dish.",
+      "intro": "One plate, one dish. In the order they reach your table.",
+      "pieces": [
+        {
+          "title": "Chopsticks & leaf rest",
+          "text": "A bronze leaf keeps a place for your chopsticks.",
+          "for": "Every table",
+          "alt": "Chopsticks, spoon and fork on a bronze leaf rest"
+        },
+        {
+          "title": "The glass cup",
+          "text": "Frosted glass, scattered white like grains of rice.",
+          "for": "Tea · Glass by Heriter",
+          "alt": "A speckled glass cup"
+        },
+        {
+          "title": "Sea-blue plate",
+          "text": "Fish sauce in a perfume bottle. Spray it, don’t pour it.",
+          "for": "Chả giò",
+          "alt": "Fried spring rolls on a sea-blue plate with a perfume bottle of fish sauce"
+        },
+        {
+          "title": "Ripple plate",
+          "text": "Rings in the glaze, like water after a drop.",
+          "for": "Rau muống",
+          "alt": "Stir-fried morning glory on a green ripple plate"
+        },
+        {
+          "title": "Pouring bowl",
+          "text": "Pour the sauce over the noodles, not the noodles into the sauce.",
+          "for": "Bún chả",
+          "alt": "A hand pouring dipping sauce from a small bowl over bún chả"
+        },
+        {
+          "title": "Sand plate",
+          "text": "Raw and grainy, like stone by the sea.",
+          "for": "Bò kho · Beef noodles",
+          "alt": "Beef noodles in a sandy ceramic bowl"
+        }
+      ],
+      "end": "Sit down at the table",
+      "menu": "See the menu"
+    },
+    "playlist": {
+      "kicker": "Playlist",
+      "title": [
+        "PHO U",
+        "Playlist."
+      ],
+      "intro": [
+        "From the first broth of the morning",
+        "to the last order at night."
+      ],
+      "label": "Spotify playlist",
+      "name": "PHO U · Seongsu",
+      "meta": "24 songs · 1 hr 32 min",
+      "play": "Play",
+      "pause": "Pause",
+      "open": "Open in Spotify",
+      "soon": "Link coming soon",
+      "note": "Previews play 30 seconds unless you’re signed in to Spotify."
+    },
+    "end": {
+      "collection": "See the collection",
+      "menu": "See the menu",
+      "home": "Back to home"
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
+      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+    },
+    "hub": {
+      "kicker": "About us",
+      "title": [
+        "The things",
+        "we serve with."
+      ],
+      "intro": [
+        "Bowls shaped by hand, cups that feel right,",
+        "and the songs that fill the room."
+      ],
+      "links": [
+        {
+          "title": "PHO U Collection",
+          "note": "Handmade bowls & cups, made for our phở.",
+          "href": "#collection"
+        },
+        {
+          "title": "PHO U Playlist",
+          "note": "The songs playing in the room right now.",
+          "href": "#playlist"
+        }
+      ],
+      "scroll": "Scroll"
+    },
+    "made": {
+      "label": "PHO U Collection",
+      "part": "I · Made",
+      "title": "The Pho Bowl",
+      "names": "쌀국수 그릇 · Bát phở",
+      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "hint": "Scroll to open the bowl",
+      "tiers": [
+        {
+          "kicker": "01 · Top tier",
+          "title": "Sauces",
+          "text": "Chilli sauce and hoisin."
+        },
+        {
+          "kicker": "02 · Middle tier",
+          "title": "Herbs",
+          "text": "Bean sprouts, lime and coriander."
+        },
+        {
+          "kicker": "03 · The bowl",
+          "title": "Phở",
+          "text": "A deep well that keeps the broth hot."
+        },
+        {
+          "kicker": "The notch",
+          "title": "Room to breathe",
+          "text": "Lets the steam out so nothing turns soggy, and gives your fingers a place to hold."
+        }
+      ],
+      "photoAlt": "Two unglazed PHO U bowls, each closed from three stacked pieces",
+      "credits": [
+        {
+          "kicker": "Designed by",
+          "title": "Park Taejung",
+          "text": "Founder & Cook"
+        },
+        {
+          "kicker": "Made by",
+          "title": "Studio Name",
+          "text": "Ceramic studio · Seoul"
+        },
+        {
+          "kicker": "Mark",
+          "title": "“pho u”",
+          "text": "Stamped inside every bowl"
+        }
+      ],
+      "unique": "No two are alike."
+    },
+    "clay": {
+      "title": "To the table.",
+      "steps": [
+        {
+          "title": "Thrown",
+          "text": "Each tier is shaped on the wheel, one at a time.",
+          "alt": "Freshly thrown bowls resting on boards"
+        },
+        {
+          "title": "Dried",
+          "text": "Left to rest on boards until the clay is ready.",
+          "alt": "Bowls drying on stacked racks"
+        },
+        {
+          "title": "Fired",
+          "text": "Bisque-fired, then glazed and fired again.",
+          "alt": "Rows of bisque-fired bowls"
+        },
+        {
+          "title": "Stamped",
+          "text": "“pho u” is pressed into the base of every bowl.",
+          "alt": "The “pho u” stamp inside a bowl"
+        },
+        {
+          "title": "On the table",
+          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
+          "alt": ""
+        }
+      ],
+      "progress": [
+        "Clay",
+        "Table"
+      ],
+      "next": "Next · II · Chosen"
+    },
+    "chosen": {
+      "part": "II · Chosen",
+      "title": "Chosen for the dish.",
+      "intro": "One plate, one dish. In the order they reach your table.",
+      "pieces": [
+        {
+          "title": "Chopsticks & leaf rest",
+          "text": "A bronze leaf keeps a place for your chopsticks.",
+          "for": "Every table",
+          "alt": "Chopsticks, spoon and fork on a bronze leaf rest"
+        },
+        {
+          "title": "The glass cup",
+          "text": "Frosted glass, scattered white like grains of rice.",
+          "for": "Tea · Glass by Heriter",
+          "alt": "A speckled glass cup"
+        },
+        {
+          "title": "Sea-blue plate",
+          "text": "Fish sauce in a perfume bottle. Spray it, don’t pour it.",
+          "for": "Chả giò",
+          "alt": "Fried spring rolls on a sea-blue plate with a perfume bottle of fish sauce"
+        },
+        {
+          "title": "Ripple plate",
+          "text": "Rings in the glaze, like water after a drop.",
+          "for": "Rau muống",
+          "alt": "Stir-fried morning glory on a green ripple plate"
+        },
+        {
+          "title": "Pouring bowl",
+          "text": "Pour the sauce over the noodles, not the noodles into the sauce.",
+          "for": "Bún chả",
+          "alt": "A hand pouring dipping sauce from a small bowl over bún chả"
+        },
+        {
+          "title": "Sand plate",
+          "text": "Raw and grainy, like stone by the sea.",
+          "for": "Bò kho · Beef noodles",
+          "alt": "Beef noodles in a sandy ceramic bowl"
+        }
+      ],
+      "end": "Sit down at the table",
+      "menu": "See the menu"
+    },
+    "playlist": {
+      "kicker": "Playlist",
+      "title": [
+        "PHO U",
+        "Playlist."
+      ],
+      "intro": [
+        "From the first broth of the morning",
+        "to the last order at night."
+      ],
+      "label": "Spotify playlist",
+      "name": "PHO U · Seongsu",
+      "meta": "24 songs · 1 hr 32 min",
+      "play": "Play",
+      "pause": "Pause",
+      "open": "Open in Spotify",
+      "soon": "Link coming soon",
+      "note": "Previews play 30 seconds unless you’re signed in to Spotify."
+    },
+    "end": {
+      "collection": "See the collection",
+      "menu": "See the menu",
+      "home": "Back to home"
+    }
+  },
+  "vi": {
+    "meta": {
+      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
+      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+    },
+    "hub": {
+      "kicker": "About us",
+      "title": [
+        "The things",
+        "we serve with."
+      ],
+      "intro": [
+        "Bowls shaped by hand, cups that feel right,",
+        "and the songs that fill the room."
+      ],
+      "links": [
+        {
+          "title": "PHO U Collection",
+          "note": "Handmade bowls & cups, made for our phở.",
+          "href": "#collection"
+        },
+        {
+          "title": "PHO U Playlist",
+          "note": "The songs playing in the room right now.",
+          "href": "#playlist"
+        }
+      ],
+      "scroll": "Scroll"
+    },
+    "made": {
+      "label": "PHO U Collection",
+      "part": "I · Made",
+      "title": "The Pho Bowl",
+      "names": "쌀국수 그릇 · Bát phở",
+      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "hint": "Scroll to open the bowl",
+      "tiers": [
+        {
+          "kicker": "01 · Top tier",
+          "title": "Sauces",
+          "text": "Chilli sauce and hoisin."
+        },
+        {
+          "kicker": "02 · Middle tier",
+          "title": "Herbs",
+          "text": "Bean sprouts, lime and coriander."
+        },
+        {
+          "kicker": "03 · The bowl",
+          "title": "Phở",
+          "text": "A deep well that keeps the broth hot."
+        },
+        {
+          "kicker": "The notch",
+          "title": "Room to breathe",
+          "text": "Lets the steam out so nothing turns soggy, and gives your fingers a place to hold."
+        }
+      ],
+      "photoAlt": "Two unglazed PHO U bowls, each closed from three stacked pieces",
+      "credits": [
+        {
+          "kicker": "Designed by",
+          "title": "Park Taejung",
+          "text": "Founder & Cook"
+        },
+        {
+          "kicker": "Made by",
+          "title": "Studio Name",
+          "text": "Ceramic studio · Seoul"
+        },
+        {
+          "kicker": "Mark",
+          "title": "“pho u”",
+          "text": "Stamped inside every bowl"
+        }
+      ],
+      "unique": "No two are alike."
+    },
+    "clay": {
+      "title": "To the table.",
+      "steps": [
+        {
+          "title": "Thrown",
+          "text": "Each tier is shaped on the wheel, one at a time.",
+          "alt": "Freshly thrown bowls resting on boards"
+        },
+        {
+          "title": "Dried",
+          "text": "Left to rest on boards until the clay is ready.",
+          "alt": "Bowls drying on stacked racks"
+        },
+        {
+          "title": "Fired",
+          "text": "Bisque-fired, then glazed and fired again.",
+          "alt": "Rows of bisque-fired bowls"
+        },
+        {
+          "title": "Stamped",
+          "text": "“pho u” is pressed into the base of every bowl.",
+          "alt": "The “pho u” stamp inside a bowl"
+        },
+        {
+          "title": "On the table",
+          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
+          "alt": ""
+        }
+      ],
+      "progress": [
+        "Clay",
+        "Table"
+      ],
+      "next": "Next · II · Chosen"
+    },
+    "chosen": {
+      "part": "II · Chosen",
+      "title": "Chosen for the dish.",
+      "intro": "One plate, one dish. In the order they reach your table.",
+      "pieces": [
+        {
+          "title": "Chopsticks & leaf rest",
+          "text": "A bronze leaf keeps a place for your chopsticks.",
+          "for": "Every table",
+          "alt": "Chopsticks, spoon and fork on a bronze leaf rest"
+        },
+        {
+          "title": "The glass cup",
+          "text": "Frosted glass, scattered white like grains of rice.",
+          "for": "Tea · Glass by Heriter",
+          "alt": "A speckled glass cup"
+        },
+        {
+          "title": "Sea-blue plate",
+          "text": "Fish sauce in a perfume bottle. Spray it, don’t pour it.",
+          "for": "Chả giò",
+          "alt": "Fried spring rolls on a sea-blue plate with a perfume bottle of fish sauce"
+        },
+        {
+          "title": "Ripple plate",
+          "text": "Rings in the glaze, like water after a drop.",
+          "for": "Rau muống",
+          "alt": "Stir-fried morning glory on a green ripple plate"
+        },
+        {
+          "title": "Pouring bowl",
+          "text": "Pour the sauce over the noodles, not the noodles into the sauce.",
+          "for": "Bún chả",
+          "alt": "A hand pouring dipping sauce from a small bowl over bún chả"
+        },
+        {
+          "title": "Sand plate",
+          "text": "Raw and grainy, like stone by the sea.",
+          "for": "Bò kho · Beef noodles",
+          "alt": "Beef noodles in a sandy ceramic bowl"
+        }
+      ],
+      "end": "Sit down at the table",
+      "menu": "See the menu"
+    },
+    "playlist": {
+      "kicker": "Playlist",
+      "title": [
+        "PHO U",
+        "Playlist."
+      ],
+      "intro": [
+        "From the first broth of the morning",
+        "to the last order at night."
+      ],
+      "label": "Spotify playlist",
+      "name": "PHO U · Seongsu",
+      "meta": "24 songs · 1 hr 32 min",
+      "play": "Play",
+      "pause": "Pause",
+      "open": "Open in Spotify",
+      "soon": "Link coming soon",
+      "note": "Previews play 30 seconds unless you’re signed in to Spotify."
+    },
+    "end": {
+      "collection": "See the collection",
+      "menu": "See the menu",
+      "home": "Back to home"
+    }
+  }
+}

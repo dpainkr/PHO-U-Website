@@ -1,0 +1,361 @@
+---
+/**
+ * Trang ABOUT US — "a little more of the things we serve with".
+ *  1. Mở đầu: hai lối vào (Collection · Playlist)
+ *  2. I · Made: chiếc bát phở 3 tầng. Cuộn để bát tách từng tầng (sốt · rau · phở) rồi ghép lại, hơi thoát qua vết khuyết
+ *  3. From clay to the table: 5 bước làm bát, trượt ngang khi cuộn
+ *  4. II · Chosen: 6 món đồ được chọn cho từng món ăn
+ *  5. PHO U Playlist
+ * Chữ: src/data/about.json (theo ngôn ngữ). Ảnh: src/assets/about/ (tên file ghi trong about.json → "photos").
+ * Hình vẽ chiếc bát: src/components/BowlArt.astro. Hiệu ứng: src/scripts/about.ts. Giao diện: src/styles/about.css.
+ */
+import { Picture, getImage } from "astro:assets";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import "../styles/menu.css";
+import "../styles/contact.css";
+import "../styles/about.css";
+import fontSerif from "@fontsource/tinos/files/tinos-latin-400-normal.woff2?url";
+import fontSans from "@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url";
+import fontSansBold from "@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url";
+import Menu from "../components/Menu.astro";
+import Glyph from "../components/Glyph.astro";
+import BowlArt from "../components/BowlArt.astro";
+import Alt from "../components/Alt.astro";
+import LangSwitch from "../components/LangSwitch.astro";
+import about from "../data/about.json";
+import site from "../data/site.json";
+import { LOCALE, href as to, type Lang } from "../lib/i18n";
+import { restaurantLd } from "../lib/restaurant";
+import studio from "../assets/contact/studio.jpg";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const a = about[lang];
+const P = about.photos;
+
+// Tất cả ảnh trong src/assets/about/ — đổi ảnh: thả file mới vào thư mục và ghi tên vào about.json → "photos"
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/about/*.jpg", { eager: true });
+const photo = (name: string) => {
+  const p = files[`../assets/about/${name}.jpg`];
+  if (!p) throw new Error(`Không tìm thấy ảnh src/assets/about/${name}.jpg (about.json)`);
+  return p.default;
+};
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const pl = about.playlist;
+const spotify = pl.url.trim();
+const embed = spotify.match(/open\.spotify\.com\/(playlist|album)\/([A-Za-z0-9]+)/);
+
+// Nền mờ cố định, đổi theo phần đang xem: mở đầu · bát · làm bát · đồ dùng · playlist
+const backdrops = await Promise.all(
+  [photo(P.hub), photo(P.made), photo(P.clay[0]), photo(P.chosen[2]), studio].map((src) => getImage({ src, width: 900, format: "webp", quality: 55 })),
+);
+const jsonLd = restaurantLd({ url: site.maps.naver });
+---
+
+<!doctype html>
+<html lang={lang} class="mpage-root">
+  <head>
+    <meta charset="utf-8" />
+    {[fontSerif, fontSans, fontSansBold].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{a.meta.title}</title>
+    <meta name="description" content={a.meta.description} />
+    <meta name="keywords" content="PHO U, 포유, 포유 성수, 성수 쌀국수, 쌀국수 그릇, 수제 도자기, 반쎄오, phở, pho, bát phở, PHO U playlist, Seongsu Vietnamese restaurant" />
+    <meta name="theme-color" content="#2b2723" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={a.meta.title} />
+    <meta property="og:description" content={a.meta.description} />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    <Alt />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23736738'/%3E%3Ctext x='32' y='42' font-family='Times New Roman,serif' font-size='30' text-anchor='middle' fill='%23fffbdd'%3EU%3C/text%3E%3C/svg%3E" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body class="mpage cpage apage">
+    <Menu />
+    <LangSwitch />
+
+    <!-- Thanh tiến độ mảnh phía trên: chương đang đọc -->
+    <div class="aprog" aria-hidden="true"><i></i></div>
+
+    <div class="mbg cbg abg" aria-hidden="true">
+      {backdrops.map((b, i) => <div class:list={["mbg__layer", { "is-on": i === 0 }]} style={`background-image:url("${b.src}")`} />)}
+      <div class="mbg__veil"></div>
+    </div>
+
+    <main class="astage">
+      <!-- ========== 1. Mở đầu ========== -->
+      <section class="ahub" data-bg="0" aria-labelledby="about-title">
+        <p class="mkick" data-rv>{a.hub.kicker}</p>
+        <div class="ahead">
+          <Glyph name="a-little-of" label="a little more of" class="ahead__script" />
+          <h1 class="ahead__title" id="about-title">{a.hub.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h1>
+        </div>
+        <p class="aintro" data-rv>{a.hub.intro.map((l) => <span>{l}</span>)}</p>
+
+        <nav class="aidx" aria-label={a.hub.kicker}>
+          {
+            a.hub.links.map((l, i) => (
+              <a class="aidx__row" href={l.href} data-rv>
+                <span class="aidx__n">{pad(i + 1)}</span>
+                <span class="aidx__t">{l.title}</span>
+                <svg class="aidx__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                <span class="aidx__note">{l.note}</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <figure class="ahub__photo" data-rv>
+          <div class="apic" data-zoom>
+            <Picture src={photo(P.hub)} alt="" widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading="eager" />
+          </div>
+          <figcaption class="ahub__cap">
+            <span>PHO U</span><span>Collection</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ========== 2. I · Made: chiếc bát ========== -->
+      <section class="amade" id="collection" data-bg="1" aria-labelledby="made-title">
+        <header class="achap" data-rv>
+          <span>{a.made.label}</span><span>{a.made.part}</span>
+        </header>
+        <div class="ahead ahead--sm">
+          <Glyph name="one-made" label="one was made," class="ahead__script" />
+          <h2 class="ahead__title" id="made-title"><span class="mline"><span>{a.made.title}</span></span></h2>
+        </div>
+        <p class="anames" data-rv>{a.made.names}</p>
+        <p class="aintro aintro--body" data-rv>{a.made.intro}</p>
+      </section>
+
+      <!-- Bát tách tầng khi cuộn (JS bật .is-live). Không JS: bát đã tách sẵn, chữ xếp thành danh sách -->
+      <section class="anat" data-bg="1" aria-label={a.made.title}>
+        <div class="anat__stick">
+          <div class="anat__art">
+            <BowlArt id="b1" label={a.made.title} />
+            <ol class="anat__dots" aria-hidden="true">{a.made.tiers.map(() => <li />)}</ol>
+          </div>
+          <ol class="anat__list">
+            {
+              a.made.tiers.map((t, i) => (
+                <li class="anat__item" data-step={i}>
+                  <p class="mkick">{t.kicker}</p>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="anat__hint" aria-hidden="true">
+            <span>{a.made.hint}</span>
+            <svg viewBox="0 0 24 24"><path d="M12 5v13M7 13l5 5 5-5" /></svg>
+          </p>
+        </div>
+      </section>
+
+      <section class="aproof" data-bg="1">
+        <figure class="aproof__photo" data-rv>
+          <div class="apic" data-par>
+            <Picture src={photo(P.made)} alt={a.made.photoAlt} widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} />
+          </div>
+        </figure>
+        <dl class="acred">
+          {
+            a.made.credits.map((c) => (
+              <div data-rv>
+                <dt class="mkick">{c.kicker}</dt>
+                <dd>
+                  <strong>{c.title}</strong>
+                  <span>{c.text}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="aunique" data-rv>{a.made.unique}</p>
+      </section>
+
+      <!-- ========== 3. From clay to the table ========== -->
+      <section class="aclay" data-bg="2" aria-labelledby="clay-title">
+        <div class="aclay__stick">
+          <div class="aclay__head">
+            <header class="achap" data-rv>
+              <span>{a.made.label}</span><span>{a.made.part}</span>
+            </header>
+            <div class="ahead ahead--sm">
+              <Glyph name="from-clay" label="from clay" class="ahead__script" />
+              <h2 class="ahead__title" id="clay-title"><span class="mline"><span>{a.clay.title}</span></span></h2>
+            </div>
+          </div>
+
+          <div class="aclay__view">
+            <ol class="aclay__track">
+              {
+                a.clay.steps.map((s, i) => (
+                  <li class:list={["astep", { "astep--end": i === a.clay.steps.length - 1 }]}>
+                    <div class="astep__pic">
+                      {P.clay[i] ? (
+                        <Picture src={photo(P.clay[i])} alt={s.alt} widths={[400, 700]} sizes="(max-width: 520px) 78vw, 400px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={78} />
+                      ) : (
+                        <BowlArt id="b2" />
+                      )}
+                    </div>
+                    <p class="astep__n">{pad(i + 1)}</p>
+                    <h3 class="astep__t">{s.title}</h3>
+                    <p class="astep__d">{s.text}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="aclay__bar" aria-hidden="true">
+            <span>{a.clay.progress[0]}</span>
+            <i><b></b></i>
+            <span>{a.clay.progress[1]}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 4. II · Chosen ========== -->
+      <section class="achosen" data-bg="3" aria-labelledby="chosen-title">
+        <header class="achap" data-rv>
+          <span>{a.made.label}</span><span>{a.chosen.part}</span>
+        </header>
+        <div class="ahead ahead--sm">
+          <Glyph name="rest-were" label="the rest were" class="ahead__script" />
+          <h2 class="ahead__title" id="chosen-title"><span class="mline"><span>{a.chosen.title}</span></span></h2>
+        </div>
+        <p class="aintro aintro--body" data-rv>{a.chosen.intro}</p>
+
+        <ol class="apieces">
+          {
+            a.chosen.pieces.map((p, i) => (
+              <li class:list={["apiece", i % 2 ? "apiece--r" : "apiece--l"]}>
+                <div class="apiece__pic apic" data-wipe data-par>
+                  <Picture src={photo(P.chosen[i])} alt={p.alt} widths={[480, 828]} sizes="(max-width: 520px) 88vw, 460px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} />
+                </div>
+                <div class="apiece__txt" data-rv>
+                  <span class="apiece__n">{pad(i + 1)}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <p class="apiece__for">
+                    <i aria-hidden="true"></i>
+                    {p.for}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <a class="atable" href={to(lang, "menu/")} data-rv>
+          <span class="atable__t">{a.chosen.end}</span>
+          <span class="atable__go">
+            {a.chosen.menu}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
+      </section>
+
+      <!-- ========== 5. Playlist ========== -->
+      <section class="aplay" id="playlist" data-bg="4" aria-labelledby="play-title">
+        <p class="mkick" data-rv>{a.playlist.kicker}</p>
+        <div class="ahead">
+          <Glyph name="now-playing" label="now playing" class="ahead__script" />
+          <h2 class="ahead__title ahead__title--xl" id="play-title">{a.playlist.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h2>
+        </div>
+        <p class="aintro" data-rv>{a.playlist.intro.map((l) => <span>{l}</span>)}</p>
+
+        <hr class="crule" />
+
+        <div class="aplayer" data-rv data-playing="false">
+          <div class="aplayer__top">
+            <div class="avinyl">
+              <div class="avinyl__disc" aria-hidden="true">
+                <span class="avinyl__label">PHO <u>U</u></span>
+              </div>
+              <div class="avinyl__sleeve" aria-hidden="true">
+                <span>PHO <u>U</u></span>
+                <small>Seongsu</small>
+              </div>
+            </div>
+            <div class="aplayer__info">
+              <p class="mkick">{a.playlist.label}</p>
+              <p class="aplayer__name">{a.playlist.name}</p>
+              <p class="aplayer__meta">{a.playlist.meta}</p>
+            </div>
+            <button class="aplayer__btn" type="button" aria-pressed="false" data-play={a.playlist.play} data-pause={a.playlist.pause} aria-label={a.playlist.play}>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+            </button>
+          </div>
+
+          <ol class="atracks">
+            {
+              pl.tracks.map(([t, by, time], i) => (
+                <li class="atrack">
+                  <span class="atrack__n">
+                    <span>{pad(i + 1)}</span>
+                    <span class="aeq" aria-hidden="true"><i /><i /><i /></span>
+                  </span>
+                  <span class="atrack__t">
+                    {t} <span>{by}</span>
+                  </span>
+                  <span class="atrack__time">{time}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          {
+            embed && (
+              <iframe
+                class="aplayer__embed"
+                title={a.playlist.name}
+                src={`https://open.spotify.com/embed/${embed[1]}/${embed[2]}?utm_source=generator&theme=0`}
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              />
+            )
+          }
+        </div>
+
+        <div class="aplay__cta" data-rv>
+          {
+            spotify ? (
+              <a class="cbtn cbtn--main" href={spotify} target="_blank" rel="noopener">
+                {a.playlist.open} ↗
+              </a>
+            ) : (
+              <span class="cbtn cbtn--main is-off" aria-disabled="true">
+                {a.playlist.open} <small>· {a.playlist.soon}</small>
+              </span>
+            )
+          }
+          <p class="aplay__note">{a.playlist.note}</p>
+        </div>
+
+        <footer class="cend">
+          <Glyph name="see-you" label="see you soon" class="cend__script" />
+          <nav class="cend__links" aria-label="Links" data-rv>
+            <a href="#collection">{a.end.collection}</a>
+            <span aria-hidden="true">·</span>
+            <a href={to(lang, "menu/")}>{a.end.menu}</a>
+            <span aria-hidden="true">·</span>
+            <a href={to(lang)}>{a.end.home}</a>
+          </nav>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      import "../scripts/about.ts";
+    </script>
+  </body>
+</html>
