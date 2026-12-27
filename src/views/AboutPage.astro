@@ -1,15 +1,13 @@
 ---
 /**
- * Trang ABOUT US — "a little more of the things we serve with".
- *  1. Mở đầu: hai lối vào (Collection · Playlist)
- *  2. I · Made: chiếc bát phở 3 tầng. Cuộn để bát tách từng tầng (sốt · rau · phở) rồi ghép lại, hơi thoát qua vết khuyết
- *  3. From clay to the table: 5 bước làm bát, trượt ngang khi cuộn
- *  4. II · Chosen: 6 món đồ được chọn cho từng món ăn
- *  5. PHO U Playlist
+ * Trang ABOUT US — "PHO U Journal · Issue 01": dàn trang như một tạp chí nghệ thuật.
+ * Trang giấy (nền kem, chữ nâu) xen kẽ trang tối (ảnh):
+ *   01 Bìa · 02 Mục lục · 03 From Clay to Table · 04 Hands · 05 Time · 06 Fire
+ *   07 Chiếc bát (cuộn để tách 3 tầng) · 08 Portraits · 09 Objects · 10 Playlist
  * Chữ: src/data/about.json (theo ngôn ngữ). Ảnh: src/assets/about/ (tên file ghi trong about.json → "photos").
  * Hình vẽ chiếc bát: src/components/BowlArt.astro. Hiệu ứng: src/scripts/about.ts. Giao diện: src/styles/about.css.
  */
-import { Picture, getImage } from "astro:assets";
+import { Picture } from "astro:assets";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/menu.css";
@@ -21,13 +19,13 @@ import fontSansBold from "@fontsource/inter-tight/files/inter-tight-latin-700-no
 import Menu from "../components/Menu.astro";
 import Glyph from "../components/Glyph.astro";
 import BowlArt from "../components/BowlArt.astro";
+import Folio from "../components/Folio.astro";
 import Alt from "../components/Alt.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import about from "../data/about.json";
 import site from "../data/site.json";
 import { LOCALE, href as to, type Lang } from "../lib/i18n";
 import { restaurantLd } from "../lib/restaurant";
-import studio from "../assets/contact/studio.jpg";
 
 interface Props {
   lang: Lang;
@@ -35,6 +33,9 @@ interface Props {
 const { lang } = Astro.props;
 const a = about[lang];
 const P = about.photos;
+const J = a.journal;
+// Chữ tiếng Hàn dùng font chữ Hàn, không giãn chữ âm
+const ko = lang === "ko" ? "is-ko" : "";
 
 // Tất cả ảnh trong src/assets/about/ — đổi ảnh: thả file mới vào thư mục và ghi tên vào about.json → "photos"
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/about/*.jpg", { eager: true });
@@ -43,16 +44,18 @@ const photo = (name: string) => {
   if (!p) throw new Error(`Không tìm thấy ảnh src/assets/about/${name}.jpg (about.json)`);
   return p.default;
 };
+const ratio = (name: string, lo = 0.72, hi = 1.6) => {
+  const im = photo(name);
+  return Math.min(hi, Math.max(lo, im.width / im.height)).toFixed(3);
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const pl = about.playlist;
 const spotify = pl.url.trim();
 const embed = spotify.match(/open\.spotify\.com\/(playlist|album)\/([A-Za-z0-9]+)/);
-
-// Nền mờ cố định, đổi theo phần đang xem: mở đầu · bát · làm bát · đồ dùng · playlist
-const backdrops = await Promise.all(
-  [photo(P.hub), photo(P.made), photo(P.clay[0]), photo(P.chosen[2]), studio].map((src) => getImage({ src, width: 900, format: "webp", quality: 55 })),
-);
+const fmt = ["avif", "webp"] as const;
+const credits = a.portraits.credits.filter(([, v]) => v);
+let fig = 0;
 const jsonLd = restaurantLd({ url: site.maps.naver });
 ---
 
@@ -64,9 +67,9 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{a.meta.title}</title>
     <meta name="description" content={a.meta.description} />
-    <meta name="keywords" content="PHO U, 포유, 포유 성수, 성수 쌀국수, 쌀국수 그릇, 수제 도자기, 반쎄오, phở, pho, bát phở, PHO U playlist, Seongsu Vietnamese restaurant" />
-    <meta name="theme-color" content="#2b2723" />
-    <meta property="og:type" content="website" />
+    <meta name="keywords" content="PHO U, 포유, 포유 성수, 성수 쌀국수, 쌀국수 그릇, 삼단 도자기, 수제 도자기, TERRE, phở, pho, bát phở, bát gốm, PHO U playlist, Seongsu Vietnamese restaurant" />
+    <meta name="theme-color" content="#1c1814" />
+    <meta property="og:type" content="article" />
     <meta property="og:title" content={a.meta.title} />
     <meta property="og:description" content={a.meta.description} />
     <meta property="og:locale" content={LOCALE[lang]} />
@@ -75,93 +78,194 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
-  <body class="mpage cpage apage">
+  <body class="mpage cpage apage" id="top">
     <Menu />
     <LangSwitch />
 
-    <!-- Thanh tiến độ mảnh phía trên: chương đang đọc -->
+    <!-- Thanh tiến độ đọc + lớp vân hạt như ảnh in -->
     <div class="aprog" aria-hidden="true"><i></i></div>
+    <div class="jgrain" aria-hidden="true"></div>
 
-    <div class="mbg cbg abg" aria-hidden="true">
-      {backdrops.map((b, i) => <div class:list={["mbg__layer", { "is-on": i === 0 }]} style={`background-image:url("${b.src}")`} />)}
-      <div class="mbg__veil"></div>
-    </div>
-
-    <main class="astage">
-      <!-- ========== 1. Mở đầu ========== -->
-      <section class="ahub" data-bg="0" aria-labelledby="about-title">
-        <p class="mkick" data-rv>{a.hub.kicker}</p>
-        <div class="ahead">
-          <Glyph name="a-little-of" label="a little more of" class="ahead__script" />
-          <h1 class="ahead__title" id="about-title">{a.hub.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h1>
+    <main class="jbook">
+      <!-- ========== 01 · Bìa ========== -->
+      <section class="jp jp--dark jcover" aria-labelledby="cover-title">
+        <div class="jcover__pic" aria-hidden="false">
+          <Picture src={photo(P.cover)} alt={a.cover.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={82} loading="eager" fetchpriority="high" />
         </div>
-        <p class="aintro" data-rv>{a.hub.intro.map((l) => <span>{l}</span>)}</p>
-
-        <nav class="aidx" aria-label={a.hub.kicker}>
-          {
-            a.hub.links.map((l, i) => (
-              <a class="aidx__row" href={l.href} data-rv>
-                <span class="aidx__n">{pad(i + 1)}</span>
-                <span class="aidx__t">{l.title}</span>
-                <svg class="aidx__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-                <span class="aidx__note">{l.note}</span>
-              </a>
-            ))
-          }
-        </nav>
-
-        <figure class="ahub__photo" data-rv>
-          <div class="apic" data-zoom>
-            <Picture src={photo(P.hub)} alt="" widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} loading="eager" />
-          </div>
-          <figcaption class="ahub__cap">
-            <span>PHO U</span><span>Collection</span>
-          </figcaption>
-        </figure>
+        <div class="jcover__mast">
+          <p class="jcover__name"><span>PHO</span> <span>U</span></p>
+          <p class="jcover__row"><span>Journal</span><span>{J.issueLong}</span><span>Seongsu</span></p>
+        </div>
+        <p class="jcover__vert" lang="ko" aria-hidden="true">흙에서 식탁까지</p>
+        <div class="jcover__lines">
+          <p class="mkick">{a.cover.kicker}</p>
+          <h1 class="jcover__title" id="cover-title">{a.cover.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h1>
+          <ul>{a.cover.lines.map((l) => <li>{l}</li>)}</ul>
+        </div>
+        <a class="jcover__open" href="#contents">
+          <span>{a.cover.scroll}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M7 13l5 5 5-5" /></svg>
+        </a>
       </section>
 
-      <!-- ========== 2. I · Made: chiếc bát ========== -->
-      <section class="amade" id="collection" data-bg="1" aria-labelledby="made-title">
-        <header class="achap" data-rv>
-          <span>{a.made.label}</span><span>{a.made.part}</span>
-        </header>
+      <!-- ========== 02 · Mục lục ========== -->
+      <section class="jp jp--paper jcont" id="contents" aria-labelledby="contents-title">
+        <Folio name={J.name} issue={J.issue} page={2} label={a.contents.label} />
+        <div class="ahead">
+          <Glyph name="a-little-of" label="a little more of" class="ahead__script" />
+          <h2 class="ahead__title" id="contents-title">{a.contents.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h2>
+        </div>
+        <p class="aintro" data-rv>{a.contents.intro.map((l) => <span>{l}</span>)}</p>
+
+        <nav class="jtoc" aria-label={a.contents.label}>
+          <p class="mkick" data-rv>{a.contents.label}</p>
+          <ol>
+            {
+              a.contents.items.map((it) => (
+                <li data-rv>
+                  <a href={it.href}>
+                    <span class="jtoc__p">{it.page}</span>
+                    <span class="jtoc__t">
+                      <span class:list={[{ [ko]: it.href === "#feature" }]}>{it.title}</span>
+                      <small>{it.note}</small>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <dl class="jimprint" data-rv>
+          {
+            a.contents.imprint.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <!-- ========== 03 · From Clay to Table ========== -->
+      <section class="jp jp--dark jfeat" id="feature" aria-labelledby="feature-title">
+        <div class="jfeat__pic apic" data-par>
+          <Picture src={photo(P.feature)} alt={a.feature.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+        </div>
+        <div class="jfeat__head">
+          <Folio name={J.name} issue={J.issue} page={3} />
+          <p class:list={["mkick", ko]} data-rv>{a.feature.kicker}</p>
+          <h2 class:list={["jfeat__title", ko]} id="feature-title"><span class="mline"><span>{a.feature.title}</span></span></h2>
+        </div>
+        <div class="jfeat__body">
+          <p class:list={["jfeat__stand", ko]} data-rv>{a.feature.standfirst}</p>
+          <ol class="jelems">
+            {
+              a.feature.elements.map((w, i) => (
+                <li data-rv>
+                  <a href={`#${a.chapters[i].id}`}>
+                    <span class="jelems__r">{a.chapters[i].roman}</span>
+                    <span class:list={["jelems__w", ko]}>{w}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== 04–06 · Hands · Time · Fire ========== -->
+      {
+        a.chapters.map((c, ci) => {
+          const pics = P.chapters[c.id as keyof typeof P.chapters];
+          return (
+            <section class:list={["jp", ci % 2 ? "jp--dark" : "jp--paper", "jchap", `jchap--${c.id}`]} id={c.id} aria-labelledby={`${c.id}-title`}>
+              <Folio name={J.name} issue={J.issue} page={4 + ci} label={a.feature.title} />
+              <header class="jchap__head">
+                <span class="jchap__roman" data-rv>
+                  {c.roman}
+                </span>
+                <h2 class="jchap__word" id={`${c.id}-title`}>
+                  <span class="mline">
+                    <span>{c.word}</span>
+                  </span>
+                </h2>
+                {c.sub && (
+                  <p class:list={["jchap__sub", ko]} data-rv>
+                    {c.sub}
+                  </p>
+                )}
+              </header>
+              <p class:list={["jchap__lead", ko]} data-rv>
+                {c.lead}
+              </p>
+
+              <figure class="jfig jfig--a">
+                <div class="apic" data-wipe data-par style={`aspect-ratio:${ratio(pics[0], 0.78, 1.5)}`}>
+                  <Picture src={photo(pics[0])} alt={c.alts[0]} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+                </div>
+                <figcaption data-rv>
+                  <b>Fig. {pad(++fig)}</b> {c.figs[0]}
+                </figcaption>
+              </figure>
+
+              <div class="jfig-row">
+                {[1, 2].map((k) => (
+                  <figure class:list={["jfig", k === 1 ? "jfig--b" : "jfig--c"]}>
+                    <div class="apic" data-wipe>
+                      <Picture src={photo(pics[k])} alt={c.alts[k]} widths={[360, 640]} sizes="(max-width: 520px) 50vw, 260px" formats={fmt} fallbackFormat="jpg" quality={80} />
+                    </div>
+                    <figcaption data-rv>
+                      <b>Fig. {pad(++fig)}</b> {c.figs[k]}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          );
+        })
+      }
+
+      <!-- ========== 07 · Chiếc bát ========== -->
+      <section class="jp jp--dark jbowl" id="bowl" aria-labelledby="made-title">
+        <Folio name={J.name} issue={J.issue} page={7} label={a.made.label} />
         <div class="ahead ahead--sm">
           <Glyph name="one-made" label="one was made," class="ahead__script" />
           <h2 class="ahead__title" id="made-title"><span class="mline"><span>{a.made.title}</span></span></h2>
         </div>
         <p class="anames" data-rv>{a.made.names}</p>
-        <p class="aintro aintro--body" data-rv>{a.made.intro}</p>
-      </section>
+        <p class:list={["aintro aintro--body", ko]} data-rv>{a.made.intro}</p>
 
-      <!-- Bát tách tầng khi cuộn (JS bật .is-live). Không JS: bát đã tách sẵn, chữ xếp thành danh sách -->
-      <section class="anat" data-bg="1" aria-label={a.made.title}>
-        <div class="anat__stick">
-          <div class="anat__art">
-            <BowlArt id="b1" label={a.made.title} />
-            <ol class="anat__dots" aria-hidden="true">{a.made.tiers.map(() => <li />)}</ol>
+        <!-- Bát tách tầng khi cuộn (JS bật .is-live). Không JS: bát đã tách sẵn, chữ xếp thành danh sách -->
+        <div class="anat">
+          <div class="anat__stick">
+            <div class="anat__art">
+              <BowlArt id="b1" label={a.made.title} />
+              <ol class="anat__dots" aria-hidden="true">{a.made.tiers.map(() => <li />)}</ol>
+            </div>
+            <ol class="anat__list">
+              {
+                a.made.tiers.map((t, i) => (
+                  <li class="anat__item" data-step={i}>
+                    <p class="mkick">{t.kicker}</p>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="anat__hint" aria-hidden="true">
+              <span>{a.made.hint}</span>
+              <svg viewBox="0 0 24 24"><path d="M12 5v13M7 13l5 5 5-5" /></svg>
+            </p>
           </div>
-          <ol class="anat__list">
-            {
-              a.made.tiers.map((t, i) => (
-                <li class="anat__item" data-step={i}>
-                  <p class="mkick">{t.kicker}</p>
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="anat__hint" aria-hidden="true">
-            <span>{a.made.hint}</span>
-            <svg viewBox="0 0 24 24"><path d="M12 5v13M7 13l5 5 5-5" /></svg>
-          </p>
         </div>
-      </section>
 
-      <section class="aproof" data-bg="1">
-        <figure class="aproof__photo" data-rv>
+        <figure class="jfig jproof">
           <div class="apic" data-par>
-            <Picture src={photo(P.made)} alt={a.made.photoAlt} widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} />
+            <Picture src={photo(P.made)} alt={a.made.photoAlt} widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
           </div>
         </figure>
         <dl class="acred">
@@ -180,53 +284,38 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         <p class="aunique" data-rv>{a.made.unique}</p>
       </section>
 
-      <!-- ========== 3. From clay to the table ========== -->
-      <section class="aclay" data-bg="2" aria-labelledby="clay-title">
-        <div class="aclay__stick">
-          <div class="aclay__head">
-            <header class="achap" data-rv>
-              <span>{a.made.label}</span><span>{a.made.part}</span>
-            </header>
-            <div class="ahead ahead--sm">
-              <Glyph name="from-clay" label="from clay" class="ahead__script" />
-              <h2 class="ahead__title" id="clay-title"><span class="mline"><span>{a.clay.title}</span></span></h2>
-            </div>
-          </div>
+      <!-- ========== 08 · Portraits ========== -->
+      <section class="jp jp--paper jport" id="portraits" aria-labelledby="port-title">
+        <Folio name={J.name} issue={J.issue} page={8} label={a.portraits.label} />
+        <p class="mkick" data-rv>{a.portraits.label}</p>
+        <h2 class="jport__title" id="port-title"><span class="mline"><span>{a.portraits.title}</span></span></h2>
+        <p class="jport__stand" data-rv>{a.portraits.standfirst}</p>
 
-          <div class="aclay__view">
-            <ol class="aclay__track">
-              {
-                a.clay.steps.map((s, i) => (
-                  <li class:list={["astep", { "astep--end": i === a.clay.steps.length - 1 }]}>
-                    <div class="astep__pic">
-                      {P.clay[i] ? (
-                        <Picture src={photo(P.clay[i])} alt={s.alt} widths={[400, 700]} sizes="(max-width: 520px) 78vw, 400px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={78} />
-                      ) : (
-                        <BowlArt id="b2" />
-                      )}
-                    </div>
-                    <p class="astep__n">{pad(i + 1)}</p>
-                    <h3 class="astep__t">{s.title}</h3>
-                    <p class="astep__d">{s.text}</p>
-                  </li>
-                ))
-              }
-            </ol>
-          </div>
+        {
+          P.portraits.map((name, i) => (
+            <figure class:list={["jfig", "jport__fig", `jport__fig--${i + 1}`]}>
+              <div class="apic" data-wipe data-par style={`aspect-ratio:${ratio(name, 0.66, 1.6)}`}>
+                <Picture src={photo(name)} alt={a.portraits.alts[i]} widths={[520, 828, 1200]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={82} />
+              </div>
+            </figure>
+          ))
+        }
 
-          <div class="aclay__bar" aria-hidden="true">
-            <span>{a.clay.progress[0]}</span>
-            <i><b></b></i>
-            <span>{a.clay.progress[1]}</span>
-          </div>
-        </div>
+        <dl class="jimprint jimprint--credits" data-rv>
+          {
+            credits.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </section>
 
-      <!-- ========== 4. II · Chosen ========== -->
-      <section class="achosen" data-bg="3" aria-labelledby="chosen-title">
-        <header class="achap" data-rv>
-          <span>{a.made.label}</span><span>{a.chosen.part}</span>
-        </header>
+      <!-- ========== 09 · Objects ========== -->
+      <section class="jp jp--dark achosen" id="objects" aria-labelledby="chosen-title">
+        <Folio name={J.name} issue={J.issue} page={9} label={a.chosen.label} />
         <div class="ahead ahead--sm">
           <Glyph name="rest-were" label="the rest were" class="ahead__script" />
           <h2 class="ahead__title" id="chosen-title"><span class="mline"><span>{a.chosen.title}</span></span></h2>
@@ -238,14 +327,14 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
             a.chosen.pieces.map((p, i) => (
               <li class:list={["apiece", i % 2 ? "apiece--r" : "apiece--l"]}>
                 <div class="apiece__pic apic" data-wipe data-par>
-                  <Picture src={photo(P.chosen[i])} alt={p.alt} widths={[480, 828]} sizes="(max-width: 520px) 88vw, 460px" formats={["avif", "webp"]} fallbackFormat="jpg" quality={80} />
+                  <Picture src={photo(P.chosen[i])} alt={p.alt} widths={[480, 828]} sizes="(max-width: 520px) 88vw, 460px" formats={fmt} fallbackFormat="jpg" quality={80} />
                 </div>
                 <div class="apiece__txt" data-rv>
                   <span class="apiece__n">{pad(i + 1)}</span>
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                   <p class="apiece__for">
-                    <i aria-hidden="true"></i>
+                    <i aria-hidden="true" />
                     {p.for}
                   </p>
                 </div>
@@ -263,9 +352,9 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         </a>
       </section>
 
-      <!-- ========== 5. Playlist ========== -->
-      <section class="aplay" id="playlist" data-bg="4" aria-labelledby="play-title">
-        <p class="mkick" data-rv>{a.playlist.kicker}</p>
+      <!-- ========== 10 · Playlist ========== -->
+      <section class="jp jp--paper aplay" id="playlist" aria-labelledby="play-title">
+        <Folio name={J.name} issue={J.issue} page={10} label={a.playlist.kicker} />
         <div class="ahead">
           <Glyph name="now-playing" label="now playing" class="ahead__script" />
           <h2 class="ahead__title ahead__title--xl" id="play-title">{a.playlist.title.map((l) => <span class="mline"><span>{l}</span></span>)}</h2>
@@ -302,7 +391,11 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
                 <li class="atrack">
                   <span class="atrack__n">
                     <span>{pad(i + 1)}</span>
-                    <span class="aeq" aria-hidden="true"><i /><i /><i /></span>
+                    <span class="aeq" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
                   </span>
                   <span class="atrack__t">
                     {t} <span>{by}</span>
@@ -344,12 +437,13 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         <footer class="cend">
           <Glyph name="see-you" label="see you soon" class="cend__script" />
           <nav class="cend__links" aria-label="Links" data-rv>
-            <a href="#collection">{a.end.collection}</a>
+            <a href="#top">{a.end.top}</a>
             <span aria-hidden="true">·</span>
             <a href={to(lang, "menu/")}>{a.end.menu}</a>
             <span aria-hidden="true">·</span>
             <a href={to(lang)}>{a.end.home}</a>
           </nav>
+          <p class="jcolophon">{J.name} · {J.issueLong} · PHO U Seongsu</p>
         </footer>
       </section>
     </main>

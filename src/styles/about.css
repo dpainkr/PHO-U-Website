@@ -1,39 +1,36 @@
 /* =========================================================
-   Trang ABOUT US — dùng chung nền mờ (.mbg), chữ nhỏ (.mkick), dòng chữ trồi (.mline) với MENU,
-   nút (.cbtn), đường kẻ (.crule) và cuối trang (.cend) với CONTACT.
+   Trang ABOUT US — "PHO U Journal": dàn trang tạp chí, trang giấy (.jp--paper) xen trang tối (.jp--dark).
+   Dùng chung chữ nhỏ (.mkick), dòng chữ trồi (.mline) với MENU; nút (.cbtn), đường kẻ (.crule), cuối trang (.cend) với CONTACT.
    1 "điểm" (--u) = 1/390 cột nội dung, giống bản mock điện thoại.
-   Hai cảnh cuộn đặc biệt chỉ bật khi có JS (lớp .is-live do about.ts thêm):
-     .anat  — bát tách tầng, chữ đổi theo tầng
-     .aclay — 5 bước làm bát trượt ngang
+   Cảnh cuộn đặc biệt chỉ bật khi có JS: .anat.is-live — bát tách tầng, chữ đổi theo tầng.
    ========================================================= */
 
 .apage {
   --pad: calc(32 * var(--u));
   --card: rgba(43, 38, 32, 0.78);
   --stroke: rgba(255, 251, 221, 0.18);
+  /* giấy và mực của trang giấy */
+  --paper: #ece3cd;
+  --ink: #2a231c;
+  --ink-dim: #6e6251;
+  background: #1c1814;
 }
 
-.astage {
+.jbook {
   position: relative;
   z-index: 1;
   width: var(--col);
   margin: 0 auto;
-  padding: 0 var(--pad);
   overflow-x: clip;
 }
-.astage a {
+.jbook a {
   color: inherit;
   text-decoration: none;
 }
-.astage a:focus-visible,
-.astage button:focus-visible {
-  outline: 1px solid var(--cream);
+.jbook a:focus-visible,
+.jbook button:focus-visible {
+  outline: 1px solid currentColor;
   outline-offset: 3px;
-}
-
-/* Nền: ảnh rõ hơn trang MENU, đậm dần xuống dưới */
-.abg .mbg__layer {
-  filter: blur(4px) saturate(1.05);
 }
 
 /* Thanh tiến độ trên cùng */
@@ -151,107 +148,7 @@
   will-change: transform;
 }
 
-/* ---------- 1. Mở đầu ---------- */
-
-.ahub {
-  padding-top: calc(108 * var(--u));
-}
-
-.aidx {
-  margin-top: calc(34 * var(--u));
-  border-bottom: 1px solid var(--stroke);
-}
-.aidx__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: calc(30 * var(--u)) 1fr auto;
-  align-items: baseline;
-  row-gap: calc(6 * var(--u));
-  padding: calc(18 * var(--u)) 0 calc(17 * var(--u));
-  border-top: 1px solid var(--stroke);
-  -webkit-tap-highlight-color: transparent;
-}
-/* gạch sáng chạy dọc dòng khi chạm / rê chuột */
-.aidx__row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -1px;
-  height: 1px;
-  width: 100%;
-  background: var(--cream);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.aidx__n {
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: calc(10 * var(--u));
-  letter-spacing: 0.1em;
-  color: var(--dim);
-}
-.aidx__t {
-  font-family: var(--f-serif);
-  font-size: calc(27 * var(--u));
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.aidx__arrow {
-  width: calc(20 * var(--u));
-  height: calc(20 * var(--u));
-  align-self: center;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.aidx__note {
-  grid-column: 2 / -1;
-  font-size: calc(12 * var(--u));
-  color: var(--dim);
-}
-@media (hover: hover) {
-  .aidx__row:hover::before {
-    transform: scaleX(1);
-  }
-  .aidx__row:hover .aidx__arrow {
-    transform: translateX(5px);
-  }
-}
-.aidx__row:active::before {
-  transform: scaleX(1);
-}
-
-.ahub__photo {
-  position: relative;
-  margin: calc(36 * var(--u)) 0 0;
-}
-.ahub__photo .apic {
-  aspect-ratio: 4 / 5;
-}
-.ahub__cap {
-  position: absolute;
-  left: calc(16 * var(--u));
-  right: calc(16 * var(--u));
-  bottom: calc(14 * var(--u));
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: calc(9.5 * var(--u));
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
-}
-
-/* ---------- 2. I · Made ---------- */
-
-.amade {
-  padding-top: calc(110 * var(--u));
-}
+/* ---------- 07 · Chiếc bát ---------- */
 
 /* Hình chiếc bát */
 .bowl {
@@ -312,8 +209,7 @@
 }
 /* hơi bốc lên (bật bằng lớp trên thẻ cha) */
 .is-steam .bowl__steam:not(.bowl__steam--top) path,
-.is-steam-top .bowl__steam--top path,
-.astep--end .bowl__steam path {
+.is-steam-top .bowl__steam--top path {
   animation: steam 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 .bowl__steam path:nth-child(2) {
@@ -335,8 +231,7 @@
 
 /* Bát tách tầng — không JS: tách sẵn, chữ là danh sách */
 .anat {
-  margin: calc(28 * var(--u)) calc(-1 * var(--pad)) 0;
-  padding: 0 var(--pad);
+  margin: calc(28 * var(--u)) 0 0;
 }
 .anat__art {
   position: relative;
@@ -484,13 +379,10 @@
 }
 
 /* Ảnh bát thật + người làm */
-.aproof {
-  padding-top: calc(36 * var(--u));
+.jproof {
+  margin: calc(36 * var(--u)) 0 0;
 }
-.aproof__photo {
-  margin: 0;
-}
-.aproof__photo .apic {
+.jproof .apic {
   aspect-ratio: 4 / 5;
 }
 .acred {
@@ -530,151 +422,8 @@
   letter-spacing: -0.03em;
 }
 
-/* ---------- 3. From clay to the table ---------- */
+/* ---------- 09 · Objects ---------- */
 
-.aclay {
-  margin: calc(96 * var(--u)) calc(-1 * var(--pad)) 0;
-}
-.aclay__head {
-  padding: 0 var(--pad);
-}
-.aclay__view {
-  margin-top: calc(28 * var(--u));
-  /* mép trái / phải mờ dần thay vì cắt ngang ảnh */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(var(--pad) * 0.6), #000 calc(100% - var(--pad) * 0.6), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 calc(var(--pad) * 0.6), #000 calc(100% - var(--pad) * 0.6), transparent);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.aclay__view::-webkit-scrollbar {
-  display: none;
-}
-.aclay__track {
-  display: flex;
-  gap: calc(16 * var(--u));
-  width: max-content;
-  margin: 0;
-  padding: 0 var(--pad);
-  list-style: none;
-}
-.astep {
-  width: calc(272 * var(--u));
-  scroll-snap-align: start;
-  scroll-margin-left: var(--pad);
-}
-.astep__pic {
-  position: relative;
-  height: min(calc(330 * var(--u)), 44svh);
-  overflow: hidden;
-  border-radius: calc(12 * var(--u));
-  background: #2b2620;
-}
-.astep__pic picture,
-.astep__pic img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.astep--end .astep__pic {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--stroke);
-  background: radial-gradient(80% 60% at 50% 60%, rgba(255, 251, 221, 0.08), transparent 70%), var(--card);
-}
-.astep--end .bowl {
-  width: 62%;
-  height: auto;
-  margin-top: 10%;
-}
-.astep__n {
-  margin: calc(14 * var(--u)) 0 0;
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: calc(10 * var(--u));
-  letter-spacing: 0.16em;
-  color: var(--dim);
-}
-.astep__t {
-  margin: calc(4 * var(--u)) 0 0;
-  font-family: var(--f-serif);
-  font-weight: 400;
-  font-size: calc(26 * var(--u));
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.astep__d {
-  margin: calc(8 * var(--u)) 0 0;
-  font-size: calc(12.5 * var(--u));
-  line-height: 1.45;
-  color: var(--dim);
-}
-.aclay__bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: calc(22 * var(--u)) var(--pad) 0;
-  font-family: var(--f-sans);
-  font-weight: 700;
-  font-size: calc(9.5 * var(--u));
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-.aclay__bar i {
-  position: relative;
-  flex: 1;
-  height: 1px;
-  background: var(--stroke);
-}
-.aclay__bar b {
-  position: absolute;
-  inset: 0;
-  background: var(--cream);
-  transform: scaleX(var(--p, 0));
-  transform-origin: left;
-}
-/* hạt đất nhỏ chạy theo thanh */
-.aclay__bar b::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cream);
-  transform: scaleX(calc(1 / max(var(--p, 0), 0.01)));
-  transform-origin: right;
-}
-
-/* Có JS: dính màn hình, cuộn dọc = trượt ngang */
-.aclay.is-live {
-  height: var(--h, 400svh);
-}
-.aclay.is-live .aclay__stick {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 56px 0 calc(10 * var(--u));
-  overflow: hidden;
-}
-.aclay.is-live .aclay__view {
-  overflow: visible;
-  scroll-snap-type: none;
-}
-.aclay.is-live .aclay__track {
-  will-change: transform;
-}
-
-/* ---------- 4. II · Chosen ---------- */
-
-.achosen {
-  padding-top: calc(110 * var(--u));
-}
 .apieces {
   list-style: none;
   margin: calc(44 * var(--u)) 0 0;
@@ -781,11 +530,8 @@
   }
 }
 
-/* ---------- 5. Playlist ---------- */
+/* ---------- 10 · Playlist ---------- */
 
-.aplay {
-  padding-top: calc(120 * var(--u));
-}
 
 .aplayer {
   padding: calc(18 * var(--u));
@@ -1043,12 +789,589 @@
   color: var(--dim);
 }
 
+/* =========================================================
+   PHO U Journal — trang, bìa, mục lục, chương
+   ========================================================= */
+
+.jp {
+  position: relative;
+  padding: calc(84 * var(--u)) var(--pad) calc(96 * var(--u));
+}
+.jp--dark {
+  background: #1c1814;
+  color: var(--cream);
+}
+/* Trang giấy: nền kem, chữ nâu mực; mép trên đổ bóng nhẹ như tờ giấy chồng lên */
+.jp--paper {
+  --dim: var(--ink-dim);
+  --stroke: rgba(42, 35, 28, 0.2);
+  --line: rgba(42, 35, 28, 0.3);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* Vân hạt phủ cả trang (như giấy in / ảnh phim) */
+.jgrain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Chữ tiếng Hàn: font chữ Hàn, không giãn âm, ngắt theo từ */
+.is-ko {
+  font-family: var(--f-ko) !important;
+  letter-spacing: -0.01em !important;
+  word-break: keep-all;
+}
+
+/* Dòng đầu trang */
+.jfolio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: calc(10 * var(--u));
+  border-bottom: 1px solid var(--stroke);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(8.5 * var(--u));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.jfolio > span {
+  opacity: 0.75;
+}
+.jfolio__mid {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp .apic {
+  border-radius: calc(3 * var(--u));
+}
+
+/* Ảnh + chú thích kiểu tạp chí */
+.jfig {
+  margin: 0;
+}
+.jfig figcaption {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(11 * var(--u));
+  line-height: 1.45;
+  color: var(--dim);
+}
+.jfig figcaption b {
+  margin-right: 6px;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(8.5 * var(--u));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.jp--dark .jfig figcaption b {
+  color: var(--cream);
+}
+
+/* ---------- 01 · Bìa ---------- */
+
+.jcover {
+  height: 100svh;
+  min-height: 600px;
+  padding: 0;
+  overflow: hidden;
+}
+.jcover__pic {
+  position: absolute;
+  inset: 0;
+}
+.jcover__pic picture,
+.jcover__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.jcover__pic img {
+  transform: scale(var(--zs, 1));
+}
+.jcover__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(20, 16, 12, 0.55), transparent 28%),
+    linear-gradient(to top, rgba(20, 16, 12, 0.85), rgba(20, 16, 12, 0.35) 38%, transparent 60%);
+}
+.jcover__mast {
+  position: absolute;
+  z-index: 2;
+  top: calc(56px + 1.5svh);
+  left: var(--pad);
+  right: var(--pad);
+}
+/* tên tạp chí: "PHO U" giãn hết bề ngang */
+.jcover__name {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: calc(118 * var(--u));
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+}
+.jcover__name span {
+  display: block;
+}
+.jcover__name span:last-child {
+  text-decoration: underline;
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.08em;
+}
+.jcover__row {
+  display: flex;
+  justify-content: space-between;
+  margin: calc(12 * var(--u)) 0 0;
+  padding-top: calc(8 * var(--u));
+  border-top: 1px solid rgba(255, 251, 221, 0.6);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(8.5 * var(--u));
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.jcover__vert {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--pad) - 4px);
+  top: 42%;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--f-ko);
+  font-size: calc(12 * var(--u));
+  letter-spacing: 0.5em;
+  opacity: 0.85;
+}
+.jcover__lines {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: calc(70 * var(--u) + env(safe-area-inset-bottom));
+}
+.jcover__lines .mkick {
+  font-size: calc(9 * var(--u));
+  opacity: 0.85;
+}
+.jcover__title {
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(48 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.jcover__lines ul {
+  display: grid;
+  gap: calc(5 * var(--u));
+  margin: calc(18 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(12 * var(--u));
+  color: var(--dim);
+}
+.jcover__lines li::before {
+  content: "— ";
+  opacity: 0.6;
+}
+.jcover__open {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(22 * var(--u) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(9 * var(--u));
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.jcover__open svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: mjump-bob 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ---------- 02 · Mục lục ---------- */
+
+.jtoc {
+  margin-top: calc(40 * var(--u));
+}
+.jtoc ol {
+  margin: calc(12 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.jtoc li {
+  border-bottom: 1px solid var(--stroke);
+}
+.jtoc a {
+  display: grid;
+  grid-template-columns: calc(48 * var(--u)) 1fr auto;
+  align-items: center;
+  padding: calc(12 * var(--u)) 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.jtoc__p {
+  font-family: var(--f-serif);
+  font-size: calc(26 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.jtoc__t > span {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: calc(19 * var(--u));
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.jtoc__t small {
+  display: block;
+  margin-top: calc(3 * var(--u));
+  font-size: calc(11 * var(--u));
+  color: var(--dim);
+}
+.jtoc svg,
+.jelems svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .jtoc a:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+.jimprint {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u)) calc(12 * var(--u));
+  margin: calc(40 * var(--u)) 0 0;
+  padding: calc(14 * var(--u));
+  border: 1px solid var(--stroke);
+}
+.jimprint dt {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(8 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.jimprint dd {
+  margin: calc(4 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-size: calc(14 * var(--u));
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 03 · From Clay to Table ---------- */
+
+.jfeat {
+  padding: 0 0 calc(96 * var(--u));
+}
+.jfeat__pic {
+  aspect-ratio: 3 / 4;
+  border-radius: 0 !important;
+}
+.jfeat__pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(28, 24, 20, 0.82), rgba(28, 24, 20, 0.2) 34%, transparent 50%),
+    linear-gradient(to top, #1c1814, rgba(28, 24, 20, 0.6) 22%, transparent 45%);
+}
+.jfeat__head {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(84 * var(--u)) var(--pad) 0;
+}
+.jfeat__head .mkick {
+  margin-top: calc(26 * var(--u));
+  font-size: calc(9.5 * var(--u));
+}
+.jfeat__title {
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(54 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.jfeat__title.is-ko {
+  font-size: calc(42 * var(--u));
+  line-height: 1.1;
+}
+.jfeat__body {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-70 * var(--u));
+  padding: 0 var(--pad);
+}
+.jfeat__stand {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: calc(23 * var(--u));
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.jfeat__stand.is-ko {
+  font-size: calc(19 * var(--u));
+  line-height: 1.6;
+}
+.jelems {
+  margin: calc(36 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jelems li {
+  border-top: 1px solid var(--stroke);
+}
+.jelems li:last-child {
+  border-bottom: 1px solid var(--stroke);
+}
+.jelems a {
+  display: grid;
+  grid-template-columns: calc(40 * var(--u)) 1fr;
+  align-items: baseline;
+  padding: calc(6 * var(--u)) 0 calc(4 * var(--u));
+  -webkit-tap-highlight-color: transparent;
+}
+.jelems__r {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(10 * var(--u));
+  letter-spacing: 0.16em;
+  color: var(--dim);
+}
+.jelems__w {
+  font-family: var(--f-serif);
+  font-size: calc(60 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.055em;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jelems__w.is-ko {
+  font-size: calc(44 * var(--u));
+  line-height: 1.25;
+}
+@media (hover: hover) {
+  .jelems a:hover .jelems__w {
+    transform: translateX(10px);
+  }
+}
+
+/* ---------- 04–06 · Hands · Time · Fire ---------- */
+
+.jchap__head {
+  margin-top: calc(40 * var(--u));
+}
+.jchap__roman {
+  display: block;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(10 * var(--u));
+  letter-spacing: 0.3em;
+}
+.jchap__word {
+  margin: calc(6 * var(--u)) 0 0 calc(-6 * var(--u));
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(118 * var(--u));
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+}
+.jchap__sub {
+  margin: calc(8 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-size: calc(17 * var(--u));
+  color: var(--dim);
+}
+/* Time: tiêu đề canh phải để trang đổi nhịp */
+.jchap--time .jchap__head {
+  text-align: right;
+}
+.jchap--time .jchap__word {
+  margin: calc(6 * var(--u)) calc(-6 * var(--u)) 0 0;
+}
+.jchap__lead {
+  margin: calc(26 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-size: calc(19 * var(--u));
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+.jchap__lead.is-ko {
+  font-size: calc(16.5 * var(--u));
+  line-height: 1.75;
+}
+.jfig--a {
+  margin: calc(36 * var(--u)) calc(-1 * var(--pad)) 0;
+}
+.jfig--a .apic {
+  border-radius: 0;
+}
+.jfig--a figcaption {
+  padding: 0 var(--pad);
+}
+.jfig-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u));
+  margin-top: calc(34 * var(--u));
+}
+.jfig-row .apic {
+  aspect-ratio: 3 / 4;
+}
+/* ảnh thứ hai thấp hơn một nhịp */
+.jfig--c {
+  margin-top: calc(64 * var(--u));
+}
+
+/* ---------- 07 · Chiếc bát ---------- */
+
+.jbowl .ahead {
+  margin-top: calc(40 * var(--u));
+}
+
+/* ---------- 08 · Portraits ---------- */
+
+.jport > .mkick {
+  margin-top: calc(40 * var(--u));
+}
+.jport__title {
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(54 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.jport__stand {
+  margin: calc(16 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-size: calc(17 * var(--u));
+  line-height: 1.4;
+  color: var(--dim);
+}
+.jport__fig--1 {
+  margin: calc(34 * var(--u)) 0 0;
+}
+.jport__fig--2 {
+  margin: calc(14 * var(--u)) calc(-1 * var(--pad)) 0;
+}
+.jport__fig--2 .apic {
+  border-radius: 0;
+}
+/* hai ảnh cuối xếp chồng như ảnh dán lên trang */
+.jport__fig--3 {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  margin: calc(28 * var(--u)) 0 0 auto;
+}
+.jport__fig--4 {
+  position: relative;
+  z-index: 2;
+  width: 74%;
+  margin: calc(-70 * var(--u)) 0 0;
+}
+.jport__fig--4 .apic {
+  box-shadow:
+    0 0 0 calc(6 * var(--u)) var(--paper),
+    0 18px 40px rgba(0, 0, 0, 0.25);
+}
+.jimprint--credits {
+  margin-top: calc(34 * var(--u));
+}
+
+/* ---------- Trang giấy: các khối dùng chung đổi màu theo giấy ---------- */
+
+.jp--paper .cbtn--main {
+  background: var(--ink);
+  color: var(--paper);
+}
+.jp--paper .cend__links a {
+  color: inherit;
+}
+.jp--paper .aplay__note {
+  color: var(--dim);
+}
+.aplayer {
+  --dim: #d9d2b0;
+  --stroke: rgba(255, 251, 221, 0.18);
+  color: var(--cream);
+}
+.jp--paper .aplayer {
+  background: #241f1a;
+  border-color: transparent;
+  box-shadow: 0 24px 50px rgba(42, 35, 28, 0.25);
+}
+.jcolophon {
+  margin: calc(30 * var(--u)) 0 0;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(8 * var(--u));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.jp.aplay .cend {
+  padding-bottom: calc(20 * var(--u));
+}
+.jp .cend__links {
+  flex-wrap: wrap;
+  gap: calc(8 * var(--u)) calc(14 * var(--u));
+  white-space: nowrap;
+}
+
 /* ---------- Giảm chuyển động ---------- */
 @media (prefers-reduced-motion: reduce) {
   .bowl__steam path,
   .avinyl__label,
   .aeq i,
-  .anat__hint svg {
+  .anat__hint svg,
+  .jcover__open svg {
     animation: none !important;
   }
 }

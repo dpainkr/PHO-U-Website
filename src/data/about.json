@@ -1,13 +1,31 @@
 {
-  "_note": "Chữ trên trang ABOUT US theo ngôn ngữ (ko / en / vi). Bản ko và vi đang tạm dùng chữ tiếng Anh, thay khi có bản dịch. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos'). Playlist: dán link Spotify vào 'playlist.url' (vd. https://open.spotify.com/playlist/...) thì nút 'Open in Spotify' và trình phát Spotify tự hiện. 'tracks' là danh sách bài hiển thị khi chưa có link.",
+  "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: dán link Spotify vào 'playlist.url' thì nút 'Open in Spotify' và trình phát Spotify tự hiện.",
   "photos": {
-    "hub": "bowl-glazed",
+    "cover": "portrait-red",
+    "feature": "time-rows",
+    "chapters": {
+      "hands": [
+        "hands-throw",
+        "hands-floor",
+        "hands-trim"
+      ],
+      "time": [
+        "thrown",
+        "dried",
+        "time-shelf"
+      ],
+      "fire": [
+        "fired",
+        "stamped",
+        "bowl-glazed"
+      ]
+    },
     "made": "bowl-pair",
-    "clay": [
-      "thrown",
-      "dried",
-      "fired",
-      "stamped"
+    "portraits": [
+      "portrait-red-full",
+      "portrait-floor",
+      "portrait-above",
+      "portrait-floor-wide"
     ],
     "chosen": [
       "chopsticks",
@@ -45,11 +63,31 @@
   },
   "ko": {
     "meta": {
-      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
-      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+      "title": "About us — PHO U Journal | Handmade phở bowls by Ceramic studio TERRE",
+      "description": "PHO U Journal, Issue 01 — From Clay to Table. The three-tiered phở bowl designed by our founder and made by Ceramic studio TERRE, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
     },
-    "hub": {
-      "kicker": "About us",
+    "journal": {
+      "name": "PHO U Journal",
+      "issue": "№ 01",
+      "issueLong": "Issue 01"
+    },
+    "cover": {
+      "kicker": "The ceramic issue",
+      "title": [
+        "From Clay",
+        "to Table"
+      ],
+      "lines": [
+        "Hands, time & fire",
+        "The pho bowl, opened",
+        "Six chosen objects",
+        "Now playing"
+      ],
+      "alt": "A woman in a red dress holding the PHO U three-tiered bowl",
+      "scroll": "Open the issue"
+    },
+    "contents": {
+      "label": "Contents",
       "title": [
         "The things",
         "we serve with."
@@ -58,26 +96,144 @@
         "Bowls shaped by hand, cups that feel right,",
         "and the songs that fill the room."
       ],
-      "links": [
+      "items": [
         {
-          "title": "PHO U Collection",
-          "note": "Handmade bowls & cups, made for our phở.",
-          "href": "#collection"
+          "page": "03",
+          "title": "흙에서 식탁까지",
+          "note": "Hands, time and fire.",
+          "href": "#feature"
         },
         {
-          "title": "PHO U Playlist",
-          "note": "The songs playing in the room right now.",
+          "page": "04",
+          "title": "Hands",
+          "note": "A lump of clay becomes a bowl.",
+          "href": "#hands"
+        },
+        {
+          "page": "05",
+          "title": "Time",
+          "note": "Rest, then wait a little longer.",
+          "href": "#time"
+        },
+        {
+          "page": "06",
+          "title": "Fire",
+          "note": "Fired, glazed, fired again.",
+          "href": "#fire"
+        },
+        {
+          "page": "07",
+          "title": "The Pho Bowl, opened",
+          "note": "Three tiers, one round form.",
+          "href": "#bowl"
+        },
+        {
+          "page": "08",
+          "title": "Portraits",
+          "note": "The bowl, held.",
+          "href": "#portraits"
+        },
+        {
+          "page": "09",
+          "title": "Objects",
+          "note": "Six pieces chosen for the dish.",
+          "href": "#objects"
+        },
+        {
+          "page": "10",
+          "title": "Now Playing",
+          "note": "The PHO U playlist.",
           "href": "#playlist"
         }
       ],
-      "scroll": "Scroll"
+      "imprint": [
+        [
+          "Issue",
+          "01"
+        ],
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ],
+        [
+          "Published by",
+          "PHO U Seongsu"
+        ]
+      ]
     },
+    "feature": {
+      "kicker": "PHO U · 삼단 도자기",
+      "title": "흙에서 식탁까지",
+      "standfirst": "흙을 빚는 일과 음식을 만드는 일. 그 두 일의 바탕에는 같은 것이 있다.",
+      "elements": [
+        "손길,",
+        "시간,",
+        "그리고 불."
+      ],
+      "alt": "Unglazed bowls with their notches, resting in rows"
+    },
+    "chapters": [
+      {
+        "id": "hands",
+        "roman": "I",
+        "word": "Hands",
+        "sub": "손길",
+        "lead": "한 덩이의 흙이 장인의 손끝에서 그릇이 된다.",
+        "figs": [
+          "Centering. Every tier begins as one lump of clay on the wheel.",
+          "Pressing the floor of the bowl flat and true.",
+          "Trimming the foot once the clay has firmed."
+        ],
+        "alts": [
+          "Clay-covered hands throwing a bowl on the wheel",
+          "Hands pressing the base of a bowl on the wheel",
+          "Trimming the foot of a bowl with a loop tool"
+        ]
+      },
+      {
+        "id": "time",
+        "roman": "II",
+        "word": "Time",
+        "sub": "시간",
+        "lead": "부드러운 곡선과 은은한 유약의 빛깔에는 오랜 세월 흙을 마주하며 쌓아 온 장인의 섬세한 감각과 묵묵한 정성이 깃들어 있다.",
+        "figs": [
+          "Left to rest on boards until the clay is ready.",
+          "Drying on racks, tier by tier.",
+          "Bisque bowls, each with its notch."
+        ],
+        "alts": [
+          "Freshly thrown bowls resting on boards",
+          "Bowls drying on stacked racks",
+          "Rows of white bisque bowls with notches"
+        ]
+      },
+      {
+        "id": "fire",
+        "roman": "III",
+        "word": "Fire",
+        "sub": "불",
+        "lead": "Fired once to harden, glazed, then fired again.",
+        "figs": [
+          "Out of the first firing: bisque, pale and dry.",
+          "“pho u”, pressed into the base of every bowl.",
+          "Glazed, closed, and ready for the table."
+        ],
+        "alts": [
+          "Rows of bisque-fired bowls",
+          "The “pho u” stamp inside a bowl",
+          "Glazed PHO U bowls stacked into round forms"
+        ]
+      }
+    ],
     "made": {
-      "label": "PHO U Collection",
-      "part": "I · Made",
+      "label": "The Pho Bowl, opened",
       "title": "The Pho Bowl",
       "names": "쌀국수 그릇 · Bát phở",
-      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "intro": "저마다 다른 쓰임을 지닌 세 개의 그릇은 포개져 하나의 둥근 형태를 이룬다.",
       "hint": "Scroll to open the bowl",
       "tiers": [
         {
@@ -110,8 +266,8 @@
         },
         {
           "kicker": "Made by",
-          "title": "Studio Name",
-          "text": "Ceramic studio · Seoul"
+          "title": "TERRE",
+          "text": "Ceramic studio"
         },
         {
           "kicker": "Mark",
@@ -121,40 +277,30 @@
       ],
       "unique": "No two are alike."
     },
-    "clay": {
-      "title": "To the table.",
-      "steps": [
-        {
-          "title": "Thrown",
-          "text": "Each tier is shaped on the wheel, one at a time.",
-          "alt": "Freshly thrown bowls resting on boards"
-        },
-        {
-          "title": "Dried",
-          "text": "Left to rest on boards until the clay is ready.",
-          "alt": "Bowls drying on stacked racks"
-        },
-        {
-          "title": "Fired",
-          "text": "Bisque-fired, then glazed and fired again.",
-          "alt": "Rows of bisque-fired bowls"
-        },
-        {
-          "title": "Stamped",
-          "text": "“pho u” is pressed into the base of every bowl.",
-          "alt": "The “pho u” stamp inside a bowl"
-        },
-        {
-          "title": "On the table",
-          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
-          "alt": ""
-        }
+    "portraits": {
+      "label": "Portraits",
+      "title": "The bowl, held.",
+      "standfirst": "Three tiers, one round form, carried in two hands.",
+      "credits": [
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Model",
+          ""
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ]
       ],
-      "progress": [
-        "Clay",
-        "Table"
-      ],
-      "next": "Next · II · Chosen"
+      "alts": [
+        "A woman in a red dress holding the bowl, standing by a glass table",
+        "Sitting on a patterned rug, a hand on the stacked tiers",
+        "Seen from above, the three tiers stacked beside her",
+        "Sitting on the rug, the bowl within reach"
+      ]
     },
     "chosen": {
       "part": "II · Chosen",
@@ -199,10 +345,11 @@
         }
       ],
       "end": "Sit down at the table",
-      "menu": "See the menu"
+      "menu": "See the menu",
+      "label": "Objects"
     },
     "playlist": {
-      "kicker": "Playlist",
+      "kicker": "Now playing",
       "title": [
         "PHO U",
         "Playlist."
@@ -221,18 +368,38 @@
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {
-      "collection": "See the collection",
+      "top": "Back to the cover",
       "menu": "See the menu",
       "home": "Back to home"
     }
   },
   "en": {
     "meta": {
-      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
-      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+      "title": "About us — PHO U Journal | Handmade phở bowls by Ceramic studio TERRE",
+      "description": "PHO U Journal, Issue 01 — From Clay to Table. The three-tiered phở bowl designed by our founder and made by Ceramic studio TERRE, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
     },
-    "hub": {
-      "kicker": "About us",
+    "journal": {
+      "name": "PHO U Journal",
+      "issue": "№ 01",
+      "issueLong": "Issue 01"
+    },
+    "cover": {
+      "kicker": "The ceramic issue",
+      "title": [
+        "From Clay",
+        "to Table"
+      ],
+      "lines": [
+        "Hands, time & fire",
+        "The pho bowl, opened",
+        "Six chosen objects",
+        "Now playing"
+      ],
+      "alt": "A woman in a red dress holding the PHO U three-tiered bowl",
+      "scroll": "Open the issue"
+    },
+    "contents": {
+      "label": "Contents",
       "title": [
         "The things",
         "we serve with."
@@ -241,26 +408,144 @@
         "Bowls shaped by hand, cups that feel right,",
         "and the songs that fill the room."
       ],
-      "links": [
+      "items": [
         {
-          "title": "PHO U Collection",
-          "note": "Handmade bowls & cups, made for our phở.",
-          "href": "#collection"
+          "page": "03",
+          "title": "From Clay to Table",
+          "note": "Hands, time and fire.",
+          "href": "#feature"
         },
         {
-          "title": "PHO U Playlist",
-          "note": "The songs playing in the room right now.",
+          "page": "04",
+          "title": "Hands",
+          "note": "A lump of clay becomes a bowl.",
+          "href": "#hands"
+        },
+        {
+          "page": "05",
+          "title": "Time",
+          "note": "Rest, then wait a little longer.",
+          "href": "#time"
+        },
+        {
+          "page": "06",
+          "title": "Fire",
+          "note": "Fired, glazed, fired again.",
+          "href": "#fire"
+        },
+        {
+          "page": "07",
+          "title": "The Pho Bowl, opened",
+          "note": "Three tiers, one round form.",
+          "href": "#bowl"
+        },
+        {
+          "page": "08",
+          "title": "Portraits",
+          "note": "The bowl, held.",
+          "href": "#portraits"
+        },
+        {
+          "page": "09",
+          "title": "Objects",
+          "note": "Six pieces chosen for the dish.",
+          "href": "#objects"
+        },
+        {
+          "page": "10",
+          "title": "Now Playing",
+          "note": "The PHO U playlist.",
           "href": "#playlist"
         }
       ],
-      "scroll": "Scroll"
+      "imprint": [
+        [
+          "Issue",
+          "01"
+        ],
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ],
+        [
+          "Published by",
+          "PHO U Seongsu"
+        ]
+      ]
     },
+    "feature": {
+      "kicker": "PHO U · Three-Tiered Ceramic Bowl",
+      "title": "From Clay to Table",
+      "standfirst": "At the heart of both pottery and cooking lie the same elements.",
+      "elements": [
+        "Hands,",
+        "time,",
+        "and fire."
+      ],
+      "alt": "Unglazed bowls with their notches, resting in rows"
+    },
+    "chapters": [
+      {
+        "id": "hands",
+        "roman": "I",
+        "word": "Hands",
+        "sub": "",
+        "lead": "In the hands of an artisan, a lump of clay becomes a bowl.",
+        "figs": [
+          "Centering. Every tier begins as one lump of clay on the wheel.",
+          "Pressing the floor of the bowl flat and true.",
+          "Trimming the foot once the clay has firmed."
+        ],
+        "alts": [
+          "Clay-covered hands throwing a bowl on the wheel",
+          "Hands pressing the base of a bowl on the wheel",
+          "Trimming the foot of a bowl with a loop tool"
+        ]
+      },
+      {
+        "id": "time",
+        "roman": "II",
+        "word": "Time",
+        "sub": "",
+        "lead": "Its gentle curves and delicate glaze reflect the artisan’s quiet devotion and a sensibility refined through years of working with clay.",
+        "figs": [
+          "Left to rest on boards until the clay is ready.",
+          "Drying on racks, tier by tier.",
+          "Bisque bowls, each with its notch."
+        ],
+        "alts": [
+          "Freshly thrown bowls resting on boards",
+          "Bowls drying on stacked racks",
+          "Rows of white bisque bowls with notches"
+        ]
+      },
+      {
+        "id": "fire",
+        "roman": "III",
+        "word": "Fire",
+        "sub": "",
+        "lead": "Fired once to harden, glazed, then fired again.",
+        "figs": [
+          "Out of the first firing: bisque, pale and dry.",
+          "“pho u”, pressed into the base of every bowl.",
+          "Glazed, closed, and ready for the table."
+        ],
+        "alts": [
+          "Rows of bisque-fired bowls",
+          "The “pho u” stamp inside a bowl",
+          "Glazed PHO U bowls stacked into round forms"
+        ]
+      }
+    ],
     "made": {
-      "label": "PHO U Collection",
-      "part": "I · Made",
+      "label": "The Pho Bowl, opened",
       "title": "The Pho Bowl",
       "names": "쌀국수 그릇 · Bát phở",
-      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "intro": "Three vessels, each with its own purpose, come together in a single rounded form.",
       "hint": "Scroll to open the bowl",
       "tiers": [
         {
@@ -293,8 +578,8 @@
         },
         {
           "kicker": "Made by",
-          "title": "Studio Name",
-          "text": "Ceramic studio · Seoul"
+          "title": "TERRE",
+          "text": "Ceramic studio"
         },
         {
           "kicker": "Mark",
@@ -304,40 +589,30 @@
       ],
       "unique": "No two are alike."
     },
-    "clay": {
-      "title": "To the table.",
-      "steps": [
-        {
-          "title": "Thrown",
-          "text": "Each tier is shaped on the wheel, one at a time.",
-          "alt": "Freshly thrown bowls resting on boards"
-        },
-        {
-          "title": "Dried",
-          "text": "Left to rest on boards until the clay is ready.",
-          "alt": "Bowls drying on stacked racks"
-        },
-        {
-          "title": "Fired",
-          "text": "Bisque-fired, then glazed and fired again.",
-          "alt": "Rows of bisque-fired bowls"
-        },
-        {
-          "title": "Stamped",
-          "text": "“pho u” is pressed into the base of every bowl.",
-          "alt": "The “pho u” stamp inside a bowl"
-        },
-        {
-          "title": "On the table",
-          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
-          "alt": ""
-        }
+    "portraits": {
+      "label": "Portraits",
+      "title": "The bowl, held.",
+      "standfirst": "Three tiers, one round form, carried in two hands.",
+      "credits": [
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Model",
+          ""
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ]
       ],
-      "progress": [
-        "Clay",
-        "Table"
-      ],
-      "next": "Next · II · Chosen"
+      "alts": [
+        "A woman in a red dress holding the bowl, standing by a glass table",
+        "Sitting on a patterned rug, a hand on the stacked tiers",
+        "Seen from above, the three tiers stacked beside her",
+        "Sitting on the rug, the bowl within reach"
+      ]
     },
     "chosen": {
       "part": "II · Chosen",
@@ -382,10 +657,11 @@
         }
       ],
       "end": "Sit down at the table",
-      "menu": "See the menu"
+      "menu": "See the menu",
+      "label": "Objects"
     },
     "playlist": {
-      "kicker": "Playlist",
+      "kicker": "Now playing",
       "title": [
         "PHO U",
         "Playlist."
@@ -404,18 +680,38 @@
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {
-      "collection": "See the collection",
+      "top": "Back to the cover",
       "menu": "See the menu",
       "home": "Back to home"
     }
   },
   "vi": {
     "meta": {
-      "title": "About us — PHO U SEONGSU | Handmade phở bowls & playlist",
-      "description": "PHO U Seongsu: the handmade three-tier phở bowl designed by our founder, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
+      "title": "About us — PHO U Journal | Handmade phở bowls by Ceramic studio TERRE",
+      "description": "PHO U Journal, Issue 01 — From Clay to Table. The three-tiered phở bowl designed by our founder and made by Ceramic studio TERRE, the plates and cups chosen for each dish, and the playlist that fills the room. Vietnamese restaurant in Seongsu, Seoul."
     },
-    "hub": {
-      "kicker": "About us",
+    "journal": {
+      "name": "PHO U Journal",
+      "issue": "№ 01",
+      "issueLong": "Issue 01"
+    },
+    "cover": {
+      "kicker": "The ceramic issue",
+      "title": [
+        "From Clay",
+        "to Table"
+      ],
+      "lines": [
+        "Hands, time & fire",
+        "The pho bowl, opened",
+        "Six chosen objects",
+        "Now playing"
+      ],
+      "alt": "A woman in a red dress holding the PHO U three-tiered bowl",
+      "scroll": "Open the issue"
+    },
+    "contents": {
+      "label": "Contents",
       "title": [
         "The things",
         "we serve with."
@@ -424,26 +720,144 @@
         "Bowls shaped by hand, cups that feel right,",
         "and the songs that fill the room."
       ],
-      "links": [
+      "items": [
         {
-          "title": "PHO U Collection",
-          "note": "Handmade bowls & cups, made for our phở.",
-          "href": "#collection"
+          "page": "03",
+          "title": "Từ đất đến bàn ăn",
+          "note": "Hands, time and fire.",
+          "href": "#feature"
         },
         {
-          "title": "PHO U Playlist",
-          "note": "The songs playing in the room right now.",
+          "page": "04",
+          "title": "Hands",
+          "note": "A lump of clay becomes a bowl.",
+          "href": "#hands"
+        },
+        {
+          "page": "05",
+          "title": "Time",
+          "note": "Rest, then wait a little longer.",
+          "href": "#time"
+        },
+        {
+          "page": "06",
+          "title": "Fire",
+          "note": "Fired, glazed, fired again.",
+          "href": "#fire"
+        },
+        {
+          "page": "07",
+          "title": "The Pho Bowl, opened",
+          "note": "Three tiers, one round form.",
+          "href": "#bowl"
+        },
+        {
+          "page": "08",
+          "title": "Portraits",
+          "note": "The bowl, held.",
+          "href": "#portraits"
+        },
+        {
+          "page": "09",
+          "title": "Objects",
+          "note": "Six pieces chosen for the dish.",
+          "href": "#objects"
+        },
+        {
+          "page": "10",
+          "title": "Now Playing",
+          "note": "The PHO U playlist.",
           "href": "#playlist"
         }
       ],
-      "scroll": "Scroll"
+      "imprint": [
+        [
+          "Issue",
+          "01"
+        ],
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ],
+        [
+          "Published by",
+          "PHO U Seongsu"
+        ]
+      ]
     },
+    "feature": {
+      "kicker": "PHO U · Bát gốm ba tầng",
+      "title": "Từ đất đến bàn ăn",
+      "standfirst": "Làm gốm và nấu ăn đều bắt nguồn từ những điều giản dị.",
+      "elements": [
+        "Bàn tay,",
+        "thời gian",
+        "và lửa."
+      ],
+      "alt": "Unglazed bowls with their notches, resting in rows"
+    },
+    "chapters": [
+      {
+        "id": "hands",
+        "roman": "I",
+        "word": "Hands",
+        "sub": "Bàn tay",
+        "lead": "Từ một khối đất, chiếc bát thành hình dưới đôi bàn tay người nghệ nhân.",
+        "figs": [
+          "Centering. Every tier begins as one lump of clay on the wheel.",
+          "Pressing the floor of the bowl flat and true.",
+          "Trimming the foot once the clay has firmed."
+        ],
+        "alts": [
+          "Clay-covered hands throwing a bowl on the wheel",
+          "Hands pressing the base of a bowl on the wheel",
+          "Trimming the foot of a bowl with a loop tool"
+        ]
+      },
+      {
+        "id": "time",
+        "roman": "II",
+        "word": "Time",
+        "sub": "Thời gian",
+        "lead": "Trong từng đường cong mềm mại và sắc men dịu nhẹ là sự tinh tế được hun đúc qua năm tháng, cùng lòng tận tâm thầm lặng của người nghệ nhân dành cho đất.",
+        "figs": [
+          "Left to rest on boards until the clay is ready.",
+          "Drying on racks, tier by tier.",
+          "Bisque bowls, each with its notch."
+        ],
+        "alts": [
+          "Freshly thrown bowls resting on boards",
+          "Bowls drying on stacked racks",
+          "Rows of white bisque bowls with notches"
+        ]
+      },
+      {
+        "id": "fire",
+        "roman": "III",
+        "word": "Fire",
+        "sub": "Lửa",
+        "lead": "Fired once to harden, glazed, then fired again.",
+        "figs": [
+          "Out of the first firing: bisque, pale and dry.",
+          "“pho u”, pressed into the base of every bowl.",
+          "Glazed, closed, and ready for the table."
+        ],
+        "alts": [
+          "Rows of bisque-fired bowls",
+          "The “pho u” stamp inside a bowl",
+          "Glazed PHO U bowls stacked into round forms"
+        ]
+      }
+    ],
     "made": {
-      "label": "PHO U Collection",
-      "part": "I · Made",
+      "label": "The Pho Bowl, opened",
       "title": "The Pho Bowl",
       "names": "쌀국수 그릇 · Bát phở",
-      "intro": "Designed by our founder, thrown by hand. Three pieces close into one round bowl, so everything you need arrives together.",
+      "intro": "Ba chiếc bát, mỗi chiếc một công dụng, khi xếp lại tạo thành một hình khối tròn đầy.",
       "hint": "Scroll to open the bowl",
       "tiers": [
         {
@@ -476,8 +890,8 @@
         },
         {
           "kicker": "Made by",
-          "title": "Studio Name",
-          "text": "Ceramic studio · Seoul"
+          "title": "TERRE",
+          "text": "Ceramic studio"
         },
         {
           "kicker": "Mark",
@@ -487,40 +901,30 @@
       ],
       "unique": "No two are alike."
     },
-    "clay": {
-      "title": "To the table.",
-      "steps": [
-        {
-          "title": "Thrown",
-          "text": "Each tier is shaped on the wheel, one at a time.",
-          "alt": "Freshly thrown bowls resting on boards"
-        },
-        {
-          "title": "Dried",
-          "text": "Left to rest on boards until the clay is ready.",
-          "alt": "Bowls drying on stacked racks"
-        },
-        {
-          "title": "Fired",
-          "text": "Bisque-fired, then glazed and fired again.",
-          "alt": "Rows of bisque-fired bowls"
-        },
-        {
-          "title": "Stamped",
-          "text": "“pho u” is pressed into the base of every bowl.",
-          "alt": "The “pho u” stamp inside a bowl"
-        },
-        {
-          "title": "On the table",
-          "text": "Filled with phở, closed, and carried to you while it’s still steaming.",
-          "alt": ""
-        }
+    "portraits": {
+      "label": "Portraits",
+      "title": "The bowl, held.",
+      "standfirst": "Three tiers, one round form, carried in two hands.",
+      "credits": [
+        [
+          "Photography",
+          "Park Taejung"
+        ],
+        [
+          "Model",
+          ""
+        ],
+        [
+          "Ceramics",
+          "Ceramic studio TERRE"
+        ]
       ],
-      "progress": [
-        "Clay",
-        "Table"
-      ],
-      "next": "Next · II · Chosen"
+      "alts": [
+        "A woman in a red dress holding the bowl, standing by a glass table",
+        "Sitting on a patterned rug, a hand on the stacked tiers",
+        "Seen from above, the three tiers stacked beside her",
+        "Sitting on the rug, the bowl within reach"
+      ]
     },
     "chosen": {
       "part": "II · Chosen",
@@ -565,10 +969,11 @@
         }
       ],
       "end": "Sit down at the table",
-      "menu": "See the menu"
+      "menu": "See the menu",
+      "label": "Objects"
     },
     "playlist": {
-      "kicker": "Playlist",
+      "kicker": "Now playing",
       "title": [
         "PHO U",
         "Playlist."
@@ -587,7 +992,7 @@
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {
-      "collection": "See the collection",
+      "top": "Back to the cover",
       "menu": "See the menu",
       "home": "Back to home"
     }

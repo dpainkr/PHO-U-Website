@@ -107,15 +107,21 @@ Trang `/menu/` (file `src/views/MenuPage.astro`): cuộn dọc, mỗi màn hình
 - Nút "Open now" tự tính theo giờ Seoul từ `hours` (mở cửa / qua giờ gọi món cuối / đóng cửa).
 - Chữ viết tay "come by", "pet friendly", "waiting", "see you soon" là ảnh trong `public/type/` (xuất từ Canva).
 
-## Trang ABOUT US (bát, đồ dùng, playlist)
+## Trang ABOUT US — "PHO U Journal · Issue 01"
 
-- **Chữ trên trang**: `src/data/about.json`, chia ba phần `"ko"`, `"en"`, `"vi"` (ko và vi đang tạm dùng chữ tiếng Anh, thay khi có bản dịch).
-  Tên xưởng gốm (`"Studio Name"`), tên món ăn dưới mỗi đồ dùng (`"for"`) cũng sửa ở đây.
-- **Ảnh**: `src/assets/about/`. Tên file dùng cho từng phần ghi ở `about.json` → `"photos"` (đổi ảnh: thả file mới, sửa tên ở đó).
+Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối (ảnh).
+01 Bìa · 02 Mục lục · 03 From Clay to Table · 04 Hands · 05 Time · 06 Fire · 07 Chiếc bát · 08 Portraits · 09 Objects · 10 Playlist.
+
+- **Chữ trên trang**: `src/data/about.json`, chia ba phần `"ko"`, `"en"`, `"vi"`.
+  Đoạn "From Clay to Table / 흙에서 식탁까지 / Từ đất đến bàn ăn" đã có đủ 3 thứ tiếng; phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh.
+  Tên xưởng gốm (Ceramic studio TERRE), tên món ăn dưới mỗi đồ dùng (`"for"`), chú thích ảnh (`"figs"`) cũng sửa ở đây.
+- **Tên người mẫu**: `about.json` → `"portraits"` → `"credits"` → dòng `"Model"` (để trống thì không hiện).
+- **Ảnh**: `src/assets/about/`. Tên file dùng cho từng trang ghi ở `about.json` → `"photos"` (đổi ảnh: thả file `.jpg` mới, sửa tên ở đó).
 - **Playlist Spotify**: dán link playlist vào `about.json` → `"playlist"` → `"url"` (vd. `https://open.spotify.com/playlist/...`).
   Nút "Open in Spotify" và trình phát Spotify tự hiện. Danh sách bài `"tracks"` là chữ hiện sẵn trên thẻ.
-- **Chiếc bát vẽ bằng code** (tách tầng khi cuộn): `src/components/BowlArt.astro`. Hiệu ứng: `src/scripts/about.ts`.
-- Chữ viết tay "a little more of", "one was made,", "from clay", "the rest were", "now playing" là ảnh trong `public/type/` (xuất từ Canva).
+- **Chiếc bát vẽ bằng code** (tách tầng khi cuộn): `src/components/BowlArt.astro`. Hiệu ứng: `src/scripts/about.ts`. Giao diện: `src/styles/about.css`.
+- Dòng đầu trang kiểu tạp chí ("PHO U Journal … № 01 — 04"): `src/components/Folio.astro`.
+- Chữ viết tay "a little more of", "one was made,", "the rest were", "now playing" là ảnh trong `public/type/` (xuất từ Canva).
 
 ## Ba ngôn ngữ (tiếng Hàn chính, tiếng Anh, tiếng Việt)
 

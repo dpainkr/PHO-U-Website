@@ -1,0 +1,18 @@
+---
+/**
+ * Dòng đầu trang kiểu tạp chí: "PHO U Journal ······ № 01 — 04"
+ */
+interface Props {
+  name: string;
+  issue: string;
+  page: number;
+  label?: string;
+}
+const { name, issue, page, label } = Astro.props;
+---
+
+<header class="jfolio" aria-hidden="true">
+  <span>{name}</span>
+  {label && <span class="jfolio__mid">{label}</span>}
+  <span>{issue} — {String(page).padStart(2, "0")}</span>
+</header>
