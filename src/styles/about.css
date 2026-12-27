@@ -422,70 +422,169 @@
   letter-spacing: -0.03em;
 }
 
-/* ---------- 09 · Objects ---------- */
+/* ---------- 09 · Objects (09 mở đầu, 10–15 từng đồ dùng) ---------- */
 
-.apieces {
-  list-style: none;
-  margin: calc(44 * var(--u)) 0 0;
+/* Trang mở đầu: danh sách 6 đồ dùng */
+.jobjs .ahead {
+  margin-top: calc(40 * var(--u));
+}
+.jobjs__list {
+  margin: calc(40 * var(--u)) 0 0;
   padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cream);
+}
+.jobjs__list li {
+  border-bottom: 1px solid var(--stroke);
+}
+.jobjs__list a {
   display: grid;
-  gap: calc(56 * var(--u));
-}
-.apiece__pic {
-  width: 88%;
-  aspect-ratio: 4 / 3.3;
-}
-.apiece--r .apiece__pic {
-  margin-left: auto;
-}
-.apiece--r .apiece__txt {
-  padding-left: 12%;
-}
-.apiece__txt {
-  position: relative;
-  margin-top: calc(-22 * var(--u));
-  padding-right: 8%;
-}
-/* số lớn, chỉ có nét viền, nằm đè lên mép ảnh */
-.apiece__n {
-  display: block;
-  font-family: var(--f-serif);
-  font-size: calc(50 * var(--u));
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 251, 221, 0.85);
-}
-.apiece__txt h3 {
-  margin: calc(8 * var(--u)) 0 0;
-  font-family: var(--f-serif);
-  font-weight: 400;
-  font-size: calc(25 * var(--u));
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.apiece__txt p {
-  margin: calc(8 * var(--u)) 0 0;
-  font-size: calc(13 * var(--u));
-  line-height: 1.45;
-  color: var(--dim);
-}
-.apiece__txt .apiece__for {
-  display: flex;
+  grid-template-columns: calc(40 * var(--u)) 1fr auto;
   align-items: center;
-  gap: 10px;
-  margin-top: calc(12 * var(--u));
+  padding: calc(13 * var(--u)) 0;
+  font-family: var(--f-serif);
+  font-size: calc(21 * var(--u));
+  letter-spacing: -0.03em;
+  -webkit-tap-highlight-color: transparent;
+}
+.jobjs__list a > span {
   font-family: var(--f-sans);
   font-weight: 700;
   font-size: calc(9.5 * var(--u));
+  letter-spacing: 0.18em;
+  color: var(--dim);
+}
+.jobjs__list svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .jobjs__list a:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+/* Mỗi đồ dùng một trang: số lớn viền, tên, ảnh lớn tràn mép, rồi lưới ảnh chi tiết */
+.jobj__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: calc(16 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.jobj--r .jobj__head {
+  grid-template-columns: 1fr auto;
+  text-align: right;
+}
+.jobj--r .jobj__n {
+  order: 2;
+}
+.jobj__n {
+  font-family: var(--f-serif);
+  font-size: calc(96 * var(--u));
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+.jp--paper .jobj__n {
+  -webkit-text-stroke-color: var(--ink);
+}
+.jp--dark .jobj__n {
+  -webkit-text-stroke-color: rgba(255, 251, 221, 0.85);
+}
+.jobj__title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: calc(34 * var(--u));
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.jobj__for {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: calc(9 * var(--u));
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--cream);
 }
-.apiece__for i {
+.jobj--r .jobj__for {
+  justify-content: flex-end;
+}
+.jobj__for i {
   width: calc(22 * var(--u));
   height: 1px;
   background: currentColor;
+}
+.jobj__hero {
+  margin: calc(26 * var(--u)) calc(-1 * var(--pad)) 0;
+}
+.jobj__hero .apic {
+  border-radius: 0 !important;
+}
+.jobj__text {
+  max-width: 30em;
+  margin: calc(20 * var(--u)) 0 0;
+  font-family: var(--f-serif);
+  font-size: calc(17 * var(--u));
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.jobj--r .jobj__text {
+  margin-left: auto;
+  text-align: right;
+}
+.jobj__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u)) calc(14 * var(--u));
+  margin-top: calc(34 * var(--u));
+}
+.jobj__grid .apic {
+  aspect-ratio: 4 / 5;
+}
+.jobj__grid figcaption b {
+  margin: 0;
+}
+/* 1 ảnh: lệch sang một bên */
+.jobj__grid--1 {
+  grid-template-columns: 1fr;
+}
+.jobj__grid--1 .jfig {
+  width: 72%;
+}
+.jobj--l .jobj__grid--1 .jfig {
+  margin-left: auto;
+}
+.jobj__grid--1 .apic {
+  aspect-ratio: 8 / 7;
+}
+/* 2 ảnh: ảnh thứ hai thấp hơn một nhịp */
+.jobj__grid--2 .jfig:nth-child(2) {
+  margin-top: calc(56 * var(--u));
+}
+/* 3 ảnh: một ảnh ngang rộng, hai ảnh đứng bên dưới */
+.jobj__grid--3 .jfig:first-child {
+  grid-column: 1 / -1;
+}
+.jobj__grid--3 .jfig:first-child .apic {
+  aspect-ratio: 3 / 2;
+}
+.jobj__grid--3 .jfig:nth-child(3) {
+  margin-top: calc(48 * var(--u));
+}
+.jobj .atable {
+  margin-top: calc(56 * var(--u));
 }
 
 .atable {
@@ -1363,6 +1462,124 @@
   flex-wrap: wrap;
   gap: calc(8 * var(--u)) calc(14 * var(--u));
   white-space: nowrap;
+}
+
+/* ---------- Hiệu ứng tạp chí: mở bìa + tờ sau trượt lên phủ tờ trước ----------
+   Chỉ bật khi about.ts thêm .is-fx (có JS, không bật "giảm chuyển động").
+   Mỗi tờ (.jsheet) "dính" khi đáy chạm đáy màn hình; tờ kế tiếp trượt lên phủ lên nó.
+   --h: chiều cao tờ (JS đo) · --sink 0→1: tờ đang bị phủ (tối và lùi lại)
+   --lift 1→0: tờ đang trượt lên (mép trên cong như giấy đang lật) · --open 0→1: bìa mở */
+
+.jopen {
+  position: relative;
+}
+.jopen__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+.jopen__room {
+  display: none;
+}
+
+.jbook.is-fx .jsheet {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--h, 100svh)));
+  min-height: 100svh;
+  overflow: clip;
+  transform: scale(calc(1 - var(--sink, 0) * 0.07));
+  transform-origin: 50% 100%;
+  /* mép trên cong: góc phải nhấc cao hơn góc trái, như trang đang được lật từ góc */
+  border-radius:
+    calc(var(--lift, 0) * 22%) calc(var(--lift, 0) * 78%) 0 0 /
+    calc(var(--lift, 0) * 26px) calc(var(--lift, 0) * 110px) 0 0;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, calc(0.25 + var(--lift, 0) * 0.35));
+}
+/* ánh sáng trên mép giấy đang nhấc */
+.jbook.is-fx .jsheet::before {
+  content: "";
+  position: absolute;
+  z-index: 19;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(90 * var(--u));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 70%);
+  opacity: calc(var(--lift, 0) * 0.8);
+  pointer-events: none;
+}
+.jbook.is-fx .jp--dark.jsheet::before {
+  background: linear-gradient(to bottom, rgba(255, 251, 221, 0.16), rgba(255, 251, 221, 0) 70%);
+}
+/* bóng tối phủ tờ đang bị che */
+.jbook.is-fx .jsheet::after {
+  content: "";
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  background: #0d0b09;
+  opacity: calc(var(--sink, 0) * 0.6);
+  pointer-events: none;
+}
+
+/* Bìa: dính trên cùng, xoay quanh gáy trái như mở tạp chí; mục lục nằm sẵn bên dưới */
+.jbook.is-fx .jopen__room {
+  display: block;
+  height: 90svh;
+}
+.jbook.is-fx .jopen__mark {
+  top: 90svh;
+}
+.jbook.is-fx .jcover {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  min-height: 0;
+  margin-bottom: -100svh;
+  transform-origin: 0 50%;
+  transform: perspective(1500px) rotateY(calc(var(--open, 0) * -100deg));
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.jbook.is-fx .jcover.is-gone {
+  visibility: hidden;
+}
+/* bìa tối dần khi nghiêng đi */
+.jbook.is-fx .jcover::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1));
+  opacity: var(--open, 0);
+  pointer-events: none;
+}
+.jbook.is-fx .jcont {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+/* trang mục lục: bóng của bìa đổ lên, nhạt dần khi bìa mở hết */
+.jbook.is-fx .jcont::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(20, 16, 12, 0.5), rgba(20, 16, 12, 0) 30%),
+    rgba(20, 16, 12, 0.55);
+  opacity: calc(1 - var(--open, 0));
+  pointer-events: none;
+}
+
+/* Lúc ScrollTrigger đo vị trí: tạm bỏ "dính" để đo đúng chỗ thật */
+.jbook.is-measuring .jsheet,
+.jbook.is-measuring .jcover,
+.jbook.is-measuring .jcont {
+  position: relative !important;
+  top: 0 !important;
 }
 
 /* ---------- Giảm chuyển động ---------- */

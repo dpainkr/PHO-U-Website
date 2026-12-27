@@ -1,5 +1,5 @@
 {
-  "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: dán link Spotify vào 'playlist.url' thì nút 'Open in Spotify' và trình phát Spotify tự hiện.",
+  "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang; mỗi đồ dùng ở 'chosen' là một danh sách ảnh, ảnh đầu là ảnh lớn). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: dán link Spotify vào 'playlist.url' thì nút 'Open in Spotify' và trình phát Spotify tự hiện.",
   "photos": {
     "cover": "portrait-red",
     "feature": "time-rows",
@@ -28,12 +28,39 @@
       "portrait-floor-wide"
     ],
     "chosen": [
-      "chopsticks",
-      "cup",
-      "sea-plate",
-      "ripple-plate",
-      "pouring-bowl",
-      "sand-plate"
+      [
+        "chopsticks",
+        "chopsticks-2",
+        "chopsticks-3"
+      ],
+      [
+        "cup",
+        "cup-2",
+        "cup-3",
+        "cup-4"
+      ],
+      [
+        "sea-plate",
+        "sea-plate-2"
+      ],
+      [
+        "ripple-plate",
+        "ripple-plate-2",
+        "ripple-plate-3",
+        "ripple-plate-4"
+      ],
+      [
+        "pouring-bowl",
+        "pouring-bowl-2",
+        "pouring-bowl-3",
+        "pouring-bowl-4"
+      ],
+      [
+        "sand-plate",
+        "sand-plate-2",
+        "sand-plate-3",
+        "sand-plate-4"
+      ]
     ]
   },
   "playlist": {
@@ -140,7 +167,7 @@
           "href": "#objects"
         },
         {
-          "page": "10",
+          "page": "16",
           "title": "Now Playing",
           "note": "The PHO U playlist.",
           "href": "#playlist"
@@ -152,12 +179,12 @@
           "01"
         ],
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Ceramics",
           "Ceramic studio TERRE"
+        ],
+        [
+          "Glassware",
+          "Heriter"
         ],
         [
           "Published by",
@@ -283,10 +310,6 @@
       "standfirst": "Three tiers, one round form, carried in two hands.",
       "credits": [
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Model",
           ""
         ],
@@ -346,7 +369,8 @@
       ],
       "end": "Sit down at the table",
       "menu": "See the menu",
-      "label": "Objects"
+      "label": "Objects",
+      "more": "Detail"
     },
     "playlist": {
       "kicker": "Now playing",
@@ -452,7 +476,7 @@
           "href": "#objects"
         },
         {
-          "page": "10",
+          "page": "16",
           "title": "Now Playing",
           "note": "The PHO U playlist.",
           "href": "#playlist"
@@ -464,12 +488,12 @@
           "01"
         ],
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Ceramics",
           "Ceramic studio TERRE"
+        ],
+        [
+          "Glassware",
+          "Heriter"
         ],
         [
           "Published by",
@@ -595,10 +619,6 @@
       "standfirst": "Three tiers, one round form, carried in two hands.",
       "credits": [
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Model",
           ""
         ],
@@ -658,7 +678,8 @@
       ],
       "end": "Sit down at the table",
       "menu": "See the menu",
-      "label": "Objects"
+      "label": "Objects",
+      "more": "Detail"
     },
     "playlist": {
       "kicker": "Now playing",
@@ -764,7 +785,7 @@
           "href": "#objects"
         },
         {
-          "page": "10",
+          "page": "16",
           "title": "Now Playing",
           "note": "The PHO U playlist.",
           "href": "#playlist"
@@ -776,12 +797,12 @@
           "01"
         ],
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Ceramics",
           "Ceramic studio TERRE"
+        ],
+        [
+          "Glassware",
+          "Heriter"
         ],
         [
           "Published by",
@@ -907,10 +928,6 @@
       "standfirst": "Three tiers, one round form, carried in two hands.",
       "credits": [
         [
-          "Photography",
-          "Park Taejung"
-        ],
-        [
           "Model",
           ""
         ],
@@ -970,7 +987,8 @@
       ],
       "end": "Sit down at the table",
       "menu": "See the menu",
-      "label": "Objects"
+      "label": "Objects",
+      "more": "Detail"
     },
     "playlist": {
       "kicker": "Now playing",
