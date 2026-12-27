@@ -1,15 +1,20 @@
 ---
 /**
- * Chiếc bát phở PHO U bằng ảnh thật: 3 tầng (sốt · rau · phở) đã tách nền, xếp chồng theo chiều dọc.
- * Ảnh ở src/assets/about/tiers/ (sauce.png, herbs.png, pho.png — nền trong suốt).
- * Vị trí đứng yên (CSS) là "đã tách tầng"; trang About (about.ts) xếp sát các tầng rồi tách ra khi cuộn.
- * (Không ghép kín: 3 ảnh chụp ở các góc khác nhau nên ghép kín trông không thật.)
- * Hơi nóng (.bowl__steam) bốc lên từ vết khuyết của tầng rau và tầng phở.
+ * Chiếc bát phở PHO U bằng ảnh thật, gồm 2 bộ ảnh xếp chồng lên nhau:
+ *  - .bowl__shut: bát đóng kín chụp ngang (shut-closed.png) + 3 tầng tách từ chính ảnh đó
+ *    (shut-sauce / shut-herbs / shut-pho, cùng khung hình nên đặt chồng là khớp). Dùng để mở / ghép bát.
+ *  - .bowl__food: 3 tầng có đồ ăn, chụp hơi từ trên xuống (sauce / herbs / pho). Dùng để giới thiệu từng tầng.
+ * Ảnh ở src/assets/about/tiers/ (PNG nền trong suốt). Hiệu ứng cuộn: src/scripts/about.ts → anatomy().
+ * Không có JS: chỉ hiện bộ có đồ ăn, đã tách tầng.
  */
 import { Image } from "astro:assets";
 import sauce from "../assets/about/tiers/sauce.png";
 import herbs from "../assets/about/tiers/herbs.png";
 import pho from "../assets/about/tiers/pho.png";
+import shutClosed from "../assets/about/tiers/shut-closed.png";
+import shutSauce from "../assets/about/tiers/shut-sauce.png";
+import shutHerbs from "../assets/about/tiers/shut-herbs.png";
+import shutPho from "../assets/about/tiers/shut-pho.png";
 
 interface Props {
   class?: string;
@@ -17,29 +22,59 @@ interface Props {
 }
 const { class: cls = "", label = "" } = Astro.props;
 
+const pic = { sizes: "(max-width: 520px) 70vw, 340px", format: "webp" as const, quality: 82 };
+const w = (src: ImageMetadata) => [360, 640, 1000].filter((x) => x <= src.width);
 // Tầng dưới vẽ trước, tầng trên vẽ sau (đè lên)
-const tiers = [
-  { n: 3, src: pho, steam: { x: 33, y: 68 } },
-  { n: 2, src: herbs, steam: { x: 12, y: 50 } },
+const food = [
+  { n: 3, src: pho },
+  { n: 2, src: herbs },
   { n: 1, src: sauce },
+];
+const shut = [
+  { n: "pho", src: shutPho },
+  { n: "herbs", src: shutHerbs },
+  { n: "sauce", src: shutSauce },
+];
+// Vết khuyết trên ảnh bát đóng kín (% khung ảnh): tầng rau, tầng phở
+const notches = [
+  { x: 53, y: 26 },
+  { x: 53.6, y: 54.4 },
 ];
 const steam = "M0 0c-3-8 5-12 2-20s-6-12-2-20";
 ---
 
 <div class:list={["bowl", cls]} role="img" aria-label={label}>
-  <span class="bowl__ground" aria-hidden="true"></span>
-  {
-    tiers.map((t) => (
-      <div class:list={["bowl__tier", `bowl__tier--${t.n}`]}>
-        <Image src={t.src} alt="" widths={[360, 640, 1000].filter((w) => w <= t.src.width)} sizes="(max-width: 520px) 70vw, 340px" format="webp" quality={82} />
-        {t.steam && <span class="bowl__pin" style={`left:${t.steam.x}%;top:${t.steam.y}%`} aria-hidden="true" />}
-        {t.steam && (
-          <svg class="bowl__steam" style={`left:${t.steam.x}%;top:${t.steam.y}%`} viewBox="-8 -44 16 46" aria-hidden="true">
+  <div class="bowl__food">
+    <span class="bowl__ground" aria-hidden="true"></span>
+    {
+      food.map((t) => (
+        <div class:list={["bowl__tier", `bowl__tier--${t.n}`]}>
+          <Image src={t.src} alt="" widths={w(t.src)} {...pic} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="bowl__shut" aria-hidden="true">
+    <span class="bowl__ground"></span>
+    {
+      shut.map((t) => (
+        <div class:list={["bowl__layer", `bowl__layer--${t.n}`]}>
+          <Image src={t.src} alt="" widths={w(t.src)} {...pic} />
+        </div>
+      ))
+    }
+    <Image class="bowl__closed" src={shutClosed} alt="" widths={w(shutClosed)} {...pic} />
+    {
+      notches.map((p) => (
+        <>
+          <span class="bowl__pin" style={`left:${p.x}%;top:${p.y}%`} />
+          <svg class="bowl__steam" style={`left:${p.x}%;top:${p.y}%`} viewBox="-8 -44 16 46">
             <path d={steam} pathLength="100" />
             <path d={steam} pathLength="100" transform="translate(4 -2)" />
           </svg>
-        )}
-      </div>
-    ))
-  }
+        </>
+      ))
+    }
+  </div>
 </div>

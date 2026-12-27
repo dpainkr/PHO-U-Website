@@ -3,8 +3,8 @@
  *  - Bìa: ảnh thu nhỏ dần, tên tạp chí và tiêu đề trồi lên. Thanh tiến độ đọc trên cùng.
  *  - Tiêu đề mọi trang: dòng chữ lớn trồi lên, chữ viết tay "vẽ" ra.
  *  - Ảnh: tấm che kéo mở, trôi nhẹ (parallax).
- *  - Chiếc bát (.anat, ảnh thật 3 tầng): cảnh dính màn hình — cuộn để bát tách 3 tầng, từng tầng sáng lên kèm chữ,
- *    cuối cùng hơi nóng thoát qua vết khuyết.
+ *  - Chiếc bát (.anat, ảnh thật): cảnh dính màn hình — bát đóng kín mở ra 3 tầng, từng tầng (có đồ ăn) sáng lên kèm chữ,
+ *    rồi ghép kín lại và hơi nóng thoát qua vết khuyết.
  *  - Playlist: đĩa than trượt ra, bấm ▶ để quay.
  * Không có JS / bật "giảm chuyển động": mọi thứ hiện sẵn, bát tách sẵn.
  */
@@ -123,11 +123,17 @@ function anatomy() {
   const items = $(".anat__item", sec);
   const dots = $(".anat__dots li", sec);
   const hint = one(".anat__hint", sec);
-  const t1 = one(".bowl__tier--1", bowl);
-  const t2 = one(".bowl__tier--2", bowl);
+  const food = one(".bowl__food", bowl);
+  const shut = one(".bowl__shut", bowl);
+  const closed = one(".bowl__closed", bowl);
+  const lSauce = one(".bowl__layer--sauce", bowl);
+  const lHerbs = one(".bowl__layer--herbs", bowl);
+  const lPho = one(".bowl__layer--pho", bowl);
+  if (!food || !shut || !closed || !lSauce || !lHerbs || !lPho) return;
 
-  // 0 → 0.14: tách ra · 0.14–0.78: từng tầng sáng lên · cuối: hơi thoát qua vết khuyết
-  const cuts = [0.14, 0.36, 0.58, 0.78];
+  // 0 → 0.16: bát đóng kín mở ra, chuyển sang ảnh có đồ ăn · 0.16–0.74: từng tầng sáng lên
+  // 0.74 → 0.86: chuyển lại ảnh bát trống và ghép kín · cuối: hơi thoát qua vết khuyết
+  const cuts = [0.16, 0.36, 0.56, 0.86];
   let now = -2;
   const show = (step: number) => {
     if (step === now) return;
@@ -141,8 +147,8 @@ function anatomy() {
   };
   show(-1);
 
-  // Lúc đầu các tầng xếp sát nhau (khoảng cách còn một nửa), cuộn thì tách ra (xem about.css → .bowl__tier)
-  const near = { t1: 27, t2: 10 };
+  // Khi mở, mỗi tầng của bát đóng kín đi tới gần chỗ tầng có đồ ăn tương ứng (% chiều cao ảnh 806)
+  const open = { sauce: -28.5, herbs: 12.4, pho: 34.7 };
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
     scrollTrigger: {
@@ -156,10 +162,18 @@ function anatomy() {
       },
     },
   });
-  tl.fromTo(t1, { yPercent: near.t1 }, { yPercent: 0, duration: 0.14 }, 0)
-    .fromTo(t2, { yPercent: near.t2 }, { yPercent: 0, duration: 0.14 }, 0.02)
-    .fromTo(bowl, { scale: 0.95, transformOrigin: "50% 80%" }, { scale: 1, duration: 0.16 }, 0)
-    .to(bowl, { scale: 1.03, duration: 0.12 }, 0.78)
+  tl.fromTo(closed, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.005 }, 0.002)
+    .fromTo(lSauce, { yPercent: 0 }, { yPercent: open.sauce, duration: 0.12 }, 0)
+    .fromTo(lHerbs, { yPercent: 0 }, { yPercent: open.herbs, duration: 0.12 }, 0.01)
+    .fromTo(lPho, { yPercent: 0 }, { yPercent: open.pho, duration: 0.12 }, 0.01)
+    .fromTo(food, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, ease: "none" }, 0.1)
+    .fromTo(shut, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.05, ease: "none" }, 0.11)
+    .fromTo(bowl, { scale: 0.96, transformOrigin: "50% 60%" }, { scale: 1, duration: 0.14 }, 0)
+    .to(shut, { autoAlpha: 1, duration: 0.05, ease: "none" }, 0.73)
+    .to(food, { autoAlpha: 0, duration: 0.05, ease: "none" }, 0.74)
+    .to([lSauce, lHerbs, lPho], { yPercent: 0, duration: 0.08 }, 0.78)
+    .to(closed, { autoAlpha: 1, duration: 0.005 }, 0.858)
+    .to(bowl, { scale: 1.04, duration: 0.08 }, 0.78)
     .to({}, { duration: 0.1 }, 0.9);
 }
 
