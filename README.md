@@ -121,7 +121,7 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
   Mỗi đồ dùng (`"chosen"`) là một danh sách ảnh: ảnh đầu là ảnh lớn, các ảnh sau xếp thành lưới (thêm/bớt ảnh chỉ cần sửa danh sách).
 - **Playlist Spotify**: dán link playlist vào `about.json` → `"playlist"` → `"url"` (vd. `https://open.spotify.com/playlist/...`).
   Nút "Open in Spotify" và trình phát Spotify tự hiện. Danh sách bài `"tracks"` là chữ hiện sẵn trên thẻ.
-- **Chiếc bát vẽ bằng code** (tách tầng khi cuộn): `src/components/BowlArt.astro`. Hiệu ứng: `src/scripts/about.ts`. Giao diện: `src/styles/about.css`.
+- **Chiếc bát bằng ảnh thật** (tách tầng khi cuộn): `src/components/BowlPhoto.astro`, ảnh 3 tầng đã tách nền ở `src/assets/about/tiers/` (sauce.png, herbs.png, pho.png — PNG nền trong suốt). Hiệu ứng: `src/scripts/about.ts`. Giao diện: `src/styles/about.css`.
 - Dòng đầu trang kiểu tạp chí ("PHO U Journal … № 01 — 04"): `src/components/Folio.astro`.
 - Chữ viết tay "a little more of", "one was made,", "the rest were", "now playing" là ảnh trong `public/type/` (xuất từ Canva).
 

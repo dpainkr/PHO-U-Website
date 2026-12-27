@@ -3,8 +3,8 @@
  *  - Bìa: ảnh thu nhỏ dần, tên tạp chí và tiêu đề trồi lên. Thanh tiến độ đọc trên cùng.
  *  - Tiêu đề mọi trang: dòng chữ lớn trồi lên, chữ viết tay "vẽ" ra.
  *  - Ảnh: tấm che kéo mở, trôi nhẹ (parallax).
- *  - Chiếc bát (.anat): cảnh dính màn hình — cuộn để bát tách 3 tầng, từng tầng sáng lên kèm chữ,
- *    rồi ghép lại và hơi nóng thoát qua vết khuyết.
+ *  - Chiếc bát (.anat, ảnh thật 3 tầng): cảnh dính màn hình — cuộn để bát tách 3 tầng, từng tầng sáng lên kèm chữ,
+ *    cuối cùng hơi nóng thoát qua vết khuyết.
  *  - Playlist: đĩa than trượt ra, bấm ▶ để quay.
  * Không có JS / bật "giảm chuyển động": mọi thứ hiện sẵn, bát tách sẵn.
  */
@@ -117,16 +117,16 @@ function run() {
 /* ---------- Chiếc bát tách tầng ---------- */
 function anatomy() {
   const sec = one(".anat");
-  const svg = sec && one<SVGSVGElement>(".bowl", sec);
-  if (!sec || !svg) return;
+  const bowl = sec && one(".bowl", sec);
+  if (!sec || !bowl) return;
   sec.classList.add("is-live");
   const items = $(".anat__item", sec);
   const dots = $(".anat__dots li", sec);
   const hint = one(".anat__hint", sec);
-  const t1 = one(".bowl__tier--1", svg);
-  const t2 = one(".bowl__tier--2", svg);
+  const t1 = one(".bowl__tier--1", bowl);
+  const t2 = one(".bowl__tier--2", bowl);
 
-  // 0 → 0.14: tách ra · 0.14–0.78: từng tầng · 0.78 → 0.9: ghép lại · cuối: hơi thoát qua vết khuyết
+  // 0 → 0.14: tách ra · 0.14–0.78: từng tầng sáng lên · cuối: hơi thoát qua vết khuyết
   const cuts = [0.14, 0.36, 0.58, 0.78];
   let now = -2;
   const show = (step: number) => {
@@ -135,13 +135,14 @@ function anatomy() {
     items.forEach((el, i) => el.classList.toggle("is-on", i === step));
     dots.forEach((el, i) => el.classList.toggle("is-on", i === step));
     hint?.classList.toggle("is-gone", step >= 0);
-    if (step >= 0 && step < 3) svg.dataset.focus = String(step + 1);
-    else delete svg.dataset.focus;
-    svg.classList.toggle("is-steam", step === 3);
-    svg.classList.toggle("is-steam-top", step === 3);
+    if (step >= 0 && step < 3) bowl.dataset.focus = String(step + 1);
+    else delete bowl.dataset.focus;
+    bowl.classList.toggle("is-steam", step === 3);
   };
   show(-1);
 
+  // Lúc đầu các tầng xếp sát nhau (khoảng cách còn một nửa), cuộn thì tách ra (xem about.css → .bowl__tier)
+  const near = { t1: 27, t2: 10 };
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
     scrollTrigger: {
@@ -155,12 +156,10 @@ function anatomy() {
       },
     },
   });
-  tl.to(t1, { y: -96, duration: 0.14 }, 0)
-    .to(t2, { y: -50, duration: 0.14 }, 0.02)
-    .fromTo(svg, { scale: 0.9, transformOrigin: "50% 70%" }, { scale: 1, duration: 0.16 }, 0)
-    .to(t1, { y: 0, duration: 0.12 }, 0.78)
-    .to(t2, { y: 0, duration: 0.12 }, 0.79)
-    .to(svg, { scale: 1.04, duration: 0.12 }, 0.78)
+  tl.fromTo(t1, { yPercent: near.t1 }, { yPercent: 0, duration: 0.14 }, 0)
+    .fromTo(t2, { yPercent: near.t2 }, { yPercent: 0, duration: 0.14 }, 0.02)
+    .fromTo(bowl, { scale: 0.95, transformOrigin: "50% 80%" }, { scale: 1, duration: 0.16 }, 0)
+    .to(bowl, { scale: 1.03, duration: 0.12 }, 0.78)
     .to({}, { duration: 0.1 }, 0.9);
 }
 

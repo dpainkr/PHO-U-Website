@@ -5,7 +5,7 @@
  *   01 Bìa · 02 Mục lục · 03 From Clay to Table · 04 Hands · 05 Time · 06 Fire
  *   07 Chiếc bát (cuộn để tách 3 tầng) · 08 Portraits · 09 Objects · 10–15 từng đồ dùng · 16 Playlist
  * Chữ: src/data/about.json (theo ngôn ngữ). Ảnh: src/assets/about/ (tên file ghi trong about.json → "photos").
- * Hình vẽ chiếc bát: src/components/BowlArt.astro. Hiệu ứng: src/scripts/about.ts. Giao diện: src/styles/about.css.
+ * Chiếc bát bằng ảnh thật (3 tầng tách nền): src/components/BowlPhoto.astro. Hiệu ứng: src/scripts/about.ts. Giao diện: src/styles/about.css.
  */
 import { Picture } from "astro:assets";
 import "../styles/fonts.css";
@@ -18,7 +18,7 @@ import fontSans from "@fontsource/inter-tight/files/inter-tight-latin-400-normal
 import fontSansBold from "@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url";
 import Menu from "../components/Menu.astro";
 import Glyph from "../components/Glyph.astro";
-import BowlArt from "../components/BowlArt.astro";
+import BowlPhoto from "../components/BowlPhoto.astro";
 import Folio from "../components/Folio.astro";
 import Alt from "../components/Alt.astro";
 import LangSwitch from "../components/LangSwitch.astro";
@@ -242,7 +242,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         <div class="anat">
           <div class="anat__stick">
             <div class="anat__art">
-              <BowlArt id="b1" label={a.made.title} />
+              <BowlPhoto label={a.made.title} />
               <ol class="anat__dots" aria-hidden="true">{a.made.tiers.map(() => <li />)}</ol>
             </div>
             <ol class="anat__list">

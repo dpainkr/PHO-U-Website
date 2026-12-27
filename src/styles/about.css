@@ -150,66 +150,92 @@
 
 /* ---------- 07 · Chiếc bát ---------- */
 
-/* Hình chiếc bát */
+/* Chiếc bát bằng ảnh thật: 3 tầng xếp dọc, vị trí đứng yên = đã tách tầng
+   (tọa độ theo ảnh bề ngang 1000: sốt cao 475, rau 640, phở 644, mỗi tầng cách nhau 130) */
 .bowl {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-.bowl__shadow {
-  fill: #000;
-  opacity: 0.4;
-}
-.bowl__body {
-  stroke: rgba(255, 251, 221, 0.55);
-  stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
-}
-.bowl__ring {
-  fill: none;
-  stroke: rgba(40, 30, 20, 0.28);
-  stroke-width: 0.6;
-}
-.bowl__lip {
-  fill: none;
-  stroke: rgba(255, 251, 221, 0.5);
-  stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
-}
-.bowl__notch {
-  fill: #191410;
-  stroke: rgba(255, 251, 221, 0.35);
-  stroke-width: 0.5;
-}
-.bowl__noodle {
-  fill: none;
-  stroke: #f2e3bb;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  opacity: 0.85;
-}
-.bowl__sprout {
-  fill: none;
-  stroke: #efe8c8;
-  stroke-width: 2.2;
-  stroke-linecap: round;
 }
 .bowl__tier {
-  transition: opacity 0.6s;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transition: filter 0.6s;
+}
+.bowl__tier img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.55));
+}
+.bowl__tier--1 {
+  top: 0;
+  left: 7%;
+  width: 86%;
+}
+.bowl__tier--2 {
+  top: 28%;
+}
+.bowl__tier--3 {
+  top: 59.46%;
+}
+/* bóng đổ trên mặt bàn */
+.bowl__ground {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -3%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+/* vòng tròn chỉ vào vết khuyết (hiện ở bước "Room to breathe") */
+.bowl__pin {
+  position: absolute;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin: calc(-8 * var(--u)) 0 0 calc(-8 * var(--u));
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.is-steam .bowl__pin {
+  opacity: 1;
+  animation: pin 1.8s ease-out infinite;
+}
+@keyframes pin {
+  0% {
+    transform: scale(0.6);
+    box-shadow: 0 0 0 0 rgba(255, 251, 221, 0.6);
+  }
+  70%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 calc(12 * var(--u)) rgba(255, 251, 221, 0);
+  }
+}
+.bowl__steam {
+  position: absolute;
+  width: 13%;
+  overflow: visible;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
 }
 .bowl__steam path {
   fill: none;
   stroke: var(--cream);
-  stroke-width: 1.6;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-dasharray: 34 66;
   stroke-dashoffset: 100;
   opacity: 0;
 }
 /* hơi bốc lên (bật bằng lớp trên thẻ cha) */
-.is-steam .bowl__steam:not(.bowl__steam--top) path,
-.is-steam-top .bowl__steam--top path {
+.is-steam .bowl__steam path {
   animation: steam 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 .bowl__steam path:nth-child(2) {
@@ -235,15 +261,9 @@
 }
 .anat__art {
   position: relative;
-  width: min(100%, calc(300 * var(--u)));
-  aspect-ratio: 250 / 345;
+  width: min(100%, calc(250 * var(--u)));
+  aspect-ratio: 1000 / 1589;
   margin: 0 auto;
-}
-.anat:not(.is-live) .bowl__tier--1 {
-  transform: translateY(-96px);
-}
-.anat:not(.is-live) .bowl__tier--2 {
-  transform: translateY(-50px);
 }
 .anat__dots {
   display: none;
@@ -294,7 +314,7 @@
 }
 .anat.is-live .anat__art {
   width: auto;
-  height: min(54svh, calc(390 * var(--u)));
+  height: min(60svh, calc(470 * var(--u)));
   flex: none;
 }
 .anat.is-live .anat__dots {
@@ -375,7 +395,7 @@
 .anat [data-focus="1"] .bowl__tier:not(.bowl__tier--1),
 .anat [data-focus="2"] .bowl__tier:not(.bowl__tier--2),
 .anat [data-focus="3"] .bowl__tier:not(.bowl__tier--3) {
-  opacity: 0.25;
+  filter: brightness(0.32) saturate(0.6);
 }
 
 /* Ảnh bát thật + người làm */
@@ -1467,6 +1487,7 @@
 /* ---------- Giảm chuyển động ---------- */
 @media (prefers-reduced-motion: reduce) {
   .bowl__steam path,
+  .bowl__pin,
   .avinyl__label,
   .aeq i,
   .anat__hint svg,

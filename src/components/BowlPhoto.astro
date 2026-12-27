@@ -1,0 +1,45 @@
+---
+/**
+ * Chiếc bát phở PHO U bằng ảnh thật: 3 tầng (sốt · rau · phở) đã tách nền, xếp chồng theo chiều dọc.
+ * Ảnh ở src/assets/about/tiers/ (sauce.png, herbs.png, pho.png — nền trong suốt).
+ * Vị trí đứng yên (CSS) là "đã tách tầng"; trang About (about.ts) xếp sát các tầng rồi tách ra khi cuộn.
+ * (Không ghép kín: 3 ảnh chụp ở các góc khác nhau nên ghép kín trông không thật.)
+ * Hơi nóng (.bowl__steam) bốc lên từ vết khuyết của tầng rau và tầng phở.
+ */
+import { Image } from "astro:assets";
+import sauce from "../assets/about/tiers/sauce.png";
+import herbs from "../assets/about/tiers/herbs.png";
+import pho from "../assets/about/tiers/pho.png";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: cls = "", label = "" } = Astro.props;
+
+// Tầng dưới vẽ trước, tầng trên vẽ sau (đè lên)
+const tiers = [
+  { n: 3, src: pho, steam: { x: 33, y: 68 } },
+  { n: 2, src: herbs, steam: { x: 12, y: 50 } },
+  { n: 1, src: sauce },
+];
+const steam = "M0 0c-3-8 5-12 2-20s-6-12-2-20";
+---
+
+<div class:list={["bowl", cls]} role="img" aria-label={label}>
+  <span class="bowl__ground" aria-hidden="true"></span>
+  {
+    tiers.map((t) => (
+      <div class:list={["bowl__tier", `bowl__tier--${t.n}`]}>
+        <Image src={t.src} alt="" widths={[360, 640, 1000].filter((w) => w <= t.src.width)} sizes="(max-width: 520px) 70vw, 340px" format="webp" quality={82} />
+        {t.steam && <span class="bowl__pin" style={`left:${t.steam.x}%;top:${t.steam.y}%`} aria-hidden="true" />}
+        {t.steam && (
+          <svg class="bowl__steam" style={`left:${t.steam.x}%;top:${t.steam.y}%`} viewBox="-8 -44 16 46" aria-hidden="true">
+            <path d={steam} pathLength="100" />
+            <path d={steam} pathLength="100" transform="translate(4 -2)" />
+          </svg>
+        )}
+      </div>
+    ))
+  }
+</div>
