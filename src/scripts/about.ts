@@ -1,7 +1,5 @@
 /**
  * Trang ABOUT US (PHO U Journal): hiệu ứng khi cuộn (GSAP + ScrollTrigger).
- *  - Lật trang (sheets): cuộn để mở bìa như mở tạp chí; mỗi tờ sau trượt lên phủ tờ trước,
- *    mép trên cong như giấy đang lật, tờ bị phủ tối dần và lùi lại.
  *  - Bìa: ảnh thu nhỏ dần, tên tạp chí và tiêu đề trồi lên. Thanh tiến độ đọc trên cùng.
  *  - Tiêu đề mọi trang: dòng chữ lớn trồi lên, chữ viết tay "vẽ" ra.
  *  - Ảnh: tấm che kéo mở, trôi nhẹ (parallax).
@@ -36,9 +34,6 @@ if (player && btn) {
 if (!reduce) run();
 
 function run() {
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  sheets();
-
   /* Thanh tiến độ */
   gsap.to(".aprog i", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
@@ -52,6 +47,8 @@ function run() {
     .fromTo(".jcover__lines .mkick", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.7)
     .fromTo(".jcover__title .mline > span", { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.8)
     .fromTo(".jcover__lines li, .jcover__open", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.07 }, 1.1);
+  // ảnh bìa lùi chậm hơn khi cuộn đi
+  gsap.to(".jcover__pic", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".jcover", start: "top top", end: "bottom top", scrub: true } });
 
   /* Chữ lớn của các trang: trồi lên khi cuộn tới */
   $(".mline").forEach((m) => {
@@ -115,56 +112,6 @@ function run() {
 
   // ảnh tải xong làm đổi chiều cao trang → tính lại vị trí các cảnh
   window.addEventListener("load", () => ScrollTrigger.refresh());
-}
-
-/* ---------- Lật trang: mở bìa + tờ sau phủ tờ trước ---------- */
-function sheets() {
-  const book = one(".jbook");
-  const list = $(".jsheet");
-  const wrap = one(".jopen");
-  const cover = one(".jcover");
-  const room = one(".jopen__room");
-  if (!book || !wrap || !cover || !room || list.length < 2) return;
-
-  book.classList.add("is-fx");
-  // tờ sau nằm trên tờ trước
-  list.forEach((s, i) => (s.style.zIndex = String(i + 1)));
-  // chiều cao từng tờ → CSS tính chỗ "dính" (đáy tờ chạm đáy màn hình)
-  const measure = () => list.forEach((s) => s.style.setProperty("--h", `${s.offsetHeight}px`));
-  measure();
-  const ro = new ResizeObserver(measure);
-  list.forEach((s) => ro.observe(s));
-  // lúc ScrollTrigger đo vị trí các cảnh: tạm bỏ "dính" để đo đúng chỗ thật
-  ScrollTrigger.addEventListener("refreshInit", () => book.classList.add("is-measuring"));
-  ScrollTrigger.addEventListener("refresh", () => book.classList.remove("is-measuring"));
-
-  // Mở bìa: xoay quanh gáy trái trong lúc cuộn hết khoảng trống (.jopen__room)
-  gsap.fromTo(
-    wrap,
-    { "--open": 0 },
-    {
-      "--open": 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: wrap,
-        start: "top top",
-        end: () => `+=${room.offsetHeight}`,
-        scrub: true,
-        // bìa đã mở hết: ẩn hẳn để bấm được các mục bên dưới
-        onLeave: () => cover.classList.add("is-gone"),
-        onEnterBack: () => cover.classList.remove("is-gone"),
-      },
-    },
-  );
-
-  // Tờ sau trượt lên: mép trên cong rồi phẳng lại; tờ trước tối dần và lùi lại
-  list.forEach((s, i) => {
-    if (!i) return;
-    gsap
-      .timeline({ scrollTrigger: { trigger: s, start: "top bottom", end: "top top", scrub: true } })
-      .fromTo(list[i - 1], { "--sink": 0 }, { "--sink": 1, ease: "none" }, 0)
-      .fromTo(s, { "--lift": 1 }, { "--lift": 0, ease: "power2.out" }, 0);
-  });
 }
 
 /* ---------- Chiếc bát tách tầng ---------- */

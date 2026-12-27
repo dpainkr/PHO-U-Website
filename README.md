@@ -112,8 +112,6 @@ Trang `/menu/` (file `src/views/MenuPage.astro`): cuộn dọc, mỗi màn hình
 Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối (ảnh).
 01 Bìa · 02 Mục lục · 03 From Clay to Table · 04 Hands · 05 Time · 06 Fire · 07 Chiếc bát · 08 Portraits · 09 Objects · 10–15 từng đồ dùng · 16 Playlist.
 
-- **Hiệu ứng lật trang** (`src/scripts/about.ts` → `sheets()`, giao diện ở cuối `src/styles/about.css`): cuộn để mở bìa như mở tạp chí;
-  mỗi tờ sau trượt lên phủ tờ trước, mép trên cong như giấy đang lật. Máy bật "giảm chuyển động" thì trang cuộn bình thường.
 
 - **Chữ trên trang**: `src/data/about.json`, chia ba phần `"ko"`, `"en"`, `"vi"`.
   Đoạn "From Clay to Table / 흙에서 식탁까지 / Từ đất đến bàn ăn" đã có đủ 3 thứ tiếng; phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh.

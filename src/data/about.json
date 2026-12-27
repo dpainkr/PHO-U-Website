@@ -2,17 +2,17 @@
   "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang; mỗi đồ dùng ở 'chosen' là một danh sách ảnh, ảnh đầu là ảnh lớn). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: dán link Spotify vào 'playlist.url' thì nút 'Open in Spotify' và trình phát Spotify tự hiện.",
   "photos": {
     "cover": "portrait-red",
-    "feature": "time-rows",
+    "feature": "hands-throw",
     "chapters": {
       "hands": [
-        "hands-throw",
         "hands-floor",
-        "hands-trim"
+        "hands-trim",
+        "thrown"
       ],
       "time": [
-        "thrown",
         "dried",
-        "time-shelf"
+        "time-shelf",
+        "time-rows"
       ],
       "fire": [
         "fired",
@@ -201,7 +201,7 @@
         "시간,",
         "그리고 불."
       ],
-      "alt": "Unglazed bowls with their notches, resting in rows"
+      "alt": "Clay-covered hands throwing a bowl on the wheel"
     },
     "chapters": [
       {
@@ -211,14 +211,14 @@
         "sub": "손길",
         "lead": "한 덩이의 흙이 장인의 손끝에서 그릇이 된다.",
         "figs": [
-          "Centering. Every tier begins as one lump of clay on the wheel.",
           "Pressing the floor of the bowl flat and true.",
-          "Trimming the foot once the clay has firmed."
+          "Trimming the foot once the clay has firmed.",
+          "Freshly thrown, left to rest on boards."
         ],
         "alts": [
-          "Clay-covered hands throwing a bowl on the wheel",
           "Hands pressing the base of a bowl on the wheel",
-          "Trimming the foot of a bowl with a loop tool"
+          "Trimming the foot of a bowl with a loop tool",
+          "Freshly thrown bowls resting on boards"
         ]
       },
       {
@@ -228,14 +228,14 @@
         "sub": "시간",
         "lead": "부드러운 곡선과 은은한 유약의 빛깔에는 오랜 세월 흙을 마주하며 쌓아 온 장인의 섬세한 감각과 묵묵한 정성이 깃들어 있다.",
         "figs": [
-          "Left to rest on boards until the clay is ready.",
           "Drying on racks, tier by tier.",
-          "Bisque bowls, each with its notch."
+          "Waiting on the shelf, pale and dry.",
+          "Row after row, each with its notch."
         ],
         "alts": [
-          "Freshly thrown bowls resting on boards",
           "Bowls drying on stacked racks",
-          "Rows of white bisque bowls with notches"
+          "Bowls waiting on a shelf",
+          "Rows of pale bowls, each with a notch"
         ]
       },
       {
@@ -510,7 +510,7 @@
         "time,",
         "and fire."
       ],
-      "alt": "Unglazed bowls with their notches, resting in rows"
+      "alt": "Clay-covered hands throwing a bowl on the wheel"
     },
     "chapters": [
       {
@@ -520,14 +520,14 @@
         "sub": "",
         "lead": "In the hands of an artisan, a lump of clay becomes a bowl.",
         "figs": [
-          "Centering. Every tier begins as one lump of clay on the wheel.",
           "Pressing the floor of the bowl flat and true.",
-          "Trimming the foot once the clay has firmed."
+          "Trimming the foot once the clay has firmed.",
+          "Freshly thrown, left to rest on boards."
         ],
         "alts": [
-          "Clay-covered hands throwing a bowl on the wheel",
           "Hands pressing the base of a bowl on the wheel",
-          "Trimming the foot of a bowl with a loop tool"
+          "Trimming the foot of a bowl with a loop tool",
+          "Freshly thrown bowls resting on boards"
         ]
       },
       {
@@ -537,14 +537,14 @@
         "sub": "",
         "lead": "Its gentle curves and delicate glaze reflect the artisan’s quiet devotion and a sensibility refined through years of working with clay.",
         "figs": [
-          "Left to rest on boards until the clay is ready.",
           "Drying on racks, tier by tier.",
-          "Bisque bowls, each with its notch."
+          "Waiting on the shelf, pale and dry.",
+          "Row after row, each with its notch."
         ],
         "alts": [
-          "Freshly thrown bowls resting on boards",
           "Bowls drying on stacked racks",
-          "Rows of white bisque bowls with notches"
+          "Bowls waiting on a shelf",
+          "Rows of pale bowls, each with a notch"
         ]
       },
       {
@@ -819,7 +819,7 @@
         "thời gian",
         "và lửa."
       ],
-      "alt": "Unglazed bowls with their notches, resting in rows"
+      "alt": "Clay-covered hands throwing a bowl on the wheel"
     },
     "chapters": [
       {
@@ -829,14 +829,14 @@
         "sub": "Bàn tay",
         "lead": "Từ một khối đất, chiếc bát thành hình dưới đôi bàn tay người nghệ nhân.",
         "figs": [
-          "Centering. Every tier begins as one lump of clay on the wheel.",
           "Pressing the floor of the bowl flat and true.",
-          "Trimming the foot once the clay has firmed."
+          "Trimming the foot once the clay has firmed.",
+          "Freshly thrown, left to rest on boards."
         ],
         "alts": [
-          "Clay-covered hands throwing a bowl on the wheel",
           "Hands pressing the base of a bowl on the wheel",
-          "Trimming the foot of a bowl with a loop tool"
+          "Trimming the foot of a bowl with a loop tool",
+          "Freshly thrown bowls resting on boards"
         ]
       },
       {
@@ -846,14 +846,14 @@
         "sub": "Thời gian",
         "lead": "Trong từng đường cong mềm mại và sắc men dịu nhẹ là sự tinh tế được hun đúc qua năm tháng, cùng lòng tận tâm thầm lặng của người nghệ nhân dành cho đất.",
         "figs": [
-          "Left to rest on boards until the clay is ready.",
           "Drying on racks, tier by tier.",
-          "Bisque bowls, each with its notch."
+          "Waiting on the shelf, pale and dry.",
+          "Row after row, each with its notch."
         ],
         "alts": [
-          "Freshly thrown bowls resting on boards",
           "Bowls drying on stacked racks",
-          "Rows of white bisque bowls with notches"
+          "Bowls waiting on a shelf",
+          "Rows of pale bowls, each with a notch"
         ]
       },
       {

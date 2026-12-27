@@ -4,7 +4,6 @@
  * Trang giấy (nền kem, chữ nâu) xen kẽ trang tối (ảnh):
  *   01 Bìa · 02 Mục lục · 03 From Clay to Table · 04 Hands · 05 Time · 06 Fire
  *   07 Chiếc bát (cuộn để tách 3 tầng) · 08 Portraits · 09 Objects · 10–15 từng đồ dùng · 16 Playlist
- * Mỗi "tờ" (.jsheet) trượt lên phủ tờ trước khi cuộn; bìa mở ra như mở tạp chí (about.ts, chỉ khi có JS).
  * Chữ: src/data/about.json (theo ngôn ngữ). Ảnh: src/assets/about/ (tên file ghi trong about.json → "photos").
  * Hình vẽ chiếc bát: src/components/BowlArt.astro. Hiệu ứng: src/scripts/about.ts. Giao diện: src/styles/about.css.
  */
@@ -88,8 +87,6 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
     <div class="jgrain" aria-hidden="true"></div>
 
     <main class="jbook">
-      <!-- Bìa + mục lục: khi cuộn, bìa mở ra như mở tạp chí, lộ trang mục lục phía sau (about.ts thêm .is-fx) -->
-      <div class="jopen jsheet">
       <!-- ========== 01 · Bìa ========== -->
       <section class="jp jp--dark jcover" aria-labelledby="cover-title">
         <div class="jcover__pic" aria-hidden="false">
@@ -112,8 +109,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       </section>
 
       <!-- ========== 02 · Mục lục ========== -->
-      <span class="jopen__mark" id="contents" aria-hidden="true"></span>
-      <section class="jp jp--paper jcont" aria-labelledby="contents-title">
+      <section class="jp jp--paper jcont" id="contents" aria-labelledby="contents-title">
         <Folio name={J.name} issue={J.issue} page={2} label={a.contents.label} />
         <div class="ahead">
           <Glyph name="a-little-of" label="a little more of" class="ahead__script" />
@@ -153,11 +149,8 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         </dl>
       </section>
 
-      <div class="jopen__room" aria-hidden="true"></div>
-      </div>
-
       <!-- ========== 03 · From Clay to Table ========== -->
-      <section class="jp jp--dark jfeat jsheet" id="feature" aria-labelledby="feature-title">
+      <section class="jp jp--dark jfeat" id="feature" aria-labelledby="feature-title">
         <div class="jfeat__pic apic" data-par>
           <Picture src={photo(P.feature)} alt={a.feature.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
         </div>
@@ -188,7 +181,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
         a.chapters.map((c, ci) => {
           const pics = P.chapters[c.id as keyof typeof P.chapters];
           return (
-            <section class:list={["jp", ci % 2 ? "jp--dark" : "jp--paper", "jchap", `jchap--${c.id}`, "jsheet"]} id={c.id} aria-labelledby={`${c.id}-title`}>
+            <section class:list={["jp", ci % 2 ? "jp--dark" : "jp--paper", "jchap", `jchap--${c.id}`]} id={c.id} aria-labelledby={`${c.id}-title`}>
               <Folio name={J.name} issue={J.issue} page={4 + ci} label={a.feature.title} />
               <header class="jchap__head">
                 <span class="jchap__roman" data-rv>
@@ -236,7 +229,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       }
 
       <!-- ========== 07 · Chiếc bát ========== -->
-      <section class="jp jp--dark jbowl jsheet" id="bowl" aria-labelledby="made-title">
+      <section class="jp jp--dark jbowl" id="bowl" aria-labelledby="made-title">
         <Folio name={J.name} issue={J.issue} page={7} label={a.made.label} />
         <div class="ahead ahead--sm">
           <Glyph name="one-made" label="one was made," class="ahead__script" />
@@ -292,7 +285,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       </section>
 
       <!-- ========== 08 · Portraits ========== -->
-      <section class="jp jp--paper jport jsheet" id="portraits" aria-labelledby="port-title">
+      <section class="jp jp--paper jport" id="portraits" aria-labelledby="port-title">
         <Folio name={J.name} issue={J.issue} page={8} label={a.portraits.label} />
         <p class="mkick" data-rv>{a.portraits.label}</p>
         <h2 class="jport__title" id="port-title"><span class="mline"><span>{a.portraits.title}</span></span></h2>
@@ -321,7 +314,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       </section>
 
       <!-- ========== 09 · Objects: trang mở đầu, rồi mỗi đồ dùng một trang (10–15) ========== -->
-      <section class="jp jp--dark jobjs jsheet" id="objects" aria-labelledby="chosen-title">
+      <section class="jp jp--dark jobjs" id="objects" aria-labelledby="chosen-title">
         <Folio name={J.name} issue={J.issue} page={9} label={a.chosen.label} />
         <div class="ahead ahead--sm">
           <Glyph name="rest-were" label="the rest were" class="ahead__script" />
@@ -351,7 +344,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
           const more = pics.slice(1);
           const last = i === a.chosen.pieces.length - 1;
           return (
-            <section class:list={["jp", i % 2 ? "jp--dark" : "jp--paper", "jobj", `jobj--${i % 2 ? "r" : "l"}`, "jsheet"]} id={`object-${i + 1}`} aria-labelledby={`object-${i + 1}-title`}>
+            <section class:list={["jp", i % 2 ? "jp--dark" : "jp--paper", "jobj", `jobj--${i % 2 ? "r" : "l"}`]} id={`object-${i + 1}`} aria-labelledby={`object-${i + 1}-title`}>
               <Folio name={J.name} issue={J.issue} page={10 + i} label={`${a.chosen.label} · ${pad(i + 1)} / ${pad(a.chosen.pieces.length)}`} />
               <header class="jobj__head">
                 <span class="jobj__n" data-rv>
@@ -411,7 +404,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       }
 
       <!-- ========== 10 · Playlist ========== -->
-      <section class="jp jp--paper aplay jsheet" id="playlist" aria-labelledby="play-title">
+      <section class="jp jp--paper aplay" id="playlist" aria-labelledby="play-title">
         <Folio name={J.name} issue={J.issue} page={16} label={a.playlist.kicker} />
         <div class="ahead">
           <Glyph name="now-playing" label="now playing" class="ahead__script" />
