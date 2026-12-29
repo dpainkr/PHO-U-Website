@@ -1,0 +1,337 @@
+---
+/**
+ * Bản máy tính của trang chủ: mỗi phần (section) là một slide Canva desktop 1920 × 1080
+ * (thiết kế "English" — bản desktop). Trên điện thoại khối này bị ẩn, trên máy tính thì
+ * trang mobile (.cv) bị ẩn và slide này hiện ra (xem "Bản máy tính" trong global.css).
+ *
+ * - Toạ độ (top, left, width, fs) lấy từ slide Canva desktop.
+ * - Chữ lấy chung từ src/data/content*.json (giống bản mobile). Đoạn dài dùng `wrap`: tự xuống dòng
+ *   trong bề rộng của khung Canva, nên không cần chia dòng riêng cho máy tính.
+ * - Thiết kế desktop chỉ có bản tiếng Anh và còn thiếu vài phần (trang 5 "From Clay to Table",
+ *   câu trích trang 6, ...): các phần đó được thêm theo cùng tinh thần, ghi chú ngay tại chỗ.
+ *   Bản Hàn / Việt dùng bố cục này với font và cỡ chữ theo tỉ lệ của bản mobile tương ứng.
+ */
+import T from "./T.astro";
+import Pic from "./Pic.astro";
+import Glyph from "./Glyph.astro";
+import en from "../data/content.json";
+import ko from "../data/content.ko.json";
+import vi from "../data/content.vi.json";
+import site from "../data/site.json";
+import type { Lang } from "../lib/i18n";
+
+import deskBg from "../assets/landing/desk-bg.jpg";
+import deskPho from "../assets/landing/desk-pho.jpg";
+import sea from "../assets/landing/sea.jpg";
+import hands from "../assets/landing/hands.jpg";
+import gold from "../assets/landing/gold.jpg";
+import ceramics from "../assets/landing/ceramics.jpg";
+import glass from "../assets/landing/glass.jpg";
+import clayHands from "../assets/landing/clay-hands.jpg";
+import clayBowls from "../assets/landing/clay-bowls.jpg";
+import circle from "../assets/landing/circle.jpg";
+import cups from "../assets/landing/cups.jpg";
+import bowls from "../assets/landing/bowls.jpg";
+import perfume from "../assets/landing/perfume.jpg";
+import founder from "../assets/landing/founder.jpg";
+import ripple from "../assets/landing/ripple.jpg";
+import interior from "../assets/landing/interior.jpg";
+
+interface Props {
+  n: number;
+  lang: Lang;
+}
+const { n, lang } = Astro.props;
+const K = lang === "ko";
+const V = lang === "vi";
+const t: any = K ? ko : V ? vi : en;
+/** chọn theo ngôn ngữ: (Anh, Hàn, Việt) */
+const L = <X,>(e: X, k: X, v: X): X => (K ? k : V ? v : e);
+
+const CREAM = "#fffbdd";
+const OLIVE = "#736738";
+const WHITE = "#ffffff";
+
+// Chữ viết tay (ảnh): đặt theo khung chữ trong Canva. Độ lệch giữa khung chữ và ảnh (tính bằng em)
+// đo từ bản mobile: [lệch trên, lệch ngang, căn lề s/c/e], cùng bề rộng ảnh (em) như trong Glyph.astro
+const OFF: Record<string, [number, number, "s" | "c" | "e", number]> = {
+  date: [0.3072, 0.0107, "c", 1.3275],
+  with: [0.2802, -0.0153, "c", 1.305],
+  welcome: [0.1976, 0.0153, "s", 2.61],
+  "more-less": [0.1984, -0.0953, "s", 7.4625],
+  more: [0.1837, -0.0927, "s", 3.735],
+  one: [0.6872, -0.0747, "s", 0.9675],
+  two: [0.286, -0.2713, "s", 0.9025],
+  three: [0.2657, -0.2434, "s", 1.685],
+  founder: [0.1534, 0.0316, "s", 5.83],
+  thanks: [0.2731, 0.0411, "e", 3.7275],
+};
+const g = (name: string, top: number, left: number, width: number, fs: number) => {
+  const [dt, dx, a, gw] = OFF[name];
+  const w = gw * fs;
+  const x = a === "s" ? left + dx * fs : a === "c" ? left + (width - w) / 2 + dx * fs : left + width - w + dx * fs;
+  return { top: top + dt * fs, left: x, fs };
+};
+
+// Trang 3: ba ảnh xếp chồng ở nửa phải (giống thiết kế), rộng 881.5
+const P3W = 881.5;
+const h3 = (img: { width: number; height: number }) => (img.height / img.width) * P3W;
+const half = { widths: [640, 1000, 1400], sizes: "50vw" };
+const full = { widths: [1280, 1920, 2400], sizes: "100vw" };
+---
+
+<div class="dv">
+  {
+    n === 1 && (
+      <>
+        <Pic d src={deskBg} alt="" box={[0, 0, 1920, 1080]} reveal="none" eager class="dbg" {...full} />
+        <T d z={1} tag="div" top={90} left={741.4} width={437.1} fs={42.67} lh={1.2} ls={0.05} align="center" bold upper color={CREAM} lines={t.p1.logo} />
+        <T d top={291} left={1091.7} width={252.8} fs={42.67} lh={1.2} ls={-0.05} align="end" bold color={CREAM} lines={t.p1.kicker} />
+        <T d tag="div" top={370.2} left={108} width={1704} fs={266.67} lh={0.8} ls={-0.1} align="center" font="serif" color={CREAM} lines={t.p1.title} class="hero__title" />
+        <Glyph d name="date" label={t.p1.date} {...g("date", 806, 265.8, 97.1, 64)} data-script />
+        <T d top={901.7} left={218} width={569.7} fs={41.9} lh={1} ls={-0.05} bold color={CREAM} lines={t.p1.dateText} />
+        <Glyph d name="with" label={t.p1.with} {...g("with", 806.1, 1556.9, 97.1, 64)} data-script />
+        <T d top={901.7} left={1132.3} width={569.7} fs={41.9} lh={1} ls={-0.05} align="end" bold color={CREAM} lines={t.p1.withText} />
+      </>
+    )
+  }
+
+  {
+    n === 2 && (
+      <>
+        <Pic d src={deskBg} alt="" box={[0, 0, 1920, 1080]} reveal="none" class="dbg" {...full} />
+        <Pic d src={sea} alt="The sea at Cửa Lò, Nghệ An" box={[529.2, 0, 1920, 550.8]} reveal="left" position="center 62%" {...full} />
+        <Pic d src={hands} alt="" box={[15, 1111.9, 519.8, 482.3]} widths={[641]} sizes="30vw" reveal="down" />
+        <Glyph d name="welcome" label={t.p2.script} {...g("welcome", 128.5, 340.1, 809.4, 213.33)} data-script />
+        <T d top={408.3} left={340.1} width={1239.9} fs={42.67} lh={1.2} ls={-0.025} bold upper={V} color={CREAM} lines={t.p2.kicker} />
+        <T
+          d
+          wrap
+          top={642.4}
+          left={774.1}
+          width={857.6}
+          fs={L(42.67, 38.2, 37.2)}
+          lh={L(1, 1.15, 1.2)}
+          ls={-0.04}
+          align="end"
+          font={L("serif", "ko", "vi")}
+          color={CREAM}
+          lines={t.p2.text}
+        />
+      </>
+    )
+  }
+
+  {
+    n === 3 && (
+      <>
+        <span class="dfill" style="background:var(--paper)" />
+        <Pic d src={gold} alt="" box={[0, 1038.5, P3W, h3(gold)]} reveal="down" {...half} />
+        <Pic d src={ceramics} alt={K ? "포유의 테이블 위 도자기 그릇" : "Ceramic bowls on the table at PHO U"} box={[h3(gold), 1038.5, P3W, h3(ceramics)]} reveal="left" {...half} />
+        <Pic d src={glass} alt="" box={[h3(gold) + h3(ceramics), 1038.5, P3W, h3(glass)]} reveal="up" {...half} />
+        {K ? (
+          <T d tag="h2" top={364} left={141.7} width={880} fs={60} lh={1} ls={-0.004} font="ko" color={OLIVE} lines={t.p3.title} />
+        ) : (
+          <Glyph d name="more-less" label={t.p3.script} {...g("more-less", 344, 141.7, 971.7, 115.23)} class="olive" data-script />
+        )}
+        {V && <T d tag="h2" top={486} left={141.7} width={852.8} fs={32.08} lh={1} ls={-0.075} font="vii" color={OLIVE} lines={t.p3.sub} />}
+        <T
+          d
+          wrap
+          top={L(474.8, 474.8, 546)}
+          left={136.9}
+          width={852.8}
+          fs={L(32.08, 30.8, 32.08)}
+          lh={L(0.9, 1.15, 1)}
+          ls={L(-0.075, -0.004, -0.075)}
+          bold={!K && !V}
+          font={L("sans", "ko", "vib")}
+          color={OLIVE}
+          lines={t.p3.text}
+        />
+      </>
+    )
+  }
+
+  {
+    n === 4 && (
+      <>
+        <span class="dfill" style="background:var(--paper)" />
+        <Pic d src={deskPho} alt="Phở with herbs and sauce at PHO U — 쌀국수" box={[0, 0, 720.7, 1080]} widths={[720, 1441]} sizes="40vw" reveal="up" />
+        <Glyph d name="more" label={t.p4.script} {...g("more", 285.8, 878.4, 473.7, 96)} class="olive" data-script />
+        {V && <T d top={398} left={878.4} width={863.8} fs={40} lh={1} ls={-0.07} font="vi" color={OLIVE} lines={t.p4.sub} />}
+        <T
+          d
+          wrap
+          top={L(438.3, 438.3, 470)}
+          left={878.4}
+          width={L(863.8, 880, 880)}
+          fs={L(40, 37.8, 39.2)}
+          lh={L(0.8, 1.3, 1)}
+          ls={L(-0.075, -0.075, -0.07)}
+          font={L("serif", "ko", "vi")}
+          color={OLIVE}
+          lines={t.p4.text}
+          class="p4-text"
+        />
+      </>
+    )
+  }
+
+  {
+    /* Trang 5 — chưa có trong thiết kế desktop: dựng theo bố cục trang "We carry our roots" (hai ảnh chia đôi màn hình) */
+    n === 5 && (
+      <>
+        <span class="dfill" style="background:#13100d" />
+        <Pic d src={clayHands} alt={t.p5.alt[0]} box={[27.9, -0.5, 962, 1030.7]} reveal="down" {...half} />
+        <Pic d src={clayBowls} alt={t.p5.alt[1]} box={[32.8, 960, 958.5, 1024.3]} reveal="up" {...half} />
+        <T d tag="h2" top={L(372, 380, 372)} left={451.6} width={1239.9} fs={117.33} lh={0.8} ls={-0.075} font={L("serif", "kolight", "vit")} color={CREAM} lines={t.p5.title} />
+        <T d top={L(484, 484, 484)} left={458} width={900} fs={42.67} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p5.sub} />
+        <T d top={657.9} left={971.3} width={795.6} fs={42.67} lh={1.2} ls={L(-0.025, -0.025, -0.055)} font={L("sans", "ko", "vi")} color={CREAM} lines={t.p5.list} bullets />
+        <T d top={955} left={1089.3} width={700} fs={28} lh={1.4} align="center" font="kosans" bold color={CREAM} lines={t.p5.caption} />
+      </>
+    )
+  }
+
+  {
+    n === 6 && (
+      <>
+        <span class="dfill" style="background:var(--paper)" />
+        <Pic d src={circle} alt="" box={[-187.4, 232.6, 1454.7, 1454.7]} reveal="none" widths={[900, 1400, 1804]} sizes="76vw" class="d6-circle" />
+        <T d top={180} left={723.1} width={473.7} fs={L(48, 34, 48)} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p6.kicker} />
+        {(K || V) && (
+          <T d top={L(0, 226, 240)} left={523.1} width={873.7} fs={L(0, 45.7, 37.1)} lh={1.2} ls={-0.025} align="center" bold={V} font={L("sans", "ko", "sans")} color={CREAM} lines={t.p6.sub} />
+        )}
+        <T
+          d
+          tag="h2"
+          top={L(265, 300, 300)}
+          left={321}
+          width={1278}
+          fs={L(117.33, 78, 84)}
+          lh={L(0.8, 1.13, 1)}
+          ls={L(-0.075, -0.004, -0.075)}
+          align="center"
+          font={L("serif", "ko", "vit")}
+          color={CREAM}
+          lines={t.p6.title}
+        />
+        <T
+          d
+          wrap
+          top={L(612, 580, 545)}
+          left={411}
+          width={1098.1}
+          fs={L(37.33, 36.5, 37)}
+          lh={1.2}
+          ls={L(-0.025, -0.025, -0.05)}
+          align="center"
+          font={L("sans", "ko", "vi")}
+          color={CREAM}
+          lines={t.p6.text}
+        />
+        {/* câu trích: không có trong thiết kế desktop → đặt ở phần dưới của vòng tròn */}
+        <T d wrap top={L(992, 985, 975)} left={360} width={1200} fs={L(32, 34, 40)} lh={1.3} ls={-0.03} align="center" bold={!K && !V} font={L("sans", "ko", "vic")} color={CREAM} lines={t.p6.quote} />
+      </>
+    )
+  }
+
+  {
+    n === 7 && (
+      <>
+        <span class="dfill" style="background:#13100d" />
+        <Pic d src={cups} alt="Glass cups" box={[27.9, -0.5, 962, 1030.7]} reveal="down" {...half} />
+        <Pic d src={bowls} alt="Ceramic bowls" box={[32.8, 960, 958.5, 1024.3]} reveal="up" {...half} />
+        <T d tag="h2" top={227} left={451.6} width={1239.9} fs={117.33} lh={L(0.8, 0.8, 1)} ls={L(-0.075, -0.075, -0.083)} font={L("serif", "serif", "vit")} color={CREAM} lines={t.p7.title} />
+        <T d top={579.9} left={960} width={900} fs={42.67} lh={1.2} ls={-0.025} bold color={CREAM} lines={t.p7.listTitle} />
+        <T d top={657.9} left={971.3} width={900} fs={42.67} lh={1.2} ls={-0.025} font={L("sans", "ko", "sans")} color={CREAM} lines={t.p7.list} bullets />
+      </>
+    )
+  }
+
+  {
+    n === 8 && (
+      <>
+        <Pic d src={perfume} alt="" box={[0, 0, 1920, 1080]} reveal="none" position="center bottom" class="d8-img" {...full} />
+        <T d top={622.3} left={431.2} width={473.7} fs={L(42.67, 55, 42.67)} lh={1.2} ls={-0.025} align="center" bold color={CREAM} lines={t.p8.kicker} />
+        <T
+          d
+          tag="h2"
+          top={L(673.3, 690, 673.3)}
+          left={134.8}
+          width={1146.8}
+          fs={L(117.33, 128, 117.33)}
+          lh={L(0.8, 1.05, 0.8)}
+          ls={L(-0.075, 0.015, -0.075)}
+          align="center"
+          font={L("serif", "kot", "vit")}
+          color={CREAM}
+          lines={t.p8.title}
+        />
+      </>
+    )
+  }
+
+  {
+    n === 9 && (
+      <>
+        <Pic d src={deskBg} alt="" box={[0, 0, 1920, 1080]} reveal="none" class="dbg" {...full} />
+        <T d tag="h2" top={205.6} left={208} width={1472.1} fs={117.33} lh={0.8} ls={-0.075} font="serif" color={CREAM} lines={t.p9.title} />
+        <Glyph d name="one" label={t.p9.items[0].n} {...g("one", 501.1, 208, 126.9, 82.67)} data-script />
+        <Glyph d name="two" label={t.p9.items[1].n} {...g("two", 501.1, 727.6, 126.9, 80)} data-script />
+        <Glyph d name="three" label={t.p9.items[2].n} {...g("three", 501.1, 1247.2, 126.9, 80)} data-script />
+        {[235.7, 755.3, 1274.9].map((left, i) => (
+          <T d top={609.9} left={left} width={500} fs={42.67} lh={1.2} ls={-0.025} font={L("sans", "ko", "sans")} color={CREAM} lines={t.p9.items[i].lines} />
+        ))}
+      </>
+    )
+  }
+
+  {
+    /* Trang Founder: chữ bản mobile dài hơn thiết kế desktop → các mục bên dưới được dời xuống cho vừa */
+    n === 10 && (
+      <>
+        <span class="dfill" style="background:#a6a6a6" />
+        <Pic d src={ripple} alt="" box={[0, 1033, 887, 1080]} widths={[931]} sizes="46vw" reveal="up" />
+        <Pic d src={founder} alt="Park Taejung 박태중" box={[108, 108, 327.7, 305.5]} widths={[403]} sizes="17vw" reveal="right" />
+        <T d top={120.8} left={490.2} width={400} fs={30.67} lh={0.99} font={L("body", "kosans", "kosans")} bold upper color={WHITE} lines={t.p10.name} />
+        <Glyph d name="founder" label={t.p10.title} {...g("founder", 187.3, 490.2, 542.8, 89.34)} class="white" data-script />
+        <T d top={465.4} left={108} width={400.9} fs={24} lh={0.99} font={L("body", "kosans", "kosans")} bold upper color={WHITE} lines={t.p10.aboutLabel} />
+        <T d wrap top={505.3} left={108} width={788.1} fs={L(24, 24, 25)} lh={L(1.18, 1.3, 1.18)} align="justify" font={L("body", "ko", "vi")} color={WHITE} lines={t.p10.bio} />
+        {[
+          [L(700, 712, 712), t.p10.kitchenLabel, t.p10.kitchen, 1.24],
+          [L(845, 850, 860), t.p10.januaryLabel, t.p10.january, 1.18],
+          [L(960, 962, 975), t.p10.learningLabel, t.p10.learning, 1.18],
+        ].map(([top, label, text, lh]) => (
+          <>
+            <T d top={top as number} left={108} width={280} fs={24} lh={0.99} font={L("body", "kosans", "kosans")} bold upper={V} color={WHITE} lines={label as string[]} />
+            <T d wrap top={top as number} left={406.3} width={580} fs={L(23, 22, 23)} lh={lh as number} align="justify" font={L("body", "ko", "vi")} color={WHITE} lines={text as string[][]} />
+          </>
+        ))}
+        {/* bản Việt có thêm câu trích: đặt trên ảnh mặt nước */}
+        {V && <T d wrap sx={0.7} top={108} left={1110} width={730} fs={44} lh={1.17} ls={-0.045} font="vic" color={WHITE} lines={t.p10.quote} />}
+      </>
+    )
+  }
+
+  {
+    n === 11 && (
+      <>
+        <Pic d src={deskBg} alt="" box={[0, 0, 1920, 1080]} reveal="none" class="dbg" {...full} />
+        <T d top={272.6} left={511.5} width={485.9} fs={42.67} lh={1.2} ls={-0.05} bold color={CREAM} lines={t.p11.kicker} />
+        <T d tag="h2" top={332.2} left={371.7} width={1176.7} fs={282.15} lh={0.8} ls={-0.075} align="center" font="serif" color={CREAM} lines={t.p11.title} />
+        <Glyph d name="thanks" label={t.p11.script} {...g("thanks", 585.4, 851.8, 508.9, 98.75)} data-script />
+        <T d top={939} left={741.4} width={437.1} fs={28} lh={1.2} ls={0.05} align="center" bold upper color={CREAM} lines={t.p11.instagram} href={site.instagram} />
+      </>
+    )
+  }
+
+  {
+    n === 12 && (
+      <>
+        <Pic d src={deskBg} alt="" box={[0, 0, 1920, 1080]} reveal="none" class="dbg" {...full} />
+        <Pic d src={interior} alt="Inside PHO U Seongsu" box={[179.5, 419.3, 1081.4, 720.9]} widths={[1080, 1680]} sizes="56vw" reveal="up" />
+      </>
+    )
+  }
+</div>

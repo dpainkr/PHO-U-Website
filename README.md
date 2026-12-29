@@ -155,6 +155,15 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
   - Quy trình này nằm trong `.github/workflows/deploy.yml`.
   - Có thể xem tiến độ ở tab **Actions** của repo.
 
+## Bản máy tính (trang chủ)
+
+- Từ màn hình rộng 1024px trở lên, mỗi phần của trang chủ hiện một slide 1920 × 1080 theo thiết kế Canva desktop ("English"). Dưới 1024px là bản mobile như cũ.
+- Mã nằm trong `src/components/Desk.astro`: mỗi slide là một khối `n === số trang`, toạ độ lấy từ Canva desktop.
+- Chữ dùng chung với bản mobile (`src/data/content*.json`), nên sửa chữ một lần là cả hai bản cùng đổi.
+  - Đoạn dài tự xuống dòng theo bề rộng khung (prop `wrap`); dòng kết thúc bằng dấu chấm / hỏi vẫn xuống dòng riêng.
+- Thiết kế desktop cũ còn thiếu trang 5 "From Clay to Table" và một số câu; các phần này được dựng theo cùng phong cách (có ghi chú trong `Desk.astro`).
+- Ảnh riêng cho máy tính: `src/assets/landing/desk-bg.jpg` (nền), `desk-pho.jpg` (ảnh phở dọc, trang 4).
+
 ## Thẻ nội dung (trang 2–12)
 
 - Trang 1 cao toàn màn hình. Từ trang 2 trở đi, mỗi trang là một "thẻ" chỉ giữ vùng có nội dung.

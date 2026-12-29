@@ -17,6 +17,8 @@ interface Props {
   position?: string;
   /** Vị trí trong trang Canva (794 × 1123): [top, left, width, height] */
   box?: [number, number, number, number];
+  /** Bản máy tính: box theo slide Canva desktop (1920 × 1080) */
+  d?: boolean;
 }
 
 const {
@@ -29,10 +31,13 @@ const {
   reveal = "up",
   position = "center",
   box,
+  d = false,
 } = Astro.props;
+const PW = d ? 1920 : 794;
+const PH = d ? 1080 : 1123;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
 const boxStyle = box
-  ? `position:absolute;top:${pct(box[0], 1123)};left:${pct(box[1], 794)};width:${pct(box[2], 794)};height:${pct(box[3], 1123)}`
+  ? `position:absolute;top:${pct(box[0], PH)};left:${pct(box[1], PW)};width:${pct(box[2], PW)};height:${pct(box[3], PH)}`
   : undefined;
 
 const w = [...new Set(widths.map((x) => Math.min(x, src.width)))];

@@ -18,6 +18,8 @@ interface Props {
   top?: number;
   left?: number;
   fs?: number;
+  /** Bản máy tính: toạ độ theo slide Canva desktop (1920 × 1080) */
+  d?: boolean;
   [key: `data-${string}`]: unknown;
 }
 
@@ -58,10 +60,12 @@ const SIZES = {
   "now-playing": [3.744, 1.114],
 } as const;
 
-const { name, label, class: cls = "", top, left, fs, ...rest } = Astro.props;
+const { name, label, class: cls = "", top, left, fs, d = false, ...rest } = Astro.props;
+const GW = d ? 1920 : 794;
+const GH = d ? 1080 : 1123;
 const at =
   top !== undefined && left !== undefined
-    ? `position:absolute;top:${((top / 1123) * 100).toFixed(4)}%;left:${((left / 794) * 100).toFixed(4)}%;--fs:${fs};`
+    ? `position:absolute;top:${((top / GH) * 100).toFixed(4)}%;left:${((left / GW) * 100).toFixed(4)}%;--fs:${fs};`
     : "";
 const [w, h] = SIZES[name];
 const src = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}type/${name}.webp`;

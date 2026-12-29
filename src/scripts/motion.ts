@@ -15,6 +15,8 @@ const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = docu
   Array.from(root.querySelectorAll<T>(sel)) as T[];
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Trang chủ có hai bản (mobile .cv và máy tính .dv), một bản luôn bị ẩn: chỉ gắn hiệu ứng cho phần đang hiện
+const shown = (el: Element) => el.getClientRects().length > 0;
 const hero = document.querySelector<HTMLElement>(".s-hero")!;
 const sections = $<HTMLElement>(".sec");
 
@@ -82,8 +84,8 @@ function run() {
   window.scrollTo(0, 0);
   html.style.overflow = "hidden";
 
-  const heroBlocks = $<HTMLElement>("[data-lines]", hero);
-  const heroGlyphs = $<HTMLElement>("[data-script]", hero);
+  const heroBlocks = $<HTMLElement>("[data-lines]", hero).filter(shown);
+  const heroGlyphs = $<HTMLElement>("[data-script]", hero).filter(shown);
   const heroTweens = heroBlocks.map((b) => linesIn(b));
   const heroWrites = heroGlyphs.map((g) => writeIn(g));
   heroTweens.forEach((t) => t.progress(0));
@@ -97,8 +99,8 @@ function run() {
       .add(() => intro.remove());
   }
   const t0 = intro ? 1.75 : 0;
-  const heroBg = hero.querySelector(".bg img");
-  if (heroBg) tl.fromTo(heroBg, { scale: 1.3 }, { scale: 1, duration: 2.6, ease: "expo.out" }, t0 - 0.5);
+  const heroBg = hero.querySelectorAll(".bg img, .dbg img");
+  if (heroBg.length) tl.fromTo(heroBg, { scale: 1.3 }, { scale: 1, duration: 2.6, ease: "expo.out" }, t0 - 0.5);
   tl.add(() => {
     html.style.overflow = "";
   }, t0 + 0.2);
@@ -108,14 +110,15 @@ function run() {
   tl.from(".scroll-hint", { autoAlpha: 0, duration: 1 }, t0 + 1.4);
 
   /* ---------- Các trang còn lại ---------- */
-  const rest = (sel: string) => $<HTMLElement>(sel).filter((el) => !hero.contains(el));
+  const rest = (sel: string) => $<HTMLElement>(sel).filter((el) => !hero.contains(el) && shown(el));
 
   rest("[data-lines]").forEach((el) => {
     const tw = linesIn(el);
     tw.progress(0);
-    onEnter(el, tw);
+    // bản máy tính: chữ nằm sát đáy slide → bắt đầu sớm hơn
+    onEnter(el, tw, el.closest(".dv") ? "top 98%" : "top 88%");
   });
-  rest("[data-script]").forEach((el) => onEnter(el, writeIn(el), "top 86%"));
+  rest("[data-script]").forEach((el) => onEnter(el, writeIn(el), el.closest(".dv") ? "top 96%" : "top 86%"));
 
   // Ảnh: mở như tấm rèm, ảnh bên trong thu nhỏ dần về đúng khung
   const from: Record<string, string> = {
@@ -124,7 +127,7 @@ function run() {
     left: "inset(0% 100% 0% 0%)",
     right: "inset(0% 0% 0% 100%)",
   };
-  $<HTMLElement>(".pic").forEach((pic) => {
+  $<HTMLElement>(".pic").filter(shown).forEach((pic) => {
     const img = pic.querySelector("img");
     const dir = pic.dataset.reveal ?? "up";
     if (!img || dir === "none" || !from[dir]) return;
@@ -148,7 +151,7 @@ function run() {
     );
   });
   // Trang 01: nền đứng lại, nội dung trôi lên và mờ đi khi cuộn qua
-  gsap.to(hero.querySelector(".cv"), {
+  gsap.to(hero.querySelectorAll(".cv, .dv > :not(.dbg)"), {
     yPercent: -8,
     autoAlpha: 0.25,
     ease: "none",
@@ -186,29 +189,21 @@ function run() {
   pair(".s-clay", ".p5-hands", ".p5-bowls");
   pair(".s-roots", ".p7-cups", ".p7-bowls");
 
-  // 06: vòng tròn nở ra từ tâm
-  gsap.fromTo(
-    ".p6-circle",
-    { clipPath: "circle(8% at 50% 50%)" },
-    {
-      clipPath: "circle(50% at 50% 50%)",
-      ease: "power1.out",
-      scrollTrigger: { trigger: ".p6-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
-    },
-  );
-  gsap.fromTo(
-    ".p6-circle img",
-    { rotate: -12, scale: 1.15 },
-    {
-      rotate: 0,
-      scale: 1,
-      ease: "power1.out",
-      scrollTrigger: { trigger: ".p6-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
-    },
-  );
+  // 06: vòng tròn nở ra từ tâm (bản mobile .p6-circle, bản máy tính .d6-circle)
+  [
+    [".p6-circle", ".p6-circle"],
+    [".d6-circle", ".s-less .dv"],
+  ].forEach(([el, trigger]) => {
+    const e = document.querySelector(el);
+    if (!e || !shown(e)) return;
+    const st = { trigger, start: "top 95%", end: "center 55%", scrub: 0.8 };
+    gsap.fromTo(el, { clipPath: "circle(8% at 50% 50%)" }, { clipPath: "circle(50% at 50% 50%)", ease: "power1.out", scrollTrigger: st });
+    gsap.fromTo(`${el} img`, { rotate: -12, scale: 1.15 }, { rotate: 0, scale: 1, ease: "power1.out", scrollTrigger: { ...st } });
+  });
 
   // 08: ảnh lùi xa dần như đang thở ra
   drift(".p8-img picture", { scale: 1.2 }, { scale: 1 }, ".s-philo");
+  drift(".d8-img picture", { scale: 1.2 }, { scale: 1 }, ".s-philo");
 
   // Ảnh lười tải (lazy) có thể đổi chiều cao → tính lại vị trí
   window.addEventListener("load", () => ScrollTrigger.refresh());

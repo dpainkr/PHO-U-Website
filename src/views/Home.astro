@@ -20,6 +20,7 @@ import en from "../data/content.json";
 import ko from "../data/content.ko.json";
 import vi from "../data/content.vi.json";
 import Alt from "../components/Alt.astro";
+import Desk from "../components/Desk.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import { LOCALE, type Lang } from "../lib/i18n";
 import site from "../data/site.json";
@@ -76,7 +77,7 @@ const glassH = p3h(glass);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="home">
   <head>
     <meta charset="utf-8" />
     {[fontSerif, fontSans, fontSansBold].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
@@ -131,6 +132,7 @@ const glassH = p3h(glass);
           <T z={1.2} top={710.8} left={468.1} width={235.5} fs={17.322} lh={1} ls={-0.05} align="end" bold color={CREAM} lines={t.p1.withText} />
         </div>
         <div class="scroll-hint" aria-hidden="true"><span></span></div>
+        <Desk n={1} lang={lang} />
       </section>
 
       <!-- 02 — WELCOME -->
@@ -159,6 +161,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={2} lang={lang} />
       </section>
 
       <!-- 03 — MORNING LIGHT -->
@@ -186,6 +189,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={3} lang={lang} />
       </section>
 
       <!-- 04 — A LITTLE MORE -->
@@ -210,6 +214,7 @@ const glassH = p3h(glass);
           )}
           <Pic src={pho} alt="Phở with herbs and sauce at PHO U — 쌀국수" box={[580.1, 112.9, 567.9, 319.4]} reveal="up" />
         </div>
+        <Desk n={4} lang={lang} />
       </section>
 
       <!-- 05 — FROM CLAY TO TABLE (bát 3 tầng của Ceramic Studio TERRE) -->
@@ -239,6 +244,7 @@ const glassH = p3h(glass);
           )}
           <T z={1.2} top={999.26} left={233.19} width={328.6} fs={14.667} lh={1.4} align="center" font="kosans" bold color={CREAM} lines={t.p5.caption} />
         </div>
+        <Desk n={5} lang={lang} />
       </section>
 
       <!-- 06 — A LITTLE LESS -->
@@ -270,6 +276,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={6} lang={lang} />
       </section>
 
       <!-- 07 — ROOTS -->
@@ -292,6 +299,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={7} lang={lang} />
       </section>
 
       <!-- 08 — PHILOSOPHY -->
@@ -316,6 +324,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={8} lang={lang} />
       </section>
 
       <!-- 09 — IN BETWEEN -->
@@ -354,6 +363,7 @@ const glassH = p3h(glass);
             </>
           )}
         </div>
+        <Desk n={9} lang={lang} />
       </section>
 
       <!-- 10 — FOUNDER -->
@@ -406,6 +416,7 @@ const glassH = p3h(glass);
             <T top={783.21} left={185.82} sx={0.96} width={246} fs={11.425} lh={1.18} align="justify" font="body" color={WHITE} lines={t.p10.learning} />
           </div>
         )}
+        <Desk n={10} lang={lang} />
       </section>
 
       <!-- 11 — THE END -->
@@ -417,6 +428,7 @@ const glassH = p3h(glass);
           <Glyph name="thanks" label={t.p11.script} top={592} left={400} fs={44} data-script />
           <T z={1.2} top={717.5} left={275.3} width={243.1} fs={18.667} lh={1.2} ls={0.05} align="center" bold upper color={CREAM} lines={t.p11.instagram} href={site.instagram} />
         </div>
+        <Desk n={11} lang={lang} />
       </section>
 
       <!-- 12 — INTERIOR -->
@@ -425,6 +437,7 @@ const glassH = p3h(glass);
         <div class="cv">
           <Pic src={interior} alt="Inside PHO U Seongsu" box={[384.3, 111, 561.4, 374.3]} reveal="up" />
         </div>
+        <Desk n={12} lang={lang} />
         <!-- Liên kết (không có trong thiết kế): đặt ở mép dưới, ngoài khung trang Canva -->
         <footer class="foot">
           <nav class="foot__links">

@@ -908,6 +908,71 @@ html[lang="vi"] .menu__label {
   }
 }
 
+/* ---------- Bản máy tính (trang chủ): slide Canva desktop 1920 × 1080 ----------
+   Từ 1024px trở lên, mỗi phần hiện slide desktop (.dv, components/Desk.astro) tràn hết bề ngang;
+   trang mobile (.cv) và nền mờ của nó bị ẩn. Dưới 1024px: chỉ có bản mobile. */
+.dv {
+  display: none;
+}
+@media (min-width: 1024px) {
+  html.home {
+    --col: 100vw;
+  }
+  .home .page {
+    width: 100%;
+  }
+  .home .sec,
+  .home .sec.card {
+    display: block;
+    height: auto;
+    min-height: 0;
+    container-type: inline-size;
+  }
+  .home .sec + .sec {
+    margin-top: 0;
+  }
+  .home .sec > .cv,
+  .home .sec > .bgw,
+  .home .sec.cream::before {
+    display: none;
+  }
+  .dv {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1920 / 1080;
+    overflow: hidden;
+    /* 1 đơn vị Canva desktop */
+    --d: calc(100cqw / 1920);
+  }
+  .dv .tx.wrap {
+    white-space: normal;
+    word-break: keep-all; /* tiếng Hàn: không ngắt giữa một từ */
+  }
+  .dv .tx.wrap .ln > span {
+    display: block;
+  }
+  .dv .olive {
+    color: var(--olive);
+  }
+  .dv .white {
+    color: #fff;
+  }
+  /* nền của slide (màu hoặc ảnh) nằm dưới cùng */
+  .dfill,
+  .dv .dbg {
+    position: absolute;
+    inset: 0;
+  }
+  .dv .d6-circle {
+    border-radius: 50%;
+  }
+  .home .foot {
+    z-index: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .burger {
     animation: none;
