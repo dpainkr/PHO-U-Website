@@ -14,7 +14,7 @@ interface Props {
   lh: number;
   ls?: number;
   align?: "start" | "center" | "end" | "justify";
-  font?: "serif" | "sans" | "body" | "ko" | "kot" | "kosans" | "vi" | "vib" | "vii" | "vit" | "vic";
+  font?: "serif" | "sans" | "body" | "ko" | "kot" | "kosans" | "kolight" | "vi" | "vib" | "vii" | "vit" | "vic";
   bold?: boolean;
   upper?: boolean;
   color?: string;
@@ -59,9 +59,9 @@ const {
 } = Astro.props;
 
 // Chiều cao "thân chữ" dòng đầu trong Canva (tính theo cỡ chữ) — để dòng đầu nằm đúng chỗ.
-const CONTENT = { serif: 1.15, sans: 1.2, body: 1.2, ko: 1.2, kot: 1.2, kosans: 1.2, vi: 1.2, vib: 1.2, vii: 1.2, vit: 1.2, vic: 1.2 }[font];
+const CONTENT = { serif: 1.15, sans: 1.2, body: 1.2, ko: 1.2, kot: 1.2, kosans: 1.2, kolight: 1.2, vi: 1.2, vib: 1.2, vii: 1.2, vit: 1.2, vic: 1.2 }[font];
 // Bù chênh lệch nhỏ giữa font thay thế và font Canva (đo bằng cách chồng ảnh)
-const OFFSET = { serif: -0.085, sans: 0.12, body: 0, ko: 0, kot: 0, kosans: 0, vi: 0, vib: 0, vii: 0, vit: 0, vic: 0 }[font];
+const OFFSET = { serif: -0.085, sans: 0.12, body: 0, ko: 0, kot: 0, kosans: 0, kolight: -0.22, vi: 0, vib: 0, vii: 0, vit: 0, vic: 0 }[font];
 const shift = ((CONTENT - lh) / 2 + OFFSET) * fs;
 // Gowun Batang hẹp hơn font tiếng Hàn trong Canva khoảng 3% → giãn chữ thêm một chút cho dòng dài bằng thiết kế
 const LS_ADD = { ko: 0.03 }[font as string] ?? 0;

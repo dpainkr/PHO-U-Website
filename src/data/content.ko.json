@@ -73,6 +73,13 @@
     ]
   },
   "p5": {
+    "title": ["흙에서&nbsp; 식탁까지"],
+    "sub": ["손길 • 시간 • 불"],
+    "list": ["장인의 손길로 빚어지고", "시간을 거쳐", "불을 지나 비로소 완성된다"],
+    "caption": ["PHO U 삼단 도자기", "Handcrafted by Ceramic Studio TERRE"],
+    "alt": ["물레 위에서 흙을 빚는 손", "세라믹 스튜디오 TERRE가 만든 포유 삼단 도자기"]
+  },
+  "p6": {
     "kicker": [
       "A LITTLE LESS"
     ],
@@ -96,7 +103,7 @@
       "어떤 것들은 제 손이 닿기 전부터 이미 아름다웠습니다"
     ]
   },
-  "p6": {
+  "p7": {
     "title": [
       "We carry our roots,",
       "not as a limit,",
@@ -112,7 +119,7 @@
       "오래도록 지켜야 할 것을 아는 태도"
     ]
   },
-  "p7": {
+  "p8": {
     "kicker": [
       "OUR PHILOSOPHY"
     ],
@@ -121,7 +128,7 @@
       "표현은 새롭게"
     ]
   },
-  "p8": {
+  "p9": {
     "title": [
       "In between more and less:"
     ],
@@ -149,7 +156,7 @@
       }
     ]
   },
-  "p9": {
+  "p10": {
     "name": [
       "Park taejung",
       "박태중 1999.07"
@@ -214,7 +221,7 @@
       ]
     ]
   },
-  "p10": {
+  "p11": {
     "kicker": [
       "HAVE A PEACEFUL DAY"
     ],

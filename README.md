@@ -1,6 +1,6 @@
 # PHO U SEONGSU — website
 
-Trang giới thiệu nhà hàng PHO U (Seongsu, Seoul). Đây là bản mobile: một trang cuộn dọc liên tục gồm 11 phần.
+Trang giới thiệu nhà hàng PHO U (Seongsu, Seoul). Đây là bản mobile: một trang cuộn dọc liên tục gồm 12 phần (đúng 12 trang Canva).
 
 ## Chạy thử trên máy
 
@@ -155,7 +155,7 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
   - Quy trình này nằm trong `.github/workflows/deploy.yml`.
   - Có thể xem tiến độ ở tab **Actions** của repo.
 
-## Thẻ nội dung (trang 2–11)
+## Thẻ nội dung (trang 2–12)
 
 - Trang 1 cao toàn màn hình. Từ trang 2 trở đi, mỗi trang là một "thẻ" chỉ giữ vùng có nội dung.
   - Vùng nội dung được ghi bằng `--ct` (mép trên nội dung) và `--ch` (chiều cao nội dung) trên thẻ `<section>` trong `src/pages/index.astro`, tính theo đơn vị Canva (trang rộng 794).

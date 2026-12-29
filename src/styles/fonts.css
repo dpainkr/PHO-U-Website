@@ -5,7 +5,7 @@
  *   Helvetica Now           → Helvetica Neue của máy; nếu không có → Inter Tight
  *   TT Interphases          → Inter
  *   Tiếng Hàn: chữ thường (YAFdJsgeLhs, nghiêng đậm) → Gowun Batang 700; tiêu đề trang 7 → Song Myung;
- *              chữ không chân (nhãn, tiêu đề nhỏ) → Noto Sans KR
+ *              chữ không chân (nhãn, tiêu đề nhỏ) → Noto Sans KR; tiêu đề trang 5 → Noto Sans KR 400
  * Khi đã có font bản quyền, chỉ cần đổi biến --f-* trong global.css.
  */
 /* Mỗi file chia theo bảng chữ (unicode-range): trình duyệt chỉ tải phần cần dùng. */
@@ -14,6 +14,7 @@
 @import "@fontsource/inter-tight/700.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/600.css";
+@import "@fontsource/noto-sans-kr/400.css";
 @import "@fontsource/noto-sans-kr/500.css";
 @import "@fontsource/noto-sans-kr/700.css";
 @import "@fontsource/gowun-batang/400.css";

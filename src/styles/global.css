@@ -233,6 +233,11 @@ u {
 .f-kosans {
   font-family: var(--f-kosans);
 }
+/* tiêu đề tiếng Hàn chữ không chân, nét mảnh (trang 5) */
+.f-kolight {
+  font-family: var(--f-kosans);
+  font-weight: 400;
+}
 .f-vi {
   font-family: var(--f-vi);
 }
@@ -275,7 +280,7 @@ u {
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.12em;
 }
-/* Danh sách có chấm tròn (trang 6) */
+/* Danh sách có chấm tròn (trang 7) */
 .tx.bul .ln {
   position: relative;
 }
@@ -342,7 +347,7 @@ u {
   object-fit: cover;
   will-change: transform;
 }
-.p5-circle {
+.p6-circle {
   border-radius: 50%;
 }
 

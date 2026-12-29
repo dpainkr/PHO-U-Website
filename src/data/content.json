@@ -55,6 +55,13 @@
     ]
   },
   "p5": {
+    "title": ["From Clay to Table"],
+    "sub": ["hands • time • fire"],
+    "list": ["shaped by the artisan’s hands", "refined by time", "and completed by fire"],
+    "caption": ["PHO U 삼단 도자기", "Handcrafted by Ceramic Studio TERRE"],
+    "alt": ["Hands shaping clay on the potter’s wheel", "Two three-tier PHO U bowls by Ceramic Studio TERRE"]
+  },
+  "p6": {
     "kicker": ["A LITTLE LESS"],
     "title": ["A little less change,", "in a life that has", "changed so much"],
     "text": [
@@ -69,7 +76,7 @@
     ],
     "quote": ["because some things were already beautiful before I ever touched them"]
   },
-  "p6": {
+  "p7": {
     "title": ["We carry our roots,", "not as a limit,", "but as a beginning"],
     "listTitle": ["What we carry with us:"],
     "list": [
@@ -79,11 +86,11 @@
       "The care to preserve what matters"
     ]
   },
-  "p7": {
+  "p8": {
     "kicker": ["OUR PHILOSOPHY"],
     "title": ["Preserving the essence,", "Reimagining the expression"]
   },
-  "p8": {
+  "p9": {
     "title": ["In between more and less:"],
     "items": [
       { "n": "one", "lines": ["What if we added a", "little more imagination", "to the familiar?"] },
@@ -91,7 +98,7 @@
       { "n": "three", "lines": ["Could a familiar taste", "find a new expression?"] }
     ]
   },
-  "p9": {
+  "p10": {
     "name": ["Park taejung", "<span lang=\"ko\">박태중</span> 1999.07"],
     "title": "Founder & Cook",
     "aboutLabel": ["a little about me"],
@@ -129,7 +136,7 @@
       ["Even if the day comes when I no longer need to", "cook for a living, I think I’ll still be cooking."]
     ]
   },
-  "p10": {
+  "p11": {
     "kicker": ["HAVE A PEACEFUL DAY"],
     "title": ["The End"],
     "script": "Thank u for coming",

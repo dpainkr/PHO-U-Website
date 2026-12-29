@@ -171,38 +171,44 @@ function run() {
   // 02: đôi tay lơ lửng trên mặt biển
   drift(".p2-hands", { yPercent: 10, rotate: -1.5 }, { yPercent: -10, rotate: 1.5 }, ".s-welcome");
 
-  // 06: ly thuỷ tinh và bát gốm trượt ngược chiều nhau khi cuộn (gặp nhau ở đúng vị trí thiết kế)
-  const roots = document.querySelector<HTMLElement>(".s-roots");
-  if (roots) {
-    const shift = () => roots.offsetHeight * 0.12;
-    const opts = { ease: "none", scrollTrigger: { trigger: roots, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } };
-    gsap.fromTo(".p6-cups", { y: () => shift() }, { y: () => -shift(), ...opts });
-    gsap.fromTo(".p6-bowls", { y: () => -shift() }, { y: () => shift(), ...opts });
-  }
+  // 05 + 07: hai ảnh trượt ngược chiều nhau khi cuộn (gặp nhau ở đúng vị trí thiết kế)
+  //   05: đôi tay nặn đất + bát 3 tầng · 07: ly thuỷ tinh + bát gốm
+  //   (độ trượt tính theo chiều cao ảnh, để trang dài hay ngắn thì ảnh cũng lệch nhau như nhau)
+  const pair = (secSel: string, aSel: string, bSel: string) => {
+    const sec = document.querySelector<HTMLElement>(secSel);
+    const img = document.querySelector<HTMLElement>(aSel);
+    if (!sec || !img) return;
+    const shift = () => img.offsetHeight * 0.3;
+    const opts = { ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } };
+    gsap.fromTo(aSel, { y: () => shift() }, { y: () => -shift(), ...opts });
+    gsap.fromTo(bSel, { y: () => -shift() }, { y: () => shift(), ...opts });
+  };
+  pair(".s-clay", ".p5-hands", ".p5-bowls");
+  pair(".s-roots", ".p7-cups", ".p7-bowls");
 
-  // 05: vòng tròn nở ra từ tâm
+  // 06: vòng tròn nở ra từ tâm
   gsap.fromTo(
-    ".p5-circle",
+    ".p6-circle",
     { clipPath: "circle(8% at 50% 50%)" },
     {
       clipPath: "circle(50% at 50% 50%)",
       ease: "power1.out",
-      scrollTrigger: { trigger: ".p5-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
+      scrollTrigger: { trigger: ".p6-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
     },
   );
   gsap.fromTo(
-    ".p5-circle img",
+    ".p6-circle img",
     { rotate: -12, scale: 1.15 },
     {
       rotate: 0,
       scale: 1,
       ease: "power1.out",
-      scrollTrigger: { trigger: ".p5-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
+      scrollTrigger: { trigger: ".p6-circle", start: "top 95%", end: "center 55%", scrub: 0.8 },
     },
   );
 
-  // 07: ảnh lùi xa dần như đang thở ra
-  drift(".p7-img picture", { scale: 1.2 }, { scale: 1 }, ".s-philo");
+  // 08: ảnh lùi xa dần như đang thở ra
+  drift(".p8-img picture", { scale: 1.2 }, { scale: 1 }, ".s-philo");
 
   // Ảnh lười tải (lazy) có thể đổi chiều cao → tính lại vị trí
   window.addEventListener("load", () => ScrollTrigger.refresh());

@@ -76,8 +76,8 @@
       "Với tôi, phở luôn gắn liền với những ký ức&nbsp; của tuổi thơ.",
       "Rồi có lần tôi tự hỏi, điều gì sẽ khiến một bát phở cũng",
       "trở nên đáng nhớ với người khác?",
-      "Có lẽ&nbsp; là&nbsp; thêm&nbsp; một chút&nbsp; chăm chút,&nbsp; &nbsp; một chút",
-      "tưởng tượng, và bớt đi đôi chút cách trình bày quen thuộc.",
+      "Có lẽ&nbsp; là&nbsp; thêm&nbsp; một chút&nbsp; chăm chút, một chút tưởng tượng,",
+      "và bớt đi đôi chút cách trình bày quen thuộc.",
       "<u>Một bát phở,&nbsp; một đĩa rau ăn kèm,&nbsp; một chén nước sốt.</u>",
       "Ba điều vốn thân thuộc, nay được đặt cạnh nhau trong một",
       "hình hài khác.",
@@ -87,6 +87,13 @@
     ]
   },
   "p5": {
+    "title": ["Từ đất đến bàn ăn"],
+    "sub": ["bàn tay · thời gian · lửa"],
+    "list": ["thành hình dưới đôi bàn tay người nghệ nhân", "được trau chuốt qua thời gian", "và hoàn thiện trong lửa"],
+    "caption": ["PHO U 삼단 도자기", "Handcrafted by Ceramic Studio TERRE"],
+    "alt": ["Đôi tay nặn đất trên bàn xoay", "Hai chiếc bát phở 3 tầng của PHO U do Ceramic Studio TERRE làm"]
+  },
+  "p6": {
     "kicker": [
       "A LITTLE LESS"
     ],
@@ -111,7 +118,7 @@
       "có những điều vốn đã đẹp từ trước khi tôi đặt tay vào"
     ]
   },
-  "p6": {
+  "p7": {
     "title": [
       "Ký ức cho tôi hương vị",
       "Còn hình hài, tôi để ngỏ"
@@ -126,7 +133,7 @@
       "Và sự nâng niu dành cho những giá trị<br />đã làm nên hương vị ấy"
     ]
   },
-  "p7": {
+  "p8": {
     "kicker": [
       "OUR PHILOSOPHY"
     ],
@@ -135,7 +142,7 @@
       "trong một hình hài mới."
     ]
   },
-  "p8": {
+  "p9": {
     "title": [
       "In between more and less:"
     ],
@@ -166,7 +173,7 @@
       }
     ]
   },
-  "p9": {
+  "p10": {
     "quote": [
       [
         "Ngay cả khi một ngày nào đó không còn phải nấu ăn để mưu sinh,",
@@ -235,7 +242,7 @@
       ]
     ]
   },
-  "p10": {
+  "p11": {
     "kicker": [
       "HAVE A PEACEFUL DAY"
     ],
