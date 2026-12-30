@@ -90,7 +90,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       <!-- ========== 01 · Bìa ========== -->
       <section class="jp jp--dark jcover" aria-labelledby="cover-title">
         <div class="jcover__pic" aria-hidden="false">
-          <Picture src={photo(P.cover)} alt={a.cover.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={82} loading="eager" fetchpriority="high" />
+          <Picture src={photo(P.cover)} alt={a.cover.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={82} loading="eager" fetchpriority="high" />
         </div>
         <div class="jcover__mast">
           <p class="jcover__name"><span>PHO</span> <span>U</span></p>
@@ -152,7 +152,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
       <!-- ========== 03 · From Clay to Table ========== -->
       <section class="jp jp--dark jfeat" id="feature" aria-labelledby="feature-title">
         <div class="jfeat__pic apic" data-par>
-          <Picture src={photo(P.feature)} alt={a.feature.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+          <Picture src={photo(P.feature)} alt={a.feature.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={80} />
         </div>
         <div class="jfeat__head">
           <Folio name={J.name} issue={J.issue} page={3} />
@@ -204,7 +204,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
 
               <figure class="jfig jfig--a">
                 <div class="apic" data-wipe data-par style={`aspect-ratio:${ratio(pics[0], 0.78, 1.5)}`}>
-                  <Picture src={photo(pics[0])} alt={c.alts[0]} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+                  <Picture src={photo(pics[0])} alt={c.alts[0]} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={80} />
                 </div>
                 <figcaption data-rv>
                   <b>Fig. {pad(++fig)}</b> {c.figs[0]}
@@ -265,7 +265,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
 
         <figure class="jfig jproof">
           <div class="apic" data-par>
-            <Picture src={photo(P.made)} alt={a.made.photoAlt} widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+            <Picture src={photo(P.made)} alt={a.made.photoAlt} widths={[480, 828, 1100]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={80} />
           </div>
         </figure>
         <dl class="acred">
@@ -295,7 +295,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
           P.portraits.map((name, i) => (
             <figure class:list={["jfig", "jport__fig", `jport__fig--${i + 1}`]}>
               <div class="apic" data-wipe data-par style={`aspect-ratio:${ratio(name, 0.66, 1.6)}`}>
-                <Picture src={photo(name)} alt={a.portraits.alts[i]} widths={[520, 828, 1200]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={82} />
+                <Picture src={photo(name)} alt={a.portraits.alts[i]} widths={[520, 828, 1200]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={82} />
               </div>
             </figure>
           ))
@@ -365,7 +365,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
 
               <figure class="jfig jobj__hero">
                 <div class="apic" data-wipe data-par style={`aspect-ratio:${ratio(pics[0], 0.8, 1.5)}`}>
-                  <Picture src={photo(pics[0])} alt={p.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 520px" formats={fmt} fallbackFormat="jpg" quality={80} />
+                  <Picture src={photo(pics[0])} alt={p.alt} widths={[520, 828, 1100]} sizes="(max-width: 520px) 100vw, 640px" formats={fmt} fallbackFormat="jpg" quality={80} />
                 </div>
               </figure>
               <p class="jobj__text" data-rv>

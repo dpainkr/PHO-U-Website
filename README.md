@@ -157,7 +157,8 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
 
 ## Bản máy tính (trang chủ)
 
-- Từ màn hình rộng 1024px trở lên, mỗi phần của trang chủ hiện một slide 1920 × 1080 theo thiết kế Canva desktop ("English"). Dưới 1024px là bản mobile như cũ.
+- Màn hình rộng từ 1024px **và nằm ngang** (tỉ lệ từ 4:3 trở lên): mỗi phần của trang chủ hiện một slide 1920 × 1080 theo thiết kế Canva desktop ("English"). Các màn còn lại dùng bản mobile.
+- Điện thoại gập khi mở ra (màn gần vuông) và máy tính bảng: vẫn là bản mobile nhưng cột nội dung to hơn (khoảng 80% chiều cao màn hình, từ 520px đến tối đa 640px), áp dụng cho mọi trang. Chỉnh ở đầu `src/styles/global.css`.
 - Mã nằm trong `src/components/Desk.astro`: mỗi slide là một khối `n === số trang`, toạ độ lấy từ Canva desktop.
 - Chữ dùng chung với bản mobile (`src/data/content*.json`), nên sửa chữ một lần là cả hai bản cùng đổi.
   - Đoạn dài tự xuống dòng theo bề rộng khung (prop `wrap`); dòng kết thúc bằng dấu chấm / hỏi vẫn xuống dòng riêng.

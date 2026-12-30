@@ -33,6 +33,15 @@
   --fade: 40px; /* mép ngoài cùng của thẻ tan nhanh vào ảnh nền (ngắn → ảnh nền không bị mờ đục) */
 }
 
+/* Điện thoại gập khi mở ra (màn gần vuông), máy tính bảng: cột nội dung to hơn, theo chiều cao màn hình
+   (≈ 80% chiều cao, từ 520px đến tối đa 640px, chừa 24px mỗi bên). Chữ và ảnh to theo cột.
+   Không áp dụng cho màn máy tính nằm ngang (xem "Bản máy tính" ở cuối file). */
+@media (min-width: 600px) and (max-width: 1023.98px), (min-width: 1024px) and (max-aspect-ratio: 1333/1000) {
+  :root {
+    --col: min(640px, calc(100vw - 48px), max(520px, calc(100svh * 0.8)));
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -909,12 +918,13 @@ html[lang="vi"] .menu__label {
 }
 
 /* ---------- Bản máy tính (trang chủ): slide Canva desktop 1920 × 1080 ----------
-   Từ 1024px trở lên, mỗi phần hiện slide desktop (.dv, components/Desk.astro) tràn hết bề ngang;
-   trang mobile (.cv) và nền mờ của nó bị ẩn. Dưới 1024px: chỉ có bản mobile. */
+   Màn rộng từ 1024px VÀ nằm ngang (tỉ lệ từ 4:3 trở lên): mỗi phần hiện slide desktop (.dv, components/Desk.astro)
+   tràn hết bề ngang; trang mobile (.cv) và nền mờ của nó bị ẩn. Còn lại (điện thoại, điện thoại gập mở ra,
+   máy tính bảng dọc): bản mobile. */
 .dv {
   display: none;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-aspect-ratio: 4/3) {
   html.home {
     --col: 100vw;
   }
