@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dpainkr.github.io/PHO-U-Website/sitemap.xml
