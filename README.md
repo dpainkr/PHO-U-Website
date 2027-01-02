@@ -172,6 +172,6 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
   - Vùng nội dung được ghi bằng `--ct` (mép trên nội dung) và `--ch` (chiều cao nội dung) trên thẻ `<section>` trong `src/pages/index.astro`, tính theo đơn vị Canva (trang rộng 794).
   - `--mct` và `--mch` là giá trị riêng cho điện thoại, khi bố cục điện thoại khác (trang Founder).
 - Khi đổi vị trí ảnh hoặc chữ ra ngoài vùng cũ, cần nới `--ct` / `--ch` cho vừa.
-- Quanh nội dung mỗi thẻ có một dải nền mờ, phần ngoài cùng của dải đó tan dần vào ảnh nền cố định. Ba giá trị này chỉnh trong `src/styles/global.css`:
+- Quanh nội dung mỗi thẻ có một dải nền, cạnh thẻ gọn (không tan mờ). Hai giá trị này chỉnh trong `src/styles/global.css`:
   - `--pad`: độ cao dải nền mờ phía trên và dưới nội dung.
   - `--gap`: khe hở nhỏ giữa các thẻ (thẻ có cạnh gọn, không tan mờ).
