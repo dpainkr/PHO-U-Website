@@ -1,5 +1,5 @@
 {
-  "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang; mỗi đồ dùng ở 'chosen' là một danh sách ảnh, ảnh đầu là ảnh lớn). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: dán link Spotify vào 'playlist.url' thì nút 'Open in Spotify' và trình phát Spotify tự hiện.",
+  "_note": "Chữ trên trang ABOUT US (PHO U Journal) theo ngôn ngữ (ko / en / vi). Đoạn 'From Clay to Table' đã có đủ 3 thứ tiếng; các phần còn lại của ko và vi đang tạm dùng chữ tiếng Anh. Ảnh nằm ở src/assets/about/ (tên file ghi ở 'photos', đúng thứ tự từng trang; mỗi đồ dùng ở 'chosen' là một danh sách ảnh, ảnh đầu là ảnh lớn). Tên người mẫu: điền vào portraits → credits → 'Model' (để trống thì không hiện). Playlist: link Spotify nằm ở 'playlist' → 'lists' (kệ đĩa, Side B) và 'tracks' (bài nghe thử, Side A); chữ của phần này ở từng ngôn ngữ → 'playlist'.",
   "photos": {
     "cover": "portrait-red",
     "feature": "hands-throw",
@@ -23,9 +23,7 @@
     "made": "bowl-pair",
     "portraits": [
       "portrait-red-full",
-      "portrait-floor",
-      "portrait-above",
-      "portrait-floor-wide"
+      "portrait-floor"
     ],
     "chosen": [
       [
@@ -64,28 +62,44 @@
     ]
   },
   "playlist": {
-    "url": "",
+    "_note": "Đĩa nhạc (Side B): mỗi dòng trong 'lists' là một playlist/album — name (tên trên bìa đĩa), kind (Playlist / Album), url (link Spotify). Thêm/bớt/đổi thứ tự dòng là trang tự đổi; đĩa đầu tiên mở sẵn. 'tracks' (Side A): link các bài cho nghe thử.",
+    "lists": [
+      {
+        "name": "PHO U 2024",
+        "kind": "Playlist",
+        "url": "https://open.spotify.com/playlist/5GTczhpAhrfFp6fO7YZUH5"
+      },
+      {
+        "name": "PHO U 2025",
+        "kind": "Playlist",
+        "url": "https://open.spotify.com/playlist/38tYG3wECVZ2sl7rW7MEMa"
+      },
+      {
+        "name": "PHO U 2026",
+        "kind": "Playlist",
+        "url": "https://open.spotify.com/playlist/3hUQpIQnHfhiOkallllE9D"
+      },
+      {
+        "name": "PHO U Night 2025",
+        "kind": "Playlist",
+        "url": "https://open.spotify.com/playlist/1UYalxaxBZFmgNBtzgMlLn"
+      },
+      {
+        "name": "PHO U 2027",
+        "kind": "Playlist",
+        "url": "https://open.spotify.com/playlist/0rvI36la87A7buq3Dtpztd"
+      },
+      {
+        "name": "PHO U 2028",
+        "kind": "Album",
+        "url": "https://open.spotify.com/album/6ySJbnPBSCuuiKaev3FBcO"
+      }
+    ],
     "tracks": [
-      [
-        "Song title",
-        "Artist",
-        "3:24"
-      ],
-      [
-        "Song title",
-        "Artist",
-        "4:02"
-      ],
-      [
-        "Song title",
-        "Artist",
-        "2:58"
-      ],
-      [
-        "Song title",
-        "Artist",
-        "3:41"
-      ]
+      "https://open.spotify.com/track/6OytSmwVTUSIHKZ8tYvyMJ",
+      "https://open.spotify.com/track/2aZjfKqPNJFD4T9kfIna8b",
+      "https://open.spotify.com/track/7r0QsRo7xZcbMVzosC96Q9",
+      "https://open.spotify.com/track/43XyVEJma7aSxEmzFcPmJB"
     ]
   },
   "ko": {
@@ -320,9 +334,7 @@
       ],
       "alts": [
         "A woman in a red dress holding the bowl, standing by a glass table",
-        "Sitting on a patterned rug, a hand on the stacked tiers",
-        "Seen from above, the three tiers stacked beside her",
-        "Sitting on the rug, the bowl within reach"
+        "Sitting on a patterned rug, a hand on the stacked tiers"
       ]
     },
     "chosen": {
@@ -382,13 +394,15 @@
         "From the first broth of the morning",
         "to the last order at night."
       ],
-      "label": "Spotify playlist",
-      "name": "PHO U · Seongsu",
-      "meta": "24 songs · 1 hr 32 min",
-      "play": "Play",
-      "pause": "Pause",
+      "sideA": "Side A",
+      "sideATitle": "Listen first",
+      "sideAText": "Four songs from our kitchen speakers.",
+      "sideB": "Side B",
+      "sideBTitle": "The record shelf",
+      "sideBText": "One playlist for every chapter. Pick a record.",
+      "record": "Record",
+      "of": "of",
       "open": "Open in Spotify",
-      "soon": "Link coming soon",
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {
@@ -629,9 +643,7 @@
       ],
       "alts": [
         "A woman in a red dress holding the bowl, standing by a glass table",
-        "Sitting on a patterned rug, a hand on the stacked tiers",
-        "Seen from above, the three tiers stacked beside her",
-        "Sitting on the rug, the bowl within reach"
+        "Sitting on a patterned rug, a hand on the stacked tiers"
       ]
     },
     "chosen": {
@@ -691,13 +703,15 @@
         "From the first broth of the morning",
         "to the last order at night."
       ],
-      "label": "Spotify playlist",
-      "name": "PHO U · Seongsu",
-      "meta": "24 songs · 1 hr 32 min",
-      "play": "Play",
-      "pause": "Pause",
+      "sideA": "Side A",
+      "sideATitle": "Listen first",
+      "sideAText": "Four songs from our kitchen speakers.",
+      "sideB": "Side B",
+      "sideBTitle": "The record shelf",
+      "sideBText": "One playlist for every chapter. Pick a record.",
+      "record": "Record",
+      "of": "of",
       "open": "Open in Spotify",
-      "soon": "Link coming soon",
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {
@@ -938,9 +952,7 @@
       ],
       "alts": [
         "A woman in a red dress holding the bowl, standing by a glass table",
-        "Sitting on a patterned rug, a hand on the stacked tiers",
-        "Seen from above, the three tiers stacked beside her",
-        "Sitting on the rug, the bowl within reach"
+        "Sitting on a patterned rug, a hand on the stacked tiers"
       ]
     },
     "chosen": {
@@ -1000,13 +1012,15 @@
         "From the first broth of the morning",
         "to the last order at night."
       ],
-      "label": "Spotify playlist",
-      "name": "PHO U · Seongsu",
-      "meta": "24 songs · 1 hr 32 min",
-      "play": "Play",
-      "pause": "Pause",
+      "sideA": "Side A",
+      "sideATitle": "Listen first",
+      "sideAText": "Four songs from our kitchen speakers.",
+      "sideB": "Side B",
+      "sideBTitle": "The record shelf",
+      "sideBText": "One playlist for every chapter. Pick a record.",
+      "record": "Record",
+      "of": "of",
       "open": "Open in Spotify",
-      "soon": "Link coming soon",
       "note": "Previews play 30 seconds unless you’re signed in to Spotify."
     },
     "end": {

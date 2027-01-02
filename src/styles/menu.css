@@ -38,9 +38,9 @@
 .mhead {
   position: fixed;
   z-index: 40;
-  top: max(14px, env(safe-area-inset-top));
+  top: calc(var(--ui-mid) - 6.5px);
   /* đứng bên trái mũi tên; mũi tên đứng bên trái nút ngôn ngữ */
-  right: calc(var(--edge-r) + var(--lang-w) + 40px + 6px);
+  right: calc(var(--edge-r) + var(--lang-w) + 40px + 8px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -67,9 +67,9 @@
 .mjump {
   position: fixed;
   z-index: 40;
-  top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
+  top: calc(var(--ui-mid) - 20px);
   /* mũi tên trơn, ngay bên trái nút ngôn ngữ (vùng bấm 40px) */
-  right: calc(var(--edge-r) + var(--lang-w) + 2px);
+  right: calc(var(--edge-r) + var(--lang-w) + 4px);
   width: 40px;
   height: 40px;
   display: grid;

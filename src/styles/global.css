@@ -27,10 +27,14 @@
 
   /* Cột nội dung (trên máy tính bản mobile hiện giữa màn hình) */
   --col: min(100vw, 520px);
-  --gap: 18px; /* khoảng trong suốt giữa hai thẻ: ảnh nền cố định hiện rõ ở đây */
+  --gap: 6px; /* khe hở nhỏ giữa hai thẻ: ảnh nền cố định hiện ra một chút */
   --pad: 130px; /* khoảng nền giữ lại phía trên/dưới nội dung mỗi thẻ */
   --pad-short: 175px; /* thẻ có ít chữ (class "short"): khoảng nền dài hơn */
-  --fade: 40px; /* mép ngoài cùng của thẻ tan nhanh vào ảnh nền (ngắn → ảnh nền không bị mờ đục) */
+  /* Hàng nút trên cùng (burger, ngôn ngữ): kích thước nút và mép trên */
+  --btn: 48px;
+  --ui-top: max(6px, env(safe-area-inset-top));
+  /* đường giữa của hàng nút: bộ đếm trang, số món… canh theo đường này */
+  --ui-mid: calc(var(--ui-top) + var(--btn) / 2);
 }
 
 /* Điện thoại gập khi mở ra (màn gần vuông), máy tính bảng: cột nội dung to hơn, theo chiều cao màn hình
@@ -150,30 +154,17 @@ u {
   }
 }
 
-/* Nền của thẻ tan dần ở mép trên/dưới → không còn cạnh cứng, ảnh nền phía sau hiện ra từ từ */
+/* Nền của thẻ: cạnh gọn, không tan mờ; giữa hai thẻ chừa khe hở nhỏ (--gap) */
 .bgw,
 .sec.cream::before {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  /* tan dần theo đường cong mềm (không thành vệt thẳng) */
-  --soft: transparent 0, rgba(0, 0, 0, 0.18) calc(var(--fade) * 0.3), rgba(0, 0, 0, 0.6) calc(var(--fade) * 0.6), #000 var(--fade);
-  -webkit-mask-image: linear-gradient(to bottom, var(--soft), #000 calc(100% - var(--fade)), transparent),
-    linear-gradient(to top, var(--soft), #000 calc(100% - var(--fade)), transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, var(--soft), #000 calc(100% - var(--fade)), transparent),
-    linear-gradient(to top, var(--soft), #000 calc(100% - var(--fade)), transparent);
-  mask-composite: intersect;
 }
 .sec.cream::before {
   content: "";
   background: var(--paper);
-}
-/* Trang đầu: chỉ tan ở mép dưới (mép trên là đỉnh màn hình) */
-.s-hero .bgw {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
 }
 .sec + .sec {
   margin-top: var(--gap);
@@ -458,8 +449,8 @@ u {
 .counter {
   position: fixed;
   z-index: 40;
-  top: max(14px, env(safe-area-inset-top));
-  right: calc(var(--edge-r) + var(--lang-w) + 10px);
+  top: calc(var(--ui-mid) - 6.5px);
+  right: calc(var(--edge-r) + var(--lang-w) + 12px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -508,28 +499,28 @@ u {
 
 :root {
   /* chỗ dành cho nút ngôn ngữ: các thứ khác ở góc phải (số trang, mũi tên) đứng bên trái nó */
-  --lang-w: 62px;
+  --lang-w: 76px;
   --edge-r: calc(max(0px, (100vw - var(--col)) / 2) + 10px);
 }
 .lang {
   position: fixed;
   z-index: 46;
-  top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
+  top: var(--ui-top);
   right: var(--edge-r);
-  height: 40px;
-  min-width: 40px;
-  padding: 0 12px 0 14px;
+  height: var(--btn);
+  min-width: var(--btn);
+  padding: 0 15px 0 18px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  border-radius: 20px;
+  gap: 8px;
+  border-radius: calc(var(--btn) / 2);
   background: rgba(24, 26, 28, 0.22);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--cream);
   font-family: var(--f-sans);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.12em;
   transition: background 0.4s, opacity 0.4s;
   -webkit-tap-highlight-color: transparent;
@@ -545,8 +536,8 @@ u {
   padding-top: 1px;
 }
 .lang__chev {
-  width: 9px;
-  height: 6px;
+  width: 11px;
+  height: 7px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
@@ -598,11 +589,11 @@ html.menu-open {
 .burger {
   position: fixed;
   z-index: 46;
-  top: calc(max(14px, env(safe-area-inset-top)) - 13.5px);
+  top: var(--ui-top);
   left: calc(max(0px, (100vw - var(--col)) / 2) + 10px);
-  width: 40px;
-  height: 40px;
-  padding: 0 9px;
+  width: var(--btn);
+  height: var(--btn);
+  padding: 0 11px;
   border: 0;
   border-radius: 50%;
   /* nền kính mờ nhỏ: nút luôn rõ trên mọi màu ảnh */
@@ -615,7 +606,7 @@ html.menu-open {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   -webkit-tap-highlight-color: transparent;
 }
 .js .burger {
@@ -629,8 +620,8 @@ html.menu-open {
 }
 .burger__line {
   display: block;
-  height: 1.5px;
-  width: 22px;
+  height: 2px;
+  width: 26px;
   background: currentColor;
   transform-origin: center;
   transition:
@@ -638,22 +629,22 @@ html.menu-open {
     width 0.5s cubic-bezier(0.77, 0, 0.18, 1);
 }
 .burger__line + .burger__line {
-  width: 13px;
+  width: 16px;
 }
 @media (hover: hover) {
   .burger:hover .burger__line + .burger__line {
-    width: 22px;
+    width: 26px;
   }
 }
 .burger[aria-expanded="true"] {
   background: rgba(255, 251, 221, 0.12);
 }
 .burger[aria-expanded="true"] .burger__line {
-  width: 22px;
-  transform: translateY(3.75px) rotate(45deg);
+  width: 26px;
+  transform: translateY(4.5px) rotate(45deg);
 }
 .burger[aria-expanded="true"] .burger__line + .burger__line {
-  transform: translateY(-3.75px) rotate(-45deg);
+  transform: translateY(-4.5px) rotate(-45deg);
 }
 .burger:focus-visible {
   outline: 1px solid currentColor;
@@ -712,7 +703,7 @@ html.menu-open {
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
-  padding: calc(max(14px, env(safe-area-inset-top)) + 1px) 22px max(24px, env(safe-area-inset-bottom));
+  padding: calc(var(--ui-mid) - 5.5px) 22px max(24px, env(safe-area-inset-bottom));
 }
 .menu__brand {
   margin: 0;
@@ -725,6 +716,16 @@ html.menu-open {
   line-height: 13px;
   color: inherit;
   text-decoration: none;
+}
+.menu__brand-arrow {
+  display: inline-block;
+  margin-right: 0.35em;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .menu__brand:hover .menu__brand-arrow {
+    transform: translateX(-4px);
+  }
 }
 .menu__nav {
   align-self: center;
@@ -939,7 +940,7 @@ html[lang="vi"] .menu__label {
     container-type: inline-size;
   }
   .home .sec + .sec {
-    margin-top: 0;
+    margin-top: var(--gap);
   }
   .home .sec > .cv,
   .home .sec > .bgw,

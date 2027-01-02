@@ -150,10 +150,9 @@ function run() {
       { yPercent: 9, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } },
     );
   });
-  // Trang 01: nền đứng lại, nội dung trôi lên và mờ đi khi cuộn qua
+  // Trang 01: nền đứng lại, nội dung trôi lên khi cuộn qua (không mờ đi)
   gsap.to(hero.querySelectorAll(".cv, .dv > :not(.dbg)"), {
     yPercent: -8,
-    autoAlpha: 0.25,
     ease: "none",
     scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
   });

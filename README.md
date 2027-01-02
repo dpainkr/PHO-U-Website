@@ -119,8 +119,9 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
 - **Tên người mẫu**: `about.json` → `"portraits"` → `"credits"` → dòng `"Model"` (để trống thì không hiện).
 - **Ảnh**: `src/assets/about/`. Tên file dùng cho từng trang ghi ở `about.json` → `"photos"` (đổi ảnh: thả file `.jpg` mới, sửa tên ở đó).
   Mỗi đồ dùng (`"chosen"`) là một danh sách ảnh: ảnh đầu là ảnh lớn, các ảnh sau xếp thành lưới (thêm/bớt ảnh chỉ cần sửa danh sách).
-- **Playlist Spotify**: dán link playlist vào `about.json` → `"playlist"` → `"url"` (vd. `https://open.spotify.com/playlist/...`).
-  Nút "Open in Spotify" và trình phát Spotify tự hiện. Danh sách bài `"tracks"` là chữ hiện sẵn trên thẻ.
+- **Playlist Spotify** (`about.json` → `"playlist"`):
+  - `"lists"`: kệ đĩa (Side B). Mỗi dòng là một playlist/album: `name` (tên, năm trong tên hiện to trên bìa đĩa), `kind` (Playlist / Album), `url` (link Spotify). Đĩa đầu tiên mở sẵn; bấm đĩa khác thì trình phát và nút "Open in Spotify" đổi theo.
+  - `"tracks"`: link các bài nghe thử (Side A), mỗi bài một trình phát nhỏ của Spotify.
 - **Chiếc bát bằng ảnh thật** (tách tầng khi cuộn): `src/components/BowlPhoto.astro`, ảnh đã tách nền ở `src/assets/about/tiers/` (PNG nền trong suốt): `shut-*.png` là bát đóng kín và 3 tầng tách từ chính ảnh đó (dùng để mở / ghép bát), `sauce.png`, `herbs.png`, `pho.png` là 3 tầng có đồ ăn (dùng để giới thiệu từng tầng). Hiệu ứng: `src/scripts/about.ts`. Giao diện: `src/styles/about.css`.
 - Dòng đầu trang kiểu tạp chí ("PHO U Journal … № 01 — 04"): `src/components/Folio.astro`.
 - Chữ viết tay "a little more of", "one was made,", "the rest were", "now playing" là ảnh trong `public/type/` (xuất từ Canva).
@@ -173,5 +174,4 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
 - Khi đổi vị trí ảnh hoặc chữ ra ngoài vùng cũ, cần nới `--ct` / `--ch` cho vừa.
 - Quanh nội dung mỗi thẻ có một dải nền mờ, phần ngoài cùng của dải đó tan dần vào ảnh nền cố định. Ba giá trị này chỉnh trong `src/styles/global.css`:
   - `--pad`: độ cao dải nền mờ phía trên và dưới nội dung.
-  - `--fade`: phần ngoài cùng của dải nền tan dần.
-  - `--gap`: khoảng đệm giữa các thẻ.
+  - `--gap`: khe hở nhỏ giữa các thẻ (thẻ có cạnh gọn, không tan mờ).

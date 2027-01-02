@@ -50,9 +50,15 @@ const ratio = (name: string, lo = 0.72, hi = 1.6) => {
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
+// Playlist: link Spotify trong about.json → "playlist" (lists = kệ đĩa, tracks = bài nghe thử)
 const pl = about.playlist;
-const spotify = pl.url.trim();
-const embed = spotify.match(/open\.spotify\.com\/(playlist|album)\/([A-Za-z0-9]+)/);
+const sp = (url: string) => {
+  const m = url.match(/open\.spotify\.com\/(playlist|album|track)\/([A-Za-z0-9]+)/);
+  return m ? { link: `https://open.spotify.com/${m[1]}/${m[2]}`, embed: `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` } : null;
+};
+const records = pl.lists.map((r, i) => ({ ...r, ...sp(r.url), year: r.name.match(/\d{4}/)?.[0] ?? pad(i + 1), night: /night/i.test(r.name) })).filter((r) => r.link);
+const previews = pl.tracks.map(sp).filter((t) => t !== null);
+const rec0 = records[0];
 const fmt = ["avif", "webp"] as const;
 const credits = a.portraits.credits.filter(([, v]) => v);
 let fig = 0;
@@ -414,72 +420,87 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
 
         <hr class="crule" />
 
-        <div class="aplayer" data-rv data-playing="false">
-          <div class="aplayer__top">
-            <div class="avinyl">
-              <div class="avinyl__disc" aria-hidden="true">
-                <span class="avinyl__label">PHO <u>U</u></span>
-              </div>
-              <div class="avinyl__sleeve" aria-hidden="true">
-                <span>PHO <u>U</u></span>
-                <small>Seongsu</small>
-              </div>
-            </div>
-            <div class="aplayer__info">
-              <p class="mkick">{a.playlist.label}</p>
-              <p class="aplayer__name">{a.playlist.name}</p>
-              <p class="aplayer__meta">{a.playlist.meta}</p>
-            </div>
-            <button class="aplayer__btn" type="button" aria-pressed="false" data-play={a.playlist.play} data-pause={a.playlist.pause} aria-label={a.playlist.play}>
-              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-            </button>
-          </div>
-
-          <ol class="atracks">
+        <!-- Side A: bài nghe thử (trình phát nhỏ của Spotify) -->
+        <div class="aside" data-rv>
+          <p class="aside__head"><span class="aside__side">{a.playlist.sideA}</span><span class="aside__rule" aria-hidden="true" /><span class="mkick">{a.playlist.sideATitle}</span></p>
+          <p class="aside__text">{a.playlist.sideAText}</p>
+          <ol class="apreview">
             {
-              pl.tracks.map(([t, by, time], i) => (
-                <li class="atrack">
-                  <span class="atrack__n">
-                    <span>{pad(i + 1)}</span>
-                    <span class="aeq" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  </span>
-                  <span class="atrack__t">
-                    {t} <span>{by}</span>
-                  </span>
-                  <span class="atrack__time">{time}</span>
+              previews.map((t, i) => (
+                <li class="apreview__item">
+                  <span class="apreview__n" aria-hidden="true">{pad(i + 1)}</span>
+                  <iframe class="apreview__embed" title={`${a.playlist.sideATitle} ${pad(i + 1)}`} src={t.embed} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
                 </li>
               ))
             }
           </ol>
-
-          {
-            embed && (
-              <iframe
-                class="aplayer__embed"
-                title={a.playlist.name}
-                src={`https://open.spotify.com/embed/${embed[1]}/${embed[2]}?utm_source=generator&theme=0`}
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              />
-            )
-          }
         </div>
+
+        <!-- Side B: kệ đĩa — chọn một đĩa, trình phát bên dưới đổi theo -->
+        {
+          rec0 && (
+            <div class="aplayer" data-rv data-playing="false">
+              <p class="aside__head"><span class="aside__side">{a.playlist.sideB}</span><span class="aside__rule" aria-hidden="true" /><span class="mkick">{a.playlist.sideBTitle}</span></p>
+              <p class="aside__text">{a.playlist.sideBText}</p>
+
+              <div class="aplayer__top">
+                <div class="avinyl">
+                  <div class="avinyl__disc" aria-hidden="true">
+                    <span class="avinyl__label" data-rec-year>{rec0.year}</span>
+                  </div>
+                  <div class="avinyl__sleeve" aria-hidden="true" data-tone="1">
+                    <span>PHO <u>U</u></span>
+                    <small data-rec-year>{rec0.year}</small>
+                  </div>
+                </div>
+                <div class="aplayer__info" aria-live="polite">
+                  <p class="mkick" data-rec-kind>{rec0.kind}</p>
+                  <p class="aplayer__name" data-rec-name>{rec0.name}</p>
+                  <p class="aplayer__meta">
+                    {a.playlist.record} <span data-rec-n>{pad(1)}</span> {a.playlist.of} {pad(records.length)}
+                  </p>
+                </div>
+              </div>
+
+              <ul class="acrate" aria-label={a.playlist.sideBTitle}>
+                {
+                  records.map((r, i) => (
+                    <li>
+                      <a
+                        class="arec"
+                        href={r.link}
+                        target="_blank"
+                        rel="noopener"
+                        data-tone={(i % 6) + 1}
+                        data-embed={r.embed}
+                        data-name={r.name}
+                        data-kind={r.kind}
+                        data-year={r.year}
+                        data-n={pad(i + 1)}
+                        aria-current={i === 0 ? "true" : undefined}
+                      >
+                        <span class="arec__brand">
+                          PHO <u>U</u>
+                        </span>
+                        <span class:list={["arec__year", { "arec__year--night": r.night }]}>{r.night ? <><em>Night</em> {r.year}</> : r.year}</span>
+                        <span class="arec__kind">{r.kind}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <iframe class="aplayer__embed" title={rec0.name} src={rec0.embed} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+            </div>
+          )
+        }
 
         <div class="aplay__cta" data-rv>
           {
-            spotify ? (
-              <a class="cbtn cbtn--main" href={spotify} target="_blank" rel="noopener">
+            rec0 && (
+              <a class="cbtn cbtn--main" href={rec0.link} target="_blank" rel="noopener" data-rec-link>
                 {a.playlist.open} ↗
               </a>
-            ) : (
-              <span class="cbtn cbtn--main is-off" aria-disabled="true">
-                {a.playlist.open} <small>· {a.playlist.soon}</small>
-              </span>
             )
           }
           <p class="aplay__note">{a.playlist.note}</p>

@@ -16,7 +16,6 @@
       },
       "labels": {
         "jump": "전체 메뉴로 바로 가기",
-        "inside": "들어가는 것",
         "taste": "맛",
         "less": "a little less",
         "more": "a little more"
@@ -48,7 +47,6 @@
       },
       "labels": {
         "jump": "Skip to the full menu",
-        "inside": "What's inside",
         "taste": "Taste",
         "less": "a little less",
         "more": "a little more"
@@ -80,7 +78,6 @@
       },
       "labels": {
         "jump": "Đến thẳng thực đơn đầy đủ",
-        "inside": "Có gì trong món",
         "taste": "Vị",
         "less": "a little less",
         "more": "a little more"

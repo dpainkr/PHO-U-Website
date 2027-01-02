@@ -65,6 +65,11 @@
       "vi": "Sắp ra mắt"
     }
   },
+  "menuHome": {
+    "ko": "Back to home",
+    "en": "Back to home",
+    "vi": "Back to home"
+  },
   "menuSoon": {
     "ko": "준비 중",
     "en": "Coming soon",

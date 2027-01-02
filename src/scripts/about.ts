@@ -5,7 +5,7 @@
  *  - Ảnh: tấm che kéo mở, trôi nhẹ (parallax).
  *  - Chiếc bát (.anat, ảnh thật): cảnh dính màn hình — bát đóng kín mở ra 3 tầng, từng tầng (có đồ ăn) sáng lên kèm chữ,
  *    rồi ghép kín lại và hơi nóng thoát qua vết khuyết.
- *  - Playlist: đĩa than trượt ra, bấm ▶ để quay.
+ *  - Playlist: đĩa than trượt ra và quay; chọn một đĩa trên kệ → trình phát Spotify đổi sang đĩa đó.
  * Không có JS / bật "giảm chuyển động": mọi thứ hiện sẵn, bát tách sẵn.
  */
 import { gsap } from "gsap";
@@ -17,17 +17,37 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const one = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 
-/* ---------- Playlist: nút phát (đĩa quay + sóng nhạc) ---------- */
+/* ---------- Playlist: chọn đĩa trên kệ → đổi trình phát, tên, bìa, nút "Open in Spotify" ---------- */
 const player = one(".aplayer");
-const btn = one<HTMLButtonElement>(".aplayer__btn");
-if (player && btn) {
-  const first = one(".atrack", player);
-  btn.addEventListener("click", () => {
-    const on = player.dataset.playing !== "true";
-    player.dataset.playing = String(on);
-    btn.setAttribute("aria-pressed", String(on));
-    btn.setAttribute("aria-label", (on ? btn.dataset.pause : btn.dataset.play) || "");
-    first?.classList.toggle("is-now", on);
+if (player) {
+  const frame = one<HTMLIFrameElement>(".aplayer__embed", player);
+  const sleeve = one(".avinyl__sleeve", player);
+  const disc = one(".avinyl__disc", player);
+  const cta = one<HTMLAnchorElement>("[data-rec-link]");
+  const set = (sel: string, v = "") => $(sel, player).forEach((el) => (el.textContent = v));
+  $<HTMLAnchorElement>(".arec", player).forEach((rec) => {
+    rec.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (rec.getAttribute("aria-current") === "true") return;
+      $(".arec", player).forEach((r) => r.removeAttribute("aria-current"));
+      rec.setAttribute("aria-current", "true");
+      const d = rec.dataset;
+      set("[data-rec-name]", d.name);
+      set("[data-rec-kind]", d.kind);
+      set("[data-rec-year]", d.year);
+      set("[data-rec-n]", d.n);
+      if (sleeve) sleeve.dataset.tone = d.tone;
+      if (frame && d.embed) {
+        frame.src = d.embed;
+        frame.title = d.name || "";
+      }
+      if (cta) cta.href = rec.href;
+      // đĩa thu vào bìa rồi trượt ra lại
+      if (disc && !reduce) {
+        disc.style.setProperty("--out", "0%");
+        setTimeout(() => disc.style.removeProperty("--out"), 450);
+      }
+    });
   });
 }
 
@@ -182,5 +202,13 @@ function vinyl() {
   const disc = one(".avinyl__disc");
   if (!disc) return;
   disc.style.setProperty("--out", "0%");
-  ScrollTrigger.create({ trigger: disc, start: "top 80%", once: true, onEnter: () => disc.style.removeProperty("--out") });
+  ScrollTrigger.create({
+    trigger: disc,
+    start: "top 80%",
+    once: true,
+    onEnter: () => {
+      disc.style.removeProperty("--out");
+      player?.setAttribute("data-playing", "true"); // đĩa bắt đầu quay
+    },
+  });
 }
