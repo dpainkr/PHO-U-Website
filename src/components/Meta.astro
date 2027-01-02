@@ -1,0 +1,37 @@
+---
+/**
+ * Trong <head> của mọi trang: icon, ảnh chia sẻ (khi gửi link qua KakaoTalk, Instagram, Facebook…),
+ * và mã xác minh của Naver / Google.
+ *  - Ảnh chia sẻ nằm ở public/og/ (home, menu, about, contact — 1200 × 630).
+ *  - Mã xác minh: dán vào src/data/site.json → "verify" → "naver" / "google" (chỉ phần content="…").
+ */
+import site from "../data/site.json";
+import { BASE, href, where } from "../lib/i18n";
+
+interface Props {
+  og: "home" | "menu" | "about" | "contact";
+  title: string;
+}
+const { og, title } = Astro.props;
+const { lang, page } = where(Astro.url);
+const abs = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
+const image = abs(`${BASE}og/${og}.jpg`);
+---
+
+<meta property="og:site_name" content="PHO U SEONGSU · 포유 성수" />
+<meta property="og:url" content={abs(href(lang, page))} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
+
+<link rel="icon" href={`${BASE}favicon.ico`} sizes="48x48" />
+<link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={`${BASE}apple-touch-icon.png`} />
+<link rel="manifest" href={`${BASE}manifest.webmanifest`} />
+<meta name="apple-mobile-web-app-title" content="PHO U" />
+
+{site.verify.naver && <meta name="naver-site-verification" content={site.verify.naver} />}
+{site.verify.google && <meta name="google-site-verification" content={site.verify.google} />}

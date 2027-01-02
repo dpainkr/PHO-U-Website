@@ -1,5 +1,7 @@
-# Tự động build và đưa bản demo lên GitHub Pages mỗi khi có code mới trên nhánh main.
-# Trang demo: https://dpainkr.github.io/PHO-U-Website/
+# Tự động build và đưa web lên GitHub Pages mỗi khi có code mới trên nhánh main.
+# Chưa có tên miền: https://dpainkr.github.io/PHO-U-Website/
+# Có tên miền: vào GitHub → Settings → Secrets and variables → Actions → tab "Variables" → New repository variable,
+# tên CUSTOM_DOMAIN, giá trị là tên miền (vd. phou.kr, không có https://). Lần build sau web tự chuyển sang tên miền đó.
 name: Deploy demo (GitHub Pages)
 
 on:
@@ -30,8 +32,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_URL: https://dpainkr.github.io
-          BASE_PATH: /PHO-U-Website
+          SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || 'https://dpainkr.github.io' }}
+          BASE_PATH: ${{ vars.CUSTOM_DOMAIN && '/' || '/PHO-U-Website' }}
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
@@ -40,3 +42,4 @@ jobs:
           publish_dir: ./dist
           force_orphan: true
           enable_jekyll: false
+          cname: ${{ vars.CUSTOM_DOMAIN }}

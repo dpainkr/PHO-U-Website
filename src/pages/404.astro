@@ -1,0 +1,137 @@
+---
+/**
+ * Trang 404 (địa chỉ không tồn tại). Chữ ba thứ tiếng xếp chồng như thực đơn, vì chưa biết khách dùng tiếng nào.
+ * GitHub Pages tự dùng trang này (dist/404.html).
+ */
+import { Picture } from "astro:assets";
+import "../styles/fonts.css";
+import fontSerif from "@fontsource/tinos/files/tinos-latin-400-normal.woff2?url";
+import fontSansBold from "@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url";
+import Meta from "../components/Meta.astro";
+import sea from "../assets/landing/sea.jpg";
+import { href } from "../lib/i18n";
+
+const lines = [
+  { lang: "ko", text: "찾으시는 페이지가 없어요.", home: "홈으로", to: href("ko") },
+  { lang: "en", text: "This page isn’t on the menu.", home: "Home", to: href("en") },
+  { lang: "vi", text: "Trang này không có trong thực đơn.", home: "Trang chủ", to: href("vi") },
+];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    {[fontSerif, fontSansBold].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>404 — PHO U SEONGSU</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1f2a30" />
+    <Meta og="home" title="PHO U SEONGSU" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <Picture src={sea} alt="" widths={[640, 1280, 1920]} sizes="100vw" formats={["avif", "webp"]} fallbackFormat="jpg" quality={60} loading="eager" />
+    </div>
+    <main class="card">
+      <a class="brand" href={href("ko")}>Pho <u>U</u> Seongsu</a>
+      <p class="num" aria-hidden="true">404</p>
+      <ul class="lines">
+        {
+          lines.map((l) => (
+            <li lang={l.lang}>
+              <span class="text">{l.text}</span>
+              <a href={l.to}>{l.home} →</a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    background: #1f2a30;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #fffbdd;
+    font-family: "Inter Tight", system-ui, sans-serif;
+  }
+  .bg,
+  .bg :global(picture),
+  .bg :global(img) {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bg :global(img) {
+    object-fit: cover;
+  }
+  .bg::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(20, 26, 30, 0.35), rgba(20, 26, 30, 0.7));
+  }
+  .card {
+    position: relative;
+    width: min(100%, 460px);
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+  }
+  .num {
+    margin: 18px 0 0;
+    font-family: "Tinos", serif;
+    font-size: clamp(120px, 38vw, 180px);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+  }
+  .lines {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+  }
+  .lines li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 251, 221, 0.3);
+  }
+  .lines li:last-child {
+    border-bottom: 1px solid rgba(255, 251, 221, 0.3);
+  }
+  .text {
+    font-family: "Tinos", serif;
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .lines li[lang="ko"] .text {
+    font-family: "Gowun Batang", serif;
+    font-size: 17px;
+  }
+  .lines a {
+    flex: none;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+</style>

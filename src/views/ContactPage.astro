@@ -18,6 +18,7 @@ import Glyph from "../components/Glyph.astro";
 import SpotMap from "../components/SpotMap.astro";
 import contact from "../data/contact.json";
 import Alt from "../components/Alt.astro";
+import Meta from "../components/Meta.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import { LOCALE, href as to, type Lang } from "../lib/i18n";
 import site from "../data/site.json";
@@ -51,7 +52,7 @@ const jsonLd = restaurantLd({ url: site.maps.naver });
     <meta property="og:description" content={c.meta.description} />
     <meta property="og:locale" content={LOCALE[lang]} />
     <Alt />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23736738'/%3E%3Ctext x='32' y='42' font-family='Times New Roman,serif' font-size='30' text-anchor='middle' fill='%23fffbdd'%3EU%3C/text%3E%3C/svg%3E" />
+    <Meta og="contact" title={c.meta.title} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>

@@ -20,6 +20,7 @@ import en from "../data/content.json";
 import ko from "../data/content.ko.json";
 import vi from "../data/content.vi.json";
 import Alt from "../components/Alt.astro";
+import Meta from "../components/Meta.astro";
 import Desk from "../components/Desk.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import { LOCALE, type Lang } from "../lib/i18n";
@@ -91,7 +92,7 @@ const glassH = p3h(glass);
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:locale" content={LOCALE[lang]} />
     <Alt />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23736738'/%3E%3Ctext x='32' y='42' font-family='Times New Roman,serif' font-size='30' text-anchor='middle' fill='%23fffbdd'%3EU%3C/text%3E%3C/svg%3E" />
+    <Meta og="home" title={t.meta.title} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>

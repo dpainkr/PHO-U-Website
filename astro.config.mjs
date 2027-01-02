@@ -2,8 +2,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Địa chỉ trang. Bản demo trên GitHub Pages được đặt qua biến môi trường SITE_URL và BASE_PATH (xem .github/workflows/deploy.yml).
-  // Khi có tên miền thật, ví dụ "https://phou.kr", điền vào SITE_URL và để BASE_PATH là "/".
+  // Địa chỉ trang: đặt qua biến môi trường SITE_URL và BASE_PATH trong .github/workflows/deploy.yml.
+  // Có tên miền thật thì không sửa ở đây: chỉ cần tạo biến CUSTOM_DOMAIN trên GitHub (xem đầu file deploy.yml).
   site: process.env.SITE_URL,
   base: process.env.BASE_PATH || "/",
   build: { assets: "assets" },

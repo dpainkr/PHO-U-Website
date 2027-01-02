@@ -175,3 +175,21 @@ Trang dàn như một tạp chí: trang giấy (nền kem) xen kẽ trang tối 
 - Quanh nội dung mỗi thẻ có một dải nền, cạnh thẻ gọn (không tan mờ). Hai giá trị này chỉnh trong `src/styles/global.css`:
   - `--pad`: độ cao dải nền mờ phía trên và dưới nội dung.
   - `--gap`: khe hở nhỏ giữa các thẻ (thẻ có cạnh gọn, không tan mờ).
+
+## Đưa lên tên miền riêng (deploy)
+
+Web chạy miễn phí trên GitHub Pages và tự cập nhật mỗi khi có code mới trên nhánh `main`.
+
+1. **Mua tên miền** (vd. ở Gabia cho `.kr`, Cloudflare cho `.com`) bằng tài khoản của chủ quán.
+2. **Báo GitHub dùng tên miền:** GitHub → Settings → Secrets and variables → Actions → tab **Variables** → tạo biến `CUSTOM_DOMAIN`, giá trị là tên miền (vd. `phou.kr`). Chạy lại bước deploy (tab Actions → "Deploy demo" → Run workflow).
+3. **Trỏ tên miền về GitHub** (trong trang quản lý DNS của nơi mua tên miền):
+   - 4 bản ghi `A` cho tên miền gốc: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - 1 bản ghi `CNAME` cho `www` → `dpainkr.github.io`
+4. **Bật HTTPS:** GitHub → Settings → Pages → đợi tên miền được kiểm tra xong → tích "Enforce HTTPS".
+5. **Báo cho Naver / Google:** đăng ký web ở Naver Search Advisor và Google Search Console, dán mã xác minh vào `src/data/site.json` → `"verify"`, rồi gửi sitemap: `https://<tên miền>/sitemap.xml`.
+
+Những thứ đã có sẵn:
+- `sitemap.xml`, `robots.txt`: tự tạo khi build (`src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts`).
+- Ảnh chia sẻ khi gửi link (KakaoTalk, Instagram…): `public/og/` (1200 × 630). Gắn vào trang qua `src/components/Meta.astro`.
+- Icon: `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-*.png`, `manifest.webmanifest`.
+- Trang 404: `src/pages/404.astro`.

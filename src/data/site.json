@@ -10,6 +10,11 @@
     "vi": "Seongsu-dong, Seongdong-gu, Seoul"
   },
   "phone": "0507-1470-5516",
+  "verify": {
+    "_note": "Mã xác minh của Naver Search Advisor / Google Search Console: chỉ dán phần trong content=\"…\". Để trống thì không hiện.",
+    "naver": "",
+    "google": ""
+  },
   "address": {
     "ko": "서울 성동구 연무장길 41-26, 1층",
     "en": "1F, 41-26 Yeonmujang-gil, Seongdong-gu, Seoul",
